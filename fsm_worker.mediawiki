@@ -1,0 +1,19 @@
+__NOTOC__ 
+== MODULE ==
+fsm_worker
+
+== MODULE SUMMARY ==
+Generic fsm_worker behaviour
+
+== DESCRIPTION ==
+
+== DATA TYPES ==
+<source lang="erlang">
+</source>
+
+== EXPORTS ==
+== CALLBACK FUNCTIONS ==
+The following functions must be exported from a role_worker callback module.
+== EXPORTS ==
+== SEE ALSO ==
+[[fsm]], [[role_worker]]
