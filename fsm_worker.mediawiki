@@ -13,7 +13,7 @@ Generic fsm_worker behaviour
 
 == EXPORTS ==
 == CALLBACK FUNCTIONS ==
-The following functions must be exported from a role_worker callback module.
+The following functions must be exported from a fsm_worker callback module.
 == EXPORTS ==
 == SEE ALSO ==
 [[fsm]], [[role_worker]]
