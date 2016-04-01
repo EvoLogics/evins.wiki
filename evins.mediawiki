@@ -1,0 +1,279 @@
+__NOTOC__ 
+== MODULE ==
+evins
+
+== MODULE SUMMARY ==
+EviNS shell configuration and control commands
+
+== DESCRIPTION ==
+
+== DATA TYPES ==
+<source lang="erlang">
+</source>
+
+== EXPORTS ==
+===== fabric_config() -> Result =====
+Types
+<source lang="erlang">
+  Result = 
+</source>
+
+===== user_config() -> Result =====
+Types
+<source lang="erlang">
+  Result = 
+</source>
+
+
+===== store_config() -> Result =====
+Types
+<source lang="erlang">
+  Result = 
+</source>
+
+
+===== store_config(Path) -> Result =====
+Types
+<source lang="erlang">
+  Result = 
+</source>
+
+
+===== config() -> Result =====
+Types
+<source lang="erlang">
+  Result = 
+</source>
+
+
+===== config(ModID) -> Result =====
+Types
+<source lang="erlang">
+  Result = 
+</source>
+
+
+===== configured_modules() -> Result =====
+Types
+<source lang="erlang">
+  Result = 
+</source>
+
+
+===== update_config() -> Result =====
+Types
+<source lang="erlang">
+  Result = 
+</source>
+
+
+===== update_config(Path) -> Result =====
+Types
+<source lang="erlang">
+  Result = 
+</source>
+
+
+===== sign_config(Path) -> Result =====
+Types
+<source lang="erlang">
+  Result = 
+</source>
+
+
+===== loaded_modules() -> Result =====
+Types
+<source lang="erlang">
+  Result = 
+</source>
+
+
+===== find_id(ModPID) -> Result =====
+Types
+<source lang="erlang">
+  Result = 
+</source>
+
+
+===== module_id(ModID, ModIDNew) -> Result =====
+Types
+<source lang="erlang">
+  Result = 
+</source>
+
+
+===== mfa(ModID) -> Result =====
+Types
+<source lang="erlang">
+  Result = 
+</source>
+
+
+===== mfa(ModID, MFA) -> Result =====
+Types
+<source lang="erlang">
+  Result = 
+</source>
+
+
+===== supervisors() -> Result =====
+Types
+<source lang="erlang">
+  Result = 
+</source>
+
+
+===== module_parameters(ModID) -> Result =====
+Types
+<source lang="erlang">
+  Result = 
+</source>
+
+
+===== module_parameters(ModID, Opts) -> Result =====
+Types
+<source lang="erlang">
+  Result = 
+</source>
+
+
+===== roles(ModID) -> Result =====
+Types
+<source lang="erlang">
+  Result = 
+</source>
+
+
+===== roles(ModID, RoleSpec, RoleSpecNew) -> Result =====
+Types
+<source lang="erlang">
+  Result = 
+</source>
+
+
+===== stop(ID) -> Result =====
+Types
+<source lang="erlang">
+  Result = 
+</source>
+
+
+===== stop_all() -> Result =====
+Types
+<source lang="erlang">
+  Result = 
+</source>
+
+
+===== restart(ID) -> Result =====
+Types
+<source lang="erlang">
+  Result = 
+</source>
+
+
+===== restart_all() -> Result =====
+Types
+<source lang="erlang">
+  Result = 
+</source>
+
+
+===== add(ModuleSpec) -> Result =====
+Types
+<source lang="erlang">
+  Result = 
+</source>
+
+
+===== delete(ModID) -> Result =====
+Types
+<source lang="erlang">
+  Result = 
+</source>
+
+
+===== delete_all() -> Result =====
+Types
+<source lang="erlang">
+  Result = 
+</source>
+
+
+===== cast(ID, Message) -> Result =====
+Types
+<source lang="erlang">
+  Result = 
+</source>
+
+
+===== rb(Cmd) -> Result =====
+Types
+<source lang="erlang">
+  Result = 
+</source>
+
+
+===== rb(Cmd, Opt) -> Result =====
+Types
+<source lang="erlang">
+  Result = 
+</source>
+
+
+===== logon() -> Result =====
+Types
+<source lang="erlang">
+  Result = 
+</source>
+
+
+===== logon(RegEx) -> Result =====
+Types
+<source lang="erlang">
+  Result = 
+</source>
+
+
+===== logoff() -> Result =====
+Types
+<source lang="erlang">
+  Result = 
+</source>
+
+
+===== q() -> Result =====
+Types
+<source lang="erlang">
+  Result = 
+</source>
+
+
+===== tail() -> Result =====
+Types
+<source lang="erlang">
+  Result = 
+</source>
+
+
+===== tail(Req) -> Result =====
+Types
+<source lang="erlang">
+  Result = 
+</source>
+
+
+===== tail(Req, Cnt) -> Result =====
+Types
+<source lang="erlang">
+  Result = 
+</source>
+
+
+===== fsm_events() -> Result =====
+Types
+<source lang="erlang">
+  Result = 
+</source>
+
+== SEE ALSO ==
