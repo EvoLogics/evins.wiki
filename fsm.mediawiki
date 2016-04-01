@@ -93,7 +93,7 @@ Types
   Result = sm()
 </source>
 
-===== cast(CB, Term) -> ok ======
+===== cast(CB, Term) -> ok =====
 Types
 <source lang="erlang">
   CB = cb()
