@@ -110,16 +110,17 @@ Types
 ===== find_id(ModPID) -> Result =====
 Types
 <source lang="erlang">
-  Result = 
+  ModID = atom()
+  Result = atom() | nothing
 </source>
-
 
 ===== module_id(ModID, ModIDNew) -> Result =====
 Types
 <source lang="erlang">
-  Result = 
+  ModID = atom()
+  ModIDNew = atom()
+  Result = ok | {error, Reason}
 </source>
-
 
 ===== mfa(ModID) -> Result =====
 Types
@@ -127,13 +128,11 @@ Types
   Result = 
 </source>
 
-
 ===== mfa(ModID, MFA) -> Result =====
 Types
 <source lang="erlang">
   Result = 
 </source>
-
 
 ===== supervisors() -> Result =====
 Types
@@ -141,13 +140,11 @@ Types
   Result = 
 </source>
 
-
 ===== module_parameters(ModID) -> Result =====
 Types
 <source lang="erlang">
   Result = 
 </source>
-
 
 ===== module_parameters(ModID, Opts) -> Result =====
 Types
@@ -155,13 +152,11 @@ Types
   Result = 
 </source>
 
-
 ===== roles(ModID) -> Result =====
 Types
 <source lang="erlang">
   Result = 
 </source>
-
 
 ===== roles(ModID, RoleSpec, RoleSpecNew) -> Result =====
 Types
@@ -169,13 +164,11 @@ Types
   Result = 
 </source>
 
-
 ===== stop(ID) -> Result =====
 Types
 <source lang="erlang">
   Result = 
 </source>
-
 
 ===== stop_all() -> Result =====
 Types
@@ -183,13 +176,11 @@ Types
   Result = 
 </source>
 
-
 ===== restart(ID) -> Result =====
 Types
 <source lang="erlang">
   Result = 
 </source>
-
 
 ===== restart_all() -> Result =====
 Types
@@ -197,13 +188,11 @@ Types
   Result = 
 </source>
 
-
 ===== add(ModuleSpec) -> Result =====
 Types
 <source lang="erlang">
   Result = 
 </source>
-
 
 ===== delete(ModID) -> Result =====
 Types
@@ -211,13 +200,11 @@ Types
   Result = 
 </source>
 
-
 ===== delete_all() -> Result =====
 Types
 <source lang="erlang">
   Result = 
 </source>
-
 
 ===== cast(ID, Message) -> Result =====
 Types
@@ -225,13 +212,11 @@ Types
   Result = 
 </source>
 
-
 ===== rb(Cmd) -> Result =====
 Types
 <source lang="erlang">
   Result = 
 </source>
-
 
 ===== rb(Cmd, Opt) -> Result =====
 Types
@@ -239,13 +224,11 @@ Types
   Result = 
 </source>
 
-
 ===== logon() -> Result =====
 Types
 <source lang="erlang">
   Result = 
 </source>
-
 
 ===== logon(RegEx) -> Result =====
 Types
@@ -253,13 +236,11 @@ Types
   Result = 
 </source>
 
-
 ===== logoff() -> Result =====
 Types
 <source lang="erlang">
   Result = 
 </source>
-
 
 ===== q() -> Result =====
 Types
@@ -267,13 +248,11 @@ Types
   Result = 
 </source>
 
-
 ===== tail() -> Result =====
 Types
 <source lang="erlang">
   Result = 
 </source>
-
 
 ===== tail(Req) -> Result =====
 Types
@@ -281,13 +260,11 @@ Types
   Result = 
 </source>
 
-
 ===== tail(Req, Cnt) -> Result =====
 Types
 <source lang="erlang">
   Result = 
 </source>
-
 
 ===== fsm_events() -> Result =====
 Types
