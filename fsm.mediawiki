@@ -116,7 +116,7 @@ Types
   MiddleMan = mm()
   EOpts = any()
   Term = any()
-  Condition = fun((MiddleMan :: mm(),Role :: atom(),EOpts :: any()) -> true | false)
+  Condition = fun((MiddleMan, Role :: atom(), EOpts) -> true | false)
   Result = sm()
 </source>
 
