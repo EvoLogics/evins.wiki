@@ -28,7 +28,7 @@ sm() =
       event = atom(),
       event_params = any(),
       stack = [atom()],
-      final = atom(),
+      final = [atom()],
       timeouts = [{Event :: atom(), TRef :: tref()}] %% see timer library for tref()
 </source>
 
