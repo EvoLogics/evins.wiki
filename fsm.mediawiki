@@ -9,13 +9,17 @@ Generic fsm behaviour
 
 == DATA TYPES ==
 <source lang="erlang">
-  time() = {s, integer() > 0} | {ms, integer() > 0} | {us, integer() > 0}
+time() = {s, integer() > 0} | {ms, integer() > 0} | {us, integer() > 0}
 
-  trans() =
+trans() = [state_trans()]
 
-  cb() =  
+state_trans() = {State :: atom(), [trans_arrow()]}
 
-  at() = 
+trans_arrow() =
+  {Event :: atom(), State :: atom()} |
+  {Event :: atom(), Pop :: atom(), Push :: atom(), State :: atom()}
+
+at() anything that can be accepted by role_at:from_term
 </source>
 
 == EXPORTS ==
@@ -91,13 +95,6 @@ Types
   Target = atom()
   Term = any()
   Result = sm()
-</source>
-
-===== cast(CB, Term) -> ok =====
-Types
-<source lang="erlang">
-  CB = cb()
-  Term = any()
 </source>
 
 ===== cast(SM, Target, Term) -> Result =====
