@@ -1,0 +1,106 @@
+== MODULE ==
+role_worker
+
+== MODULE SUMMARY ==
+Generic role_worker behaviour
+
+== DESCRIPTION ==
+
+== DATA TYPES ==
+<source lang="erlang">
+mm() = 
+  #mm{role = atom,
+      role_id = atom,
+      status = true | false,
+      params = [any()],
+      iface = iface()}
+
+cfg() = any()
+
+ip4_address() = {0..255, 0..255, 0..255, 0..255}
+
+iface() = socket_iface() | port_iface() | cowboy_iface() | erlang_iface()
+
+socket_iface() = 
+  {socket,
+   IP :: ip4_address(),
+   Port :: integer() > 0,
+   Type :: client | server}
+
+port_iface() =
+  {port,
+   PortName,
+   PortSettings} %% see erlang:open_port/2 type specification
+
+cowboy_iface() =
+  {cowboy,
+   IP :: string(),
+   Port :: integer() > 0}
+
+erlang_iface() =
+  {erlang, ModuleID :: atom} |
+  {erlang, {ModuleID :: atom, Remote :: node()}
+
+parse_state() = 
+ [TermList :: [any()],
+  ErrorList:: [{error, any()}],
+  Raw :: binary(),
+  More :: binary(),
+  NewCfg :: cfg()] 
+</source>
+
+== EXPORTS ==
+===== to_term(Module, Tail, Chunk, Cfg) -> Result =====
+Types
+<source lang="erlang">
+  Module = atom
+  Tail = binary()
+  Chunk = binary()
+  Cfg = cfg()
+</source>
+
+== CALLBACK FUNCTIONS ==
+The following functions must be exported from a role_worker callback module.
+== EXPORTS ==
+===== Module:start(RoleID, ModID, MiddleMen) -> Result =====
+Types:
+<source lang="erlang">
+ RoleID = atom
+ ModID = atom
+ MiddleMen = mm()
+ Result = {ok,pid()} | ignore | {error,any()}
+</source>
+
+===== Module::stop(Cfg) -> ok =====
+Types:
+<source lang="erlang">
+  Cfg = cfg()
+</source>
+
+===== Module:to_term(Tail, Bin, Cfg) -> Result =====
+Types:
+<source lang="erlang">
+  Tail = binary()
+  Bin = binary() | list()
+  Cfg = cfg()
+  Result = parse_state()
+</source>
+
+===== Module:from_term(Term, Cfg) -> Result =====
+Types:
+<source lang="erlang">
+  Term = any()
+  Cfg = cfg()
+  Result = {error, Reason} | [Bin :: binary(), NewCfg :: cfg()]
+</source>
+
+===== Module:ctrl(Ctrl, Cfg) -> Result =====
+Types:
+<source lang="erlang">
+  Ctrl = any()
+  Cfg = cfg()
+  Result = cfg()
+</source>
+
+== SEE ALSO ==
+[[fsm]], [[fsm_worker]]
