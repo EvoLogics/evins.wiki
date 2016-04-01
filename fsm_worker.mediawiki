@@ -9,11 +9,62 @@ Generic fsm_worker behaviour
 
 == DATA TYPES ==
 <source lang="erlang">
+role_id() =
+  {Role :: atom(),
+   RoleID :: atom(),
+   MiddleMan :: mm(),  %% see role_worker
+   Flag :: true | false,
+   Params :: [any()]}
+
+sm() = 
+  #sm{id = atom(),
+      table = tab(),
+      share = tab(),
+      dets_share = tab_name(),
+      roles = [role_id()],
+      module = atom(),
+      env = #{},
+      state = atom(),
+      event = atom(),
+      event_params = any(),
+      stack = [atom()],
+      final = atom(),
+      timeouts = [{Event :: atom(), TRef :: tref()}] %% see timer library for tref()
 </source>
 
 == EXPORTS ==
+===== role_info(RoleIDs, Roles) -> Result =====
+Types
+<source lang="erlang">
+  RoleIDs = [role_id()]
+  Roles = atom() || [atom()]
+  Result = [role_id()]
+</source>
+
 == CALLBACK FUNCTIONS ==
 The following functions must be exported from a fsm_worker callback module.
 == EXPORTS ==
+===== Module::start(ModID, RoleIDs, SupID, {Mod, Fun, ArgS}) -> Result =====
+Types
+<source lang="erlang">
+  ModID = atom
+  RoleIDs = [role_id()]
+  SupID = atom
+  Mod = atom
+  Fun = atom
+  ArgS = any()
+  Result = {ok,pid()} | ignore | {error,any()}
+</source>
+
+===== Module::register_fsms(ModID, RoleIDs, Share, ArgS) -> Result =====
+Types
+<source lang="erlang">
+  ModID = atom
+  RoleIDs = [role_id()]
+  Share = tab() %% see ets library
+  ArgS = [any()]
+  Result = [sm()]
+</source>
+
 == SEE ALSO ==
 [[fsm]], [[role_worker]]
