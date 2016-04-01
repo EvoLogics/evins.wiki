@@ -9,11 +9,174 @@ Generic fsm behaviour
 
 == DATA TYPES ==
 <source lang="erlang">
+  time() = {s, integer() > 0} | {ms, integer() > 0} | {us, integer() > 0}
+
+  trans() =
+
+  cb() =  
+
+  at() = 
 </source>
 
 == EXPORTS ==
+===== clear_timeout(SM, Event) -> Result =====
+Types
+<source lang="erlang">
+  SM = sm()
+  Event = atom()
+  Result = sm()
+</source>
+
+===== clear_timeouts(SM) -> Result =====
+Types
+<source lang="erlang">
+  SM = sm()
+  Result = sm()
+</source>
+
+===== clear_timeouts(SM, EventList) -> Result =====
+Types
+<source lang="erlang">
+  SM = sm()
+  EventList = [atom()]
+  Result = sm()
+</source>
+
+===== set_timeout(SM, Time, Event) -> Result ====
+Types
+<source lang="erlang">
+  SM = sm()
+  Time = time()
+  Event = atom()
+  Result = sm()
+</source>
+
+===== check_timeout(SM, Event) -> Result ====
+Types
+<source lang="erlang">
+  SM = sm()
+  Event = atom()
+  Result = true | false
+</source>
+
+===== set_event(SM, Event) -> Result =====
+Types
+<source lang="erlang">
+  SM = sm()
+  Event = atom()
+  Result = sm()
+</source>
+
+===== run_event(MiddleMan, SM, Term) -> Result =====
+Types
+<source lang="erlang">
+  MiddleMan = mm()
+  SM = sm()
+  Term = any()
+  Result = sm()
+</source>
+
+===== send_at_command(SM, AT) -> Result =====
+Types
+<source lang="erlang">
+  SM = sm()
+  AT = at()
+  Result = sm()
+</source>
+
+===== broadcast(SM, Target, Term) -> Result =====
+Types
+<source lang="erlang">
+  SM = sm()
+  Target = atom()
+  Term = any()
+  Result = sm()
+</source>
+
+===== cast(CB, Term) -> ok ======
+Types
+<source lang="erlang">
+  CB = cb()
+  Term = any()
+</source>
+
+===== cast(SM, Target, Term) -> Result =====
+Types
+<source lang="erlang">
+  SM = sm()
+  Target = atom()
+  Term = any()
+  Result = sm()
+</source>
+
+===== cast(SM, MM, EOpts, Term, Condition) -> Result ====
+Types
+<source lang="erlang">
+  SM = sm()
+  MiddleMan = mm()
+  EOpts = any()
+  Term = any()
+  Condition = fun((MiddleMan :: mm(),Role :: atom(),EOpts :: any()) -> true | false)
+  Result = sm()
+</source>
+
+===== role_available(SM, Target) -> Result ====
+Types
+<source lang="erlang">
+  SM = sm()
+  Target = atom()
+  Result = true | false
+</source>
+
 == CALLBACK FUNCTIONS ==
 The following functions must be exported from a fsm callback module.
 == EXPORTS ==
+===== Module:start_link(SM) -> Result =====
+Types
+<source lang="erlang">
+  SM = sm()
+  Result = {ok,pid()} | ignore | {error,any()}
+</source>
+
+===== Module:init(SM) -> Result =====
+Types
+<source lang="erlang">
+  SM = sm()
+  Result = sm()
+</source>
+
+===== Module:stop(SM) -> ok ====
+Types
+<source lang="erlang">
+  SM = sm()
+</source>
+
+===== Module:handle_event(MM, SM, Term) -> Result ======
+Types
+<source lang="erlang">
+  SM = sm()
+  MM = mm()
+  Term = any()
+  Result = sm()
+</source>
+
+===== trans() -> Result =====
+Types
+<source lang="erlang">
+  Result = trans()
+</source>
+
+===== final() -> Result =====
+Types
+<source lang="erlang">
+  Result = [atom()]
+</source>
+
+===== init_event() -> Result =====
+Types
+<source lang="erlang">
+  Result = atom()
+</source>
+
 == SEE ALSO ==
 [[role_worker]], [[fsm_worker]]
