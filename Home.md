@@ -1,6 +1,6 @@
-Welcome to the evins wiki!
+Welcome to the EviNS wiki!
 
-evens behaviours:
+EviNS behaviours:
  * [[role_worker]]
  * [[fsm_worker]]
  * [[fsm]]
