@@ -42,7 +42,7 @@ Types
   Result = sm()
 </source>
 
-===== set_timeout(SM, Time, Event) -> Result ====
+===== set_timeout(SM, Time, Event) -> Result =====
 Types
 <source lang="erlang">
   SM = sm()
@@ -51,7 +51,7 @@ Types
   Result = sm()
 </source>
 
-===== check_timeout(SM, Event) -> Result ====
+===== check_timeout(SM, Event) -> Result =====
 Types
 <source lang="erlang">
   SM = sm()
