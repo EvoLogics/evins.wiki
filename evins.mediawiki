@@ -9,84 +9,103 @@ EviNS shell configuration and control commands
 
 == DATA TYPES ==
 <source lang="erlang">
+config() = [module_config()]
+
+module_config() = {module, ID :: atom(), [role_config() | mfa_config()]
+
+role_config() = 
+  {role, ID :: atom(), iface, RoleSpec} |
+  {role, ID :: atom(), params, RoleParams :: [any()], iface, RoleSpec}
+
+mfs_config() = {mfa, ID :: atom(), run, [any()]}
+
+RoleSpec = 
+  {role,Role::atom(),iface,{cowboy,Address,Port}} |
+  {role,Role::atom(),iface,{erlang,id,EID,target,{ModID,TID}}} | 
+  {role,Role::atom(),iface,{erlang,id,EID,target,{ModID,TID,Remote}}} |
+  {role,Role::atom(),iface,{socket,Address,Port,TCPRole}} |
+  {role,Role::atom(),iface,{port,PortName,PortSettings}} %% see erlang:open_port/2 type specification
+
+Address = string()
+
+Port = integer() > 0
+
+ModID = atom()
+
+EID = atom()
+
+TID = atom()
+
+Remote = node()
+
+Address = string()
+
+TCPRole = server | client
+
 </source>
 
 == EXPORTS ==
 ===== fabric_config() -> Result =====
 Types
 <source lang="erlang">
-  Result = 
+  Result = string()
 </source>
 
 ===== user_config() -> Result =====
 Types
 <source lang="erlang">
-  Result = 
+  Result = string()
 </source>
-
 
 ===== store_config() -> Result =====
 Types
 <source lang="erlang">
-  Result = 
+  Result = ok | {error, Reason} 
 </source>
-
 
 ===== store_config(Path) -> Result =====
 Types
 <source lang="erlang">
-  Result = 
+  Path = string()
+  Result = ok | {error, Reason}
 </source>
-
 
 ===== config() -> Result =====
 Types
 <source lang="erlang">
-  Result = 
+  Result = config()
 </source>
-
 
 ===== config(ModID) -> Result =====
 Types
 <source lang="erlang">
-  Result = 
+  Result = module_config() | {error, Reason}
 </source>
-
 
 ===== configured_modules() -> Result =====
 Types
 <source lang="erlang">
-  Result = 
+  Result = [{MFAID :: atom(), ModID :: atom()}]
 </source>
-
-
-===== update_config() -> Result =====
-Types
-<source lang="erlang">
-  Result = 
-</source>
-
 
 ===== update_config(Path) -> Result =====
 Types
 <source lang="erlang">
-  Result = 
+  Result = ok | {error, Reason}
 </source>
-
 
 ===== sign_config(Path) -> Result =====
 Types
 <source lang="erlang">
-  Result = 
+  Path = string()
+  Result = ok | {error, Reason} | [{badTerm, Reason}]
 </source>
-
 
 ===== loaded_modules() -> Result =====
 Types
 <source lang="erlang">
-  Result = 
+  Result = [{MFAID :: atom(), ModID :: atom(), PID :: pid()}]
 </source>
-
 
 ===== find_id(ModPID) -> Result =====
 Types
