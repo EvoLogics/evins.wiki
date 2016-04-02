@@ -42,6 +42,12 @@ Address = string()
 
 TCPRole = server | client
 
+tail_request() = 
+  integer() | 
+  list |
+  {list, Type :: atom()} |
+  {show, Type :: atom()} |
+  {grep, RegEx :: string()}
 </source>
 
 == EXPORTS ==
@@ -126,7 +132,7 @@ Types
 Types
 <source lang="erlang">
   ModID = atom()
-  Result = mfa_config() | {error, Reason}
+  Result = mfa_config() | {error, Reason :: any()}
 </source>
 
 ===== mfa(ModID, MFA) -> Result =====
@@ -209,79 +215,88 @@ Types
 ===== delete(ModID) -> Result =====
 Types
 <source lang="erlang">
-  Result = 
+  ModID = atom()
+  Result = ok | {error, Reason :: any()}
 </source>
 
 ===== delete_all() -> Result =====
 Types
 <source lang="erlang">
-  Result = 
+  Result = [ok | {error, Reason :: any()}
 </source>
 
-===== cast(ID, Message) -> Result =====
+===== cast(ModID, Message) -> Result =====
 Types
 <source lang="erlang">
-  Result = 
+  ModID = atom()
+  Result = ok | {error, Reason}
 </source>
 
 ===== rb(Cmd) -> Result =====
 Types
 <source lang="erlang">
-  Result = 
+  Cmd = start | stop
+  Result = {ok, pid()} | {error, Reason}
 </source>
 
 ===== rb(Cmd, Opt) -> Result =====
 Types
 <source lang="erlang">
-  Result = 
+  Cmd = start
+  Opt = any()
+  Result = {ok, pid()} | {error, Reason}
 </source>
 
 ===== logon() -> Result =====
 Types
 <source lang="erlang">
-  Result = 
+  Result = ok | {error, Reason}
 </source>
 
 ===== logon(RegEx) -> Result =====
 Types
 <source lang="erlang">
-  Result = 
+  RegEx = string()
+  Result = ok | {error, Reason}
 </source>
 
 ===== logoff() -> Result =====
 Types
 <source lang="erlang">
-  Result = 
+  Result = ok | {error, Reason}
 </source>
 
 ===== q() -> Result =====
 Types
 <source lang="erlang">
-  Result = 
+  Result = ok | {error, Reason}
 </source>
 
 ===== tail() -> Result =====
 Types
 <source lang="erlang">
-  Result = 
+  Result = string()
 </source>
 
 ===== tail(Req) -> Result =====
 Types
 <source lang="erlang">
-  Result = 
+  Req = tail_request()
+  Result = string()
 </source>
 
 ===== tail(Req, Cnt) -> Result =====
 Types
 <source lang="erlang">
-  Result = 
+  Req = tail_request()
+  Cnt = integer()
+  Result = string()
 </source>
 
 ===== fsm_events() -> Result =====
 Types
 <source lang="erlang">
-  Result = 
+  Result = [atom()]
 </source>
 
 == SEE ALSO ==
