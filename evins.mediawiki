@@ -17,7 +17,7 @@ role_config() =
   {role, ID :: atom(), iface, RoleSpec} |
   {role, ID :: atom(), params, RoleParams :: [any()], iface, RoleSpec}
 
-mfs_config() = {mfa, ID :: atom(), run, [any()]}
+mfa_config() = {mfa, ID :: atom(), run, [any()]}
 
 RoleSpec = 
   {role,Role::atom(),iface,{cowboy,Address,Port}} |
@@ -60,14 +60,14 @@ Types
 ===== store_config() -> Result =====
 Types
 <source lang="erlang">
-  Result = ok | {error, Reason} 
+  Result = ok | {error, Reason :: any()} 
 </source>
 
 ===== store_config(Path) -> Result =====
 Types
 <source lang="erlang">
   Path = string()
-  Result = ok | {error, Reason}
+  Result = ok | {error, Reason :: any()}
 </source>
 
 ===== config() -> Result =====
@@ -79,7 +79,7 @@ Types
 ===== config(ModID) -> Result =====
 Types
 <source lang="erlang">
-  Result = module_config() | {error, Reason}
+  Result = module_config() | {error, Reason :: any()}
 </source>
 
 ===== configured_modules() -> Result =====
@@ -91,14 +91,14 @@ Types
 ===== update_config(Path) -> Result =====
 Types
 <source lang="erlang">
-  Result = ok | {error, Reason}
+  Result = ok | {error, Reason :: any()}
 </source>
 
 ===== sign_config(Path) -> Result =====
 Types
 <source lang="erlang">
   Path = string()
-  Result = ok | {error, Reason} | [{badTerm, Reason}]
+  Result = ok | {error, Reason :: any()} | [{badTerm, Reason :: any}]
 </source>
 
 ===== loaded_modules() -> Result =====
@@ -119,79 +119,91 @@ Types
 <source lang="erlang">
   ModID = atom()
   ModIDNew = atom()
-  Result = ok | {error, Reason}
+  Result = ok | {error, Reason :: any()}
 </source>
 
 ===== mfa(ModID) -> Result =====
 Types
 <source lang="erlang">
-  Result = 
+  ModID = atom()
+  Result = mfa_config() | {error, Reason}
 </source>
 
 ===== mfa(ModID, MFA) -> Result =====
 Types
 <source lang="erlang">
-  Result = 
+  ModID = atom()
+  MFA = mfa_config()
+  Result = ok | {error, Reason :: any()}
 </source>
 
 ===== supervisors() -> Result =====
 Types
 <source lang="erlang">
-  Result = 
+  Result = [pid()]
 </source>
 
 ===== module_parameters(ModID) -> Result =====
 Types
 <source lang="erlang">
-  Result = 
+  ModID = atom()
+  Result = [any()] | {error, Reason :: any()}
 </source>
 
 ===== module_parameters(ModID, Opts) -> Result =====
 Types
 <source lang="erlang">
-  Result = 
+  ModID = atom()
+  Opts = [any()]
+  Result = ok | {error, Reason :: any()}
 </source>
 
 ===== roles(ModID) -> Result =====
 Types
 <source lang="erlang">
-  Result = 
+  Result = [role_config()]
 </source>
 
-===== roles(ModID, RoleSpec, RoleSpecNew) -> Result =====
+===== roles(ModID, RoleCfg, RoleCfgNew) -> Result =====
 Types
 <source lang="erlang">
-  Result = 
+  ModID = atom()
+  RoleCfg = role_config()
+  RoleCfgNew = role_config()
+  Result = ok | {error, Reason :: any()}
 </source>
 
 ===== stop(ID) -> Result =====
 Types
 <source lang="erlang">
-  Result = 
+  ModID = atom()
+  Result = ok | {error, Reason :: any()}
 </source>
 
 ===== stop_all() -> Result =====
 Types
 <source lang="erlang">
-  Result = 
+  Result = [ok | {error, Reason :: any()}]
 </source>
 
-===== restart(ID) -> Result =====
+===== restart(ModID) -> Result =====
 Types
 <source lang="erlang">
-  Result = 
+  ModID = atom()
+  Result = ok | {error, Reason :: any()}
 </source>
 
 ===== restart_all() -> Result =====
 Types
 <source lang="erlang">
-  Result = 
+  Result = [ok | {error, Reason :: any()}]
 </source>
 
 ===== add(ModuleSpec) -> Result =====
 Types
 <source lang="erlang">
-  Result = 
+  ModuleSpec = module_config()
+  Result = ok | {error, Reason :: any()}
 </source>
 
 ===== delete(ModID) -> Result =====
