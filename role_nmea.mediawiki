@@ -15,10 +15,7 @@ Implements NMEA middle men as a role_worker behaviour (including proprietary Evo
 
   name_term() = 
     {'query', evo, Query :: string()} |
-    gga() | zda() | 
-    {rmc, UTC, Status, Lat, Lon, Speed, Tangle, Date, Magvar} | 
-    {hdg, Heading, DevS * Dev, VarS * Var} |
-    {hdt, Heading} |
+    gga() | zda() | rmc() | hdg() | hdt() |
     {xdr, Lst} |
     {vtg, TMGT,TMGM,Knots} |
     {tnthpr, Heading, HStatus, Pitch, PStatus, Roll, Status} |
@@ -38,25 +35,42 @@ Implements NMEA middle men as a role_worker behaviour (including proprietary Evo
     {evoseq,Sid,Total,MAddr,Range,Seq} |
     {simsvt, Total, Idx, Lst}
 
-  gga() = {gga,
-           UTC :: integer(),
-           Lat :: float(),
-           Lon :: float(),
-           Quality :: integer(),
-           Sat :: integer(),
-           HDilution :: float(),
-           Altitude :: float(),
-           GeoidSeparation :: float(),
-           Age :: integer(),
-           ID :: integer()}
+gga() = {gga,
+         UTC :: integer(),
+         Lat :: float(),
+         Lon :: float(),
+         Quality :: integer(),
+         Sat :: integer(),
+         HDilution :: float(),
+         Altitude :: float(),
+         GeoidSeparation :: float(),
+         Age :: integer(),
+         ID :: integer()}
 
-  zda() = {zda,
-           UTC :: integer(),
-           Day :: integer(),
-           Month :: integer(),
-           Year :: integer(),
-           ZoneHours :: integer(),
-           ZoneMinutes :: integer()}
+zda() = {zda,
+         UTC :: integer(),
+         Day :: integer(),
+         Month :: integer(),
+         Year :: integer(),
+         ZoneHours :: integer(),
+         ZoneMinutes :: integer()}
+
+rmc() = {rmc
+         UTC :: integer(),
+         Status :: active | void,
+         Lat :: float(),
+         Lon :: float(),
+         Speed :: float(),
+         Tangle :: float(),
+         Date :: integer(),
+         Magvar :: float}
+
+hdg() = {hdg,
+         Heading :: float(),
+         Deviation :: float(),
+         Variation :: float()}
+
+hdt() = {hdt, Heading :: float()}
 
 </source>
 
