@@ -9,7 +9,54 @@ Implements NMEA middle men as a role_worker behaviour (including proprietary Evo
 
 == DATA TYPES ==
 <source lang="erlang">
-  cfg() = 
+  cfg() = any()
+
+  nmea() = {nmea, name_term()}
+
+  name_term() = 
+    {'query', evo, Query :: string()} |
+    gga() | zda() | 
+    {rmc, UTC, Status, Lat, Lon, Speed, Tangle, Date, Magvar} | 
+    {hdg, Heading, DevS * Dev, VarS * Var} |
+    {hdt, Heading} |
+    {xdr, Lst} |
+    {vtg, TMGT,TMGM,Knots} |
+    {tnthpr, Heading, HStatus, Pitch, PStatus, Roll, Status} |
+    {dbs, DM} | 
+    {dbt, DM} |
+    {evossb, UTC, TID, S, Err, CS, FS, X, Y, Z, Acc, Pr, Vel} |
+    {evolbl, Type, Loc, Ser, Lat, Lon, Alt, Pressure} |
+    {evolbp, UTC, Basenodes, Address, Status, Lat, Lon, Alt, Pressure, SMean, Std} |
+    {evotap,Forward,Right,Down} |
+    {evotdp, Transceiver, Max_range, Sequence, LAx,LAy,LAz,HL,Yaw,Pitch,Roll} |
+    {evotpc,Pair,Praw,{Ptrans,PS},{Yaw,Pitch,Roll,AHRSS},HL} |
+    {evorcp, Type, activate, Substatus, Interval, Mode, Cycles, Broadcast, nothing, nothing} |
+    {evorcp, Type, deactivate, Substatus} |
+    {evorcp, Type, undefined, Substatus} |
+    {evorct,TX_utc,TX_phy,GPS,Pressure,AHRS,Lever_arm,HL} |
+    {evorcm,RX_utc,RX_phy,Src,RSSI,Int,PSrc,TS,AS,TSS,TDS,TDOAS} |
+    {evoseq,Sid,Total,MAddr,Range,Seq} |
+    {simsvt, Total, Idx, Lst}
+
+  gga() = {gga,
+           UTC :: integer(),
+           Lat :: float(),
+           Lon :: float(),
+           Quality :: integer(),
+           Sat :: integer(),
+           HDilution :: float(),
+           Altitude :: float(),
+           GeoidSeparation :: float(),
+           Age :: integer(),
+           ID :: integer()}
+
+  zda() = {zda,
+           UTC :: integer(),
+           Day :: integer(),
+           Month :: integer(),
+           Year :: integer(),
+           ZoneHours :: integer(),
+           ZoneMinutes :: integer()}
 
 </source>
 
@@ -40,21 +87,21 @@ Types
   Tail = binary()
   Chunk = binary()
   Cfg = cfg()
-  Result = 
+  Result = [[nmea_reply()], [error()], Raw :: binary(), More :: binary(), cfg()];
 </source>
 
 ===== from_term(Term, Cfg) -> Result =====
 Types
 <source lang="erlang">
-  Term = 
+  Term = nmea()
   Cfg = cfg()
-  Result = 
+  Result = [binary(), cfg()]
 </source>
 
-===== ctrl(Ctlr, Cfg) -> Result =====
+===== ctrl(Ctrl, Cfg) -> Result =====
 Types
 <source lang="erlang">
-  Ctrl = 
+  Ctrl = any()
   Cfg = cfg()
   Result = cfg()
 </source>
