@@ -1,6 +1,6 @@
 __NOTOC__ 
 == MODULE ==
-role_worker
+role_at
 
 == MODULE SUMMARY ==
 Implements EvoLogics acoustic modem AT/NET middle men as a role_worker behaviour
