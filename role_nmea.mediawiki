@@ -123,42 +123,49 @@ evotap() = {evotap,
             Down :: float()}
 
 evotdp() = {evotdp,
-            Transceiver,
-            Max_range,
-            Sequence,
-            LAx,
-            LAy,
-            LAz,
-            HL,
-            Yaw,
-            Pitch,
-            Roll}
+            Transceiver :: integer(),
+            Max_range :: integer(),
+            Sequence :: [integer()],
+            LeverArmForward :: float(),
+            LeverArmRight :: float(),
+            LeverArmDown :: float(),
+            HousingArm :: float(),
+            Yaw :: float(),
+            Pitch :: float(),
+            Roll :: float()}
 
 evotpc() = {evotpc,
-            Pair,
-            Praw,
-            {Ptrans,PS},
-            {Yaw,Pitch,Roll,AHRSS},
-            HL}
+            PressureAir :: float(),
+            PressureRaw :: float(),
+            {PressureTransducer :: float(), measurement_status()},
+            {Yaw :: float(), Pitch :: float(), Roll :: float(), measurement_status()},
+            HousingLen :: float()}
+
+measurement_status() = undefined | raw | interpolated | ready
 
 evorcp() = {evorcp,
-            Type,
+            Type :: evorcp_type(),
             activate,
-            Substatus,
-            Interval,
-            Mode,
-            Cycles,
-            Broadcast,
-            nothing,
-            nothing} |
+            Substatus :: string(),
+            Interval :: float(),
+            Mode :: pa | ra,
+            Cycles :: integer(),
+            Broadcast :: broadcast | nothing,
+            Reserved :: nothing,
+            Reserved :: nothing} |
            {evorcp,
-            Type,
+            Type :: evorcp_type(),
             deactivate,
-            Substatus} |
+            Substatus :: string()} |
            {evorcp,
-            Type,
+            Type :: evorcp_type(),
             undefined,
-            Substatus}
+            Substatus :: string()}
+
+evorcp_type() = georeference |
+                standard | 
+                {remote, Address :: integer()} |
+                {remote_calibrated, Address :: integer()}
 
 evorct() = {evorct,
             TX_utc,
