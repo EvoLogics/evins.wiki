@@ -19,6 +19,37 @@ Implements EvoLogics acoustic modem AT/NET middle men as a role_worker behaviour
     {ext_networking, yes|no} |
     {pid, integer() >= 0} 
 
+  at_term() =
+    {sync, Request :: string(), Sync :: sync()} |
+    {async, {pid, Pid :: integer() >= 0}, Recv :: recv()} |
+    {async, Async :: async()}
+
+  sync() =
+    "string" |
+    {noise, integer(),integer(),integer(),integer(),binary()} |
+    {error, Reason :: string()} |
+    {busy, Busy :: string()}
+
+  async() =
+    {recvstart} | 
+    {recvend,*} | 
+    {sendstart,*} | 
+    {sendend,*} | 
+    {phyofF} |
+    {phyon} |
+    {usbllong,*} |
+    {usblangles,*} |
+    {usblphyp,*} |
+    {usblphyd,*}
+
+  recv() = 
+    {recv,*} | 
+    {recvim,*} |
+    {recvims,*} |
+    {recvpbm,*}
+
+  error() = {error, Reason :: any()}
+
 </source>
 
 == EXPORTS ==
@@ -29,7 +60,8 @@ Types
   Tail = binary()
   Chunk = binary()
   Cfg = cfg()
-  Result = 
+  Result = [[at_term()], [error()], Raw :: binary(), More :: binary(), cfg()];
+
 </source>
 
 ===== from_term(Term, Cfg) -> Result =====
