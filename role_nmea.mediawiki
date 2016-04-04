@@ -137,8 +137,10 @@ evotdp() = {evotdp,
 evotpc() = {evotpc,
             PressureAir :: float(),
             PressureRaw :: float(),
-            {PressureTransducer :: float(), measurement_status()},
-            {Yaw :: float(), Pitch :: float(), Roll :: float(), measurement_status()},
+            {PressureTransducer :: float(),
+             measurement_status()},
+            {Yaw :: float(), Pitch :: float(), Roll :: float(),
+             measurement_status()},
             HousingLen :: float()}
 
 measurement_status() = undefined | raw | interpolated | ready
