@@ -14,25 +14,10 @@ Implements NMEA middle men as a role_worker behaviour (including proprietary Evo
   nmea() = {nmea, name_term()}
 
   name_term() = 
-    gga() | zda() | rmc() | hdg() | hdt() | xdr() |
-    evo_query() |
-    {vtg, TMGT,TMGM,Knots} |
-    {tnthpr, Heading, HStatus, Pitch, PStatus, Roll, Status} |
-    {dbs, DM} | 
-    {dbt, DM} |
-    {evossb, UTC, TID, S, Err, CS, FS, X, Y, Z, Acc, Pr, Vel} |
-    {evolbl, Type, Loc, Ser, Lat, Lon, Alt, Pressure} |
-    {evolbp, UTC, Basenodes, Address, Status, Lat, Lon, Alt, Pressure, SMean, Std} |
-    {evotap,Forward,Right,Down} |
-    {evotdp, Transceiver, Max_range, Sequence, LAx,LAy,LAz,HL,Yaw,Pitch,Roll} |
-    {evotpc,Pair,Praw,{Ptrans,PS},{Yaw,Pitch,Roll,AHRSS},HL} |
-    {evorcp, Type, activate, Substatus, Interval, Mode, Cycles, Broadcast, nothing, nothing} |
-    {evorcp, Type, deactivate, Substatus} |
-    {evorcp, Type, undefined, Substatus} |
-    {evorct,TX_utc,TX_phy,GPS,Pressure,AHRS,Lever_arm,HL} |
-    {evorcm,RX_utc,RX_phy,Src,RSSI,Int,PSrc,TS,AS,TSS,TDS,TDOAS} |
-    {evoseq,Sid,Total,MAddr,Range,Seq} |
-    {simsvt, Total, Idx, Lst}
+    gga() | zda() | rmc() | hdg() | hdt() | xdr() | vtg() | tnthpr() | 
+    dbs() | dbt() | simsvt() |
+    evo_query() | evossb() | evolbl() | evolbp() | evotap() |
+    evotdp() | evotpc() | evorcp() | evorct() | evorcm() | evoseq()
 
 gga() = {gga,
          UTC :: integer(),
@@ -73,7 +58,39 @@ hdt() = {hdt, Heading :: float()}
 
 zdr() = {zdr, [{Type :: string(), Data :: float(), Units :: string(), Name :: string()}]}
 
+vtg() = {vtg, TMGT,TMGM,Knots}
+
+tnthpr() = {tnthpr, Heading, HStatus, Pitch, PStatus, Roll, Status}
+
+dbs() = {dbs, DM}
+
+dbt() = {dbt, DM}
+
+simsvt() = {simsvt, Total, Idx, Lst}
+
 evo_query() = {'query', evo, Query :: string()}
+
+evossb() = {evossb, UTC, TID, S, Err, CS, FS, X, Y, Z, Acc, Pr, Vel}
+
+evolbl() = {evolbl, Type, Loc, Ser, Lat, Lon, Alt, Pressure}
+
+evolbp() = {evolbp, UTC, Basenodes, Address, Status, Lat, Lon, Alt, Pressure, SMean, Std}
+
+evotap() = {evotap,Forward,Right,Down}
+
+evotdp() = {evotdp, Transceiver, Max_range, Sequence, LAx,LAy,LAz,HL,Yaw,Pitch,Roll}
+
+evotpc() = {evotpc,Pair,Praw,{Ptrans,PS},{Yaw,Pitch,Roll,AHRSS},HL}
+
+evorcp() = {evorcp, Type, activate, Substatus, Interval, Mode, Cycles, Broadcast, nothing, nothing}|
+           {evorcp, Type, deactivate, Substatus} |
+           {evorcp, Type, undefined, Substatus}
+
+evorct() = {evorct,TX_utc,TX_phy,GPS,Pressure,AHRS,Lever_arm,HL}
+
+evorcm() = {evorcm,RX_utc,RX_phy,Src,RSSI,Int,PSrc,TS,AS,TSS,TDS,TDOAS}
+
+evoseq() = {evoseq,Sid,Total,MAddr,Range,Seq}
 
 </source>
 
