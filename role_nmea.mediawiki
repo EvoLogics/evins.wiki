@@ -14,9 +14,8 @@ Implements NMEA middle men as a role_worker behaviour (including proprietary Evo
   nmea() = {nmea, name_term()}
 
   name_term() = 
-    {'query', evo, Query :: string()} |
-    gga() | zda() | rmc() | hdg() | hdt() |
-    {xdr, Lst} |
+    gga() | zda() | rmc() | hdg() | hdt() | xdr() |
+    evo_query() |
     {vtg, TMGT,TMGM,Knots} |
     {tnthpr, Heading, HStatus, Pitch, PStatus, Roll, Status} |
     {dbs, DM} | 
@@ -71,6 +70,10 @@ hdg() = {hdg,
          Variation :: float()}
 
 hdt() = {hdt, Heading :: float()}
+
+zdr() = {zdr, [{Type :: string(), Data :: float(), Units :: string(), Name :: string()}]}
+
+evo_query() = {'query', evo, Query :: string()}
 
 </source>
 
