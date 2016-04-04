@@ -182,24 +182,24 @@ evorct() = {evorct,
             HousingLen :: float()}
 
 evorcm() = {evorcm,
-            RX_utc,
-            RX_phy,
-            Src,
-            RSSI,
-            Int,
-            PSrc,
-            TS,
-            AS,
-            TSS,
-            TDS,
-            TDOAS}
+            UTC :: float(),
+            PHY :: integer(),
+            Src :: integer(),
+            RSSI :: integer(),
+            Integrity :: integer() ,
+            Pressure :: float(),
+            PropagationTime :: integer(),
+            OtherAddresses :: [integer()],
+            PropagationTimeStatic :: [integer()],
+            PropagationTimeDynamic :: [integer()],
+            TimeDifferenceOfArrival :: [integer()]}
 
 evoseq() = {evoseq,
-            Sid,
-            Total,
-            MAddr,
-            Range,
-            Seq}
+            SequenceID :: integer(),
+            Total :: integer(),
+            Master :: integer(), 
+            Range :: integer(),
+            Sequence :: [integer()]}
 
 </source>
 
