@@ -1,5 +1,3 @@
-Welcome to the EviNS wiki!
-
 EviNS shell:
  * [[evins]]
 
