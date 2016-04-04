@@ -63,13 +63,17 @@ Implements EvoLogics acoustic modem AT/NET middle men as a role_worker behaviour
  
   at_request() = 
     {raw, Data :: binary} |
-    {at, {pid, Pid :: integer()}, "*SEND", Dst :: integer(), Data :: binary()} |
+    {at, {pid, Pid :: integer()},
+         "*SEND", Dst :: integer(), Data :: binary()} |
     {at, "*SEND", Dst :: integer(), Data:: binary()} |
-    {at, {pid, Pid :: integer()},"*SENDIM", Dst :: integer(), flag(), Data :: binary()} |
+    {at, {pid, Pid :: integer()},
+        "*SENDIM", Dst :: integer(), flag(), Data :: binary()} |
     {at,"*SENDIM", Dst :: integer(), flag(), Data :: binary()} |
-    {at, {pid, Pid :: integer()},"*SENDIMS",Dst :: integer(), Usec :: integer(), Data :: binary()} |
+    {at, {pid, Pid :: integer()},
+        "*SENDIMS",Dst :: integer(), Usec :: integer(), Data :: binary()} |
     {at,"*SENDIMS",Dst :: integer(), Usec :: integer(), Data :: binary()} |
-    {at, {pid, Pid :: integer()},"*SENDPBM", Dst :: integer(), Data :: binary()} |
+    {at, {pid, Pid :: integer()},
+        "*SENDPBM", Dst :: integer(), Data :: binary()} |
     {at,"*SENDPBM", Dst :: integer(), Data :: binary()} |
     {at, Req :: string(), Params :: string()}
 
