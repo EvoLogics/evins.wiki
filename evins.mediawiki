@@ -225,10 +225,12 @@ Types
   Result = [ok | {error, Reason :: any()}
 </source>
 
-===== cast(ModID, Message) -> Result =====
+===== cast(ModID, Role, Message) -> Result =====
 Types
 <source lang="erlang">
   ModID = atom()
+  Role = atom()
+  Message = {Cmd :: send | ctrl, any()}
   Result = ok | {error, Reason}
 </source>
 
