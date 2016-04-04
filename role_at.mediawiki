@@ -32,22 +32,31 @@ Implements EvoLogics acoustic modem AT/NET middle men as a role_worker behaviour
 
   async() =
     {recvstart} | 
-    {recvend,*} | 
-    {sendstart,*} | 
-    {sendend,*} | 
-    {phyofF} |
+    {recvend,integer(),integer(),integer(),integer()} | 
+    {recvfailed,float(),integer(),integer()} |
+    {sendstart,integer(),string(),integer(),integer()} | 
+    {sendend,integer(),string(),integer(),integer()} | 
+    {phyoff} |
     {phyon} |
-    {usbllong,*} |
-    {usblangles,*} |
-    {usblphyp,*} |
-    {usblphyd,*}
+    {usbllong,float(),float(),integer(),float(),float(),float(),
+              float(),float(),float(),float(),float(),float(),
+              integer(),integer(),integer(),float()} |
+    {usblangles,float(),float(),integer(),float(),float(),float(),
+              float(),float(),float(),float(),integer(),integer(),float()} |
+    {usblphyd,float(),float(),integer(),integer(),integer(),integer(),
+              integer(),integer(),integer(),integer(),integer(),integer()} |
+    {usblphyp,float(),float(),integer(),integer(),float(),float(),float(),
+            float(),float(),float(),float(),float(),float(),float(),float(),
+            float(),float(),float(),float(),float(),float(),float()}
 
   recv() = 
-    {recv,*} | 
-    {recvim,*} |
-    {recvims,*} |
-    {recvpbm,*}
+    {recv,integer(),integer(),integer(),integer(),integer(),integer(),integer(),float(),binary()} | 
+    {reclaim,integer(),integer(),integer(),flag(),integer(),integer(),integer(),float(),binary()} |
+    {recvims,integer(),integer(),integer(),integer(),integer(),integer(),integer(),float(),binary()} |
+    {recvpbm,integer(),integer(),integer(),integer(),integer(),integer(),float(),binary()}
 
+  flag() = ack | noack | force
+ 
   error() = {error, Reason :: any()}
 
 </source>
