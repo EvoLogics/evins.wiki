@@ -82,6 +82,21 @@ Implements EvoLogics acoustic modem AT/NET middle men as a role_worker behaviour
 </source>
 
 == EXPORTS ==
+===== start(Role_ID, Mod_ID, MM) -> Result =====
+Types
+<source lang="erlang">
+ RoleID = atom
+ ModID = atom
+ MiddleMen = mm()
+ Result = {ok,pid()} | ignore | {error,any()}
+</source>
+
+===== stop(Cfg) -> ok =====
+Types
+<source lang="erlang">
+  Cfg = cfg()
+</source>
+
 ===== to_term(Module, Tail, Chunk, Cfg) -> Result =====
 Types
 <source lang="erlang">
