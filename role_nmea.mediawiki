@@ -58,39 +58,136 @@ hdt() = {hdt, Heading :: float()}
 
 zdr() = {zdr, [{Type :: string(), Data :: float(), Units :: string(), Name :: string()}]}
 
-vtg() = {vtg, TMGT,TMGM,Knots}
+vtg() = {vtg,
+         TMGT :: float(),
+         TMGM :: float(),
+         Knots :: float()}
 
-tnthpr() = {tnthpr, Heading, HStatus, Pitch, PStatus, Roll, Status}
+tnthpr() = {tnthpr,
+            Heading :: float(), 
+            HStatus :: string(),
+            Pitch :: float(),
+            Status :: string(),
+            Roll :: float(),
+            RStatus :: string()}
 
-dbs() = {dbs, DM}
+dbs() = {dbs, DepthMeters :: float()}
 
-dbt() = {dbt, DM}
+dbt() = {dbt, DepthMeters :: float()}
 
-simsvt() = {simsvt, Total, Idx, Lst}
+simsvt() = {simsvt,
+            Total :: integer(),
+            Idx :: integer(),
+            [{Depth :: float(), Velocity:: float()}]}
 
 evo_query() = {'query', evo, Query :: string()}
 
-evossb() = {evossb, UTC, TID, S, Err, CS, FS, X, Y, Z, Acc, Pr, Vel}
+evossb() = {evossb,
+            UTC,
+            TID,
+            S,
+            Err,
+            CS,
+            FS,
+            X,
+            Y,
+            Z,
+            Acc,
+            Pr,
+            Vel}
 
-evolbl() = {evolbl, Type, Loc, Ser, Lat, Lon, Alt, Pressure}
+evolbl() = {evolbl,
+            Type,
+            Loc,
+            Ser,
+            Lat,
+            Lon,
+            Alt,
+            Pressure}
 
-evolbp() = {evolbp, UTC, Basenodes, Address, Status, Lat, Lon, Alt, Pressure, SMean, Std}
+evolbp() = {evolbp,
+            UTC,
+            Basenodes,
+            Address,
+            Status,
+            Lat,
+            Lon,
+            Alt,
+            Pressure,
+            SMean,
+            Std}
 
-evotap() = {evotap,Forward,Right,Down}
+evotap() = {evotap,
+            Forward,
+            Right,
+            Down}
 
-evotdp() = {evotdp, Transceiver, Max_range, Sequence, LAx,LAy,LAz,HL,Yaw,Pitch,Roll}
+evotdp() = {evotdp,
+            Transceiver,
+            Max_range,
+            Sequence,
+            LAx,
+            LAy,
+            LAz,
+            HL,
+            Yaw,
+            Pitch,
+            Roll}
 
-evotpc() = {evotpc,Pair,Praw,{Ptrans,PS},{Yaw,Pitch,Roll,AHRSS},HL}
+evotpc() = {evotpc,
+            Pair,
+            Praw,
+            {Ptrans,PS},
+            {Yaw,Pitch,Roll,AHRSS},
+            HL}
 
-evorcp() = {evorcp, Type, activate, Substatus, Interval, Mode, Cycles, Broadcast, nothing, nothing}|
-           {evorcp, Type, deactivate, Substatus} |
-           {evorcp, Type, undefined, Substatus}
+evorcp() = {evorcp,
+            Type,
+            activate,
+            Substatus,
+            Interval,
+            Mode,
+            Cycles,
+            Broadcast,
+            nothing,
+            nothing} |
+           {evorcp,
+            Type,
+            deactivate,
+            Substatus} |
+           {evorcp,
+            Type,
+            undefined,
+            Substatus}
 
-evorct() = {evorct,TX_utc,TX_phy,GPS,Pressure,AHRS,Lever_arm,HL}
+evorct() = {evorct,
+            TX_utc,
+            TX_phy,
+            GPS,
+            Pressure,
+            AHRS,
+            Lever_arm,
+            HL}
 
-evorcm() = {evorcm,RX_utc,RX_phy,Src,RSSI,Int,PSrc,TS,AS,TSS,TDS,TDOAS}
+evorcm() = {evorcm,
+            RX_utc,
+            RX_phy,
+            Src,
+            RSSI,
+            Int,
+            PSrc,
+            TS,
+            AS,
+            TSS,
+            TDS,
+            TDOAS}
 
-evoseq() = {evoseq,Sid,Total,MAddr,Range,Seq}
+evoseq() = {evoseq,
+            Sid,
+            Total,
+            MAddr,
+            Range,
+            Seq}
 
 </source>
 
