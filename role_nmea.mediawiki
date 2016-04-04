@@ -170,13 +170,16 @@ evorcp_type() = georeference |
                 {remote_calibrated, Address :: integer()}
 
 evorct() = {evorct,
-            TX_utc,
-            TX_phy,
-            GPS,
-            Pressure,
-            AHRS,
-            Lever_arm,
-            HL}
+            UTC:: float(),
+            PHY :: integer(),
+            {Lat :: float(), Lon :: float(), Alt :: float(),
+             measurement_status()},
+            {Pressure :: float(),
+             measuremnet_status()},
+            {Yaw :: float(), Pitch :: float(), Roll :: float(),
+             measurement_status()},
+            LeverArm :: {Forward :: float(), Right :: float(), Down :: float()},
+            HousingLen :: float()}
 
 evorcm() = {evorcm,
             RX_utc,
