@@ -53,11 +53,11 @@ Implements EvoLogics acoustic modem AT/NET middle men as a role_worker behaviour
     {recv,integer(),integer(),integer(),
           integer(),integer(),integer(),integer(),float(),binary()} | 
     {reclaim,integer(),integer(),integer(),
-          flag(),integer(),integer(),integer(),float(),binary()} |
+             flag(),integer(),integer(),integer(),float(),binary()} |
     {recvims,integer(),integer(),integer(),
-          integer(),integer(),integer(),integer(),float(),binary()} |
+             integer(),integer(),integer(),integer(),float(),binary()} |
     {recvpbm,integer(),integer(),integer(),
-          integer(),integer(),integer(),float(),binary()}
+             integer(),integer(),integer(),float(),binary()}
 
   flag() = ack | noack | force
  
