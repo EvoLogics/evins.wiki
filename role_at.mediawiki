@@ -19,7 +19,7 @@ Implements EvoLogics acoustic modem AT/NET middle men as a role_worker behaviour
     {ext_networking, yes|no} |
     {pid, integer() >= 0} 
 
-  at_term() =
+  at_reply() =
     {sync, Request :: string(), Sync :: sync()} |
     {async, {pid, Pid :: integer() >= 0}, Recv :: recv()} |
     {async, Async :: async()}
@@ -61,6 +61,18 @@ Implements EvoLogics acoustic modem AT/NET middle men as a role_worker behaviour
 
   flag() = ack | noack | force
  
+  at_request() = 
+    {raw, Data :: binary} |
+    {at, {pid, Pid :: integer()}, "*SEND", Dst :: integer(), Data :: binary()} |
+    {at, "*SEND", Dst :: integer(), Data:: binary()} |
+    {at, {pid, Pid :: integer()},"*SENDIM", Dst :: integer(), flag(), Data :: binary()} |
+    {at,"*SENDIM", Dst :: integer(), flag(), Data :: binary()} |
+    {at, {pid, Pid :: integer()},"*SENDIMS",Dst :: integer(), Usec :: integer(), Data :: binary()} |
+    {at,"*SENDIMS",Dst :: integer(), Usec :: integer(), Data :: binary()} |
+    {at, {pid, Pid :: integer()},"*SENDPBM", Dst :: integer(), Data :: binary()} |
+    {at,"*SENDPBM", Dst :: integer(), Data :: binary()} |
+    {at, Req :: string(), Params :: string()}
+
   error() = {error, Reason :: any()}
 
 </source>
@@ -73,16 +85,16 @@ Types
   Tail = binary()
   Chunk = binary()
   Cfg = cfg()
-  Result = [[at_term()], [error()], Raw :: binary(), More :: binary(), cfg()];
+  Result = [[at_reply()], [error()], Raw :: binary(), More :: binary(), cfg()];
 
 </source>
 
 ===== from_term(Term, Cfg) -> Result =====
 Types
 <source lang="erlang">
-  Term = 
+  Term = at_request()
   Cfg = cfg()
-  Result = 
+  Result = [binary(), cfg()]
 </source>
 
 ===== ctrl(Ctlr, Cfg) -> Result =====
