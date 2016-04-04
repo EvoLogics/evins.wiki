@@ -9,7 +9,15 @@ Implements EvoLogics acoustic modem AT/NET middle men as a role_worker behaviour
 
 == DATA TYPES ==
 <source lang="erlang">
-  cfg() = 
+  cfg() = any()
+
+  cfg_command() = 
+    {filter, at|net} | 
+    {mode, command|data} |
+    {waitsync, no|singleline|multiline|binary} |
+    {eol, string()} |
+    {ext_networking, yes|no} |
+    {pid, integer() >= 0} 
 
 </source>
 
@@ -35,7 +43,7 @@ Types
 ===== ctrl(Ctlr, Cfg) -> Result =====
 Types
 <source lang="erlang">
-  Ctrl = 
+  Ctrl = cfg_command()
   Cfg = cfg()
   Result = cfg()
 </source>
