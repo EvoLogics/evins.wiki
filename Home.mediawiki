@@ -1,3 +1,4 @@
+* [[getting_started|Getting started]]
 * [[arch|EviNS architecture]]
 * [[evins|EviNS shell]]
 * [[role_worker|Middleman behaviour role_worker]]
