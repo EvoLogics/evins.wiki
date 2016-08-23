@@ -1,0 +1,4 @@
+== EviNS architecture ==
+
+The EviNS framework running on the Erlang virtual machine comprises a set of independently running agents (see
+the figure below). Each agent is explicitly defined in the form of a finite state machine or a pushdown automata and is driven by events generated externally by interface processors or internally by event handles or timers. Each agent is fault-isolated. Incorrect agent implementation should not affect the behavior of an agent which doesn't have any errors.
