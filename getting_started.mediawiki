@@ -1,0 +1,42 @@
+== Installation ==
+
+=== Ubuntu 16.04 Xenial ===
+
+Download [https://www.erlang-solutions.com/resources/download.html pre-built binary package of erlang] version 18.3 for your OS:
+* [https://packages.erlang-solutions.com/erlang/esl-erlang/FLAVOUR_1_general/esl-erlang_18.3-1~ubuntu~xenial_amd64.deb Ubuntu Xenial (64-bit)]
+* [https://packages.erlang-solutions.com/erlang/esl-erlang/FLAVOUR_1_general/esl-erlang_18.3-1~ubuntu~xenial_i386.deb Ubuntu Xenial (32-bit)]
+<source lang="sh">
+sudo dpkg -i esl-erlang_18.3-1\~ubuntu\~xenial_amd64.deb
+</source>
+in case of unmet dependencies run
+<source lang="sh">
+sudo apt-get install -f
+sudo dpkg -i esl-erlang_18.3-1\~ubuntu\~xenial_amd64.deb
+</source>
+
+install package manager rebar and shell ash:
+<source lang="sh">
+sudo apt-get install rebar ash
+</source>
+
+clone EviNS source code from Github and compile the framework:
+<source lang="sh">
+git clone https://github.com/okebkal/evins.git 
+cd evins
+make
+</source>
+
+run evins:
+<source lang="sh">
+> _rel/evins/bin/evins console
+...
+Erlang/OTP 18 [erts-7.3] [source-d2a6d81] [64-bit] [async-threads:10] [hipe] [kernel-poll:false]
+
+=ERROR REPORT==== 23-Aug-2016::17:06:24 ===
+    {file,fsm_watch,95}
+    "Read/access error"
+    "/usr/local/etc/fsm.conf"
+    enoent
+Eshell V7.3  (abort with ^G)
+(evins@127.0.0.1)1> 
+</source>
