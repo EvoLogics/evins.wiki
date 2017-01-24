@@ -77,17 +77,44 @@ handle_event(MM, #sm{env = #{got_sync := Got_sync}} = SM, Term) ->
 Interface processors must be bound to the <tt>fsm</tt> implementation in the <tt>fsm_worker</tt> implementation module based on the configuration file.
 
 === Timers ===
-tbd
+
+Timer can be started using <tt>fsm:set_timeout/3</tt> call withing <tt>fsm</tt> implementation. This call modifies internal state <tt>SM</tt>, modified state is returned by <tt>fsm:set_timeout/3</tt>. When timer expires, <tt>Module:handle_event/3</tt> is called with <tt>Term</tt> parameter defined as double <tt>{timeout, Name}</tt>.
+
+In the example below any expired timer triggers event having the name of the expired timer:
+<source lang="erlang">
+handle_event(MM, #sm{env = #{got_sync := Got_sync}} = SM, Term) ->
+  case Term of
+    {timeout, Event} ->
+      fsm:run_event(MM, SM#sm{event=Event}, {});
+...
+</source>
 
 === Event preprocessor ===
 
-The central callback for event processing is a <tt>Module:handle_event/3</tt> that preprocesses the incoming messages. Here these messages received from the interface processors or from timers are transformed into events of the particular state machine. For each state a corresponding handler must be created, called on each event occurrence.
+The central callback for event processing is a <tt>Module:handle_event/3</tt> that preprocesses the incoming messages. Here these messages received from the interface processors or from timers are transformed into events of the particular state machine. 
+
+The message handling can be seen as internal state modification, the updated state must be returned by <tt>Module:handle_event/3</tt>. Internal state is passed as the first parameter <tt>SM</tt> and its updated value must be returned by <tt>Module:handle_event/3</tt>. The second input parameters <tt>MM</tt> identifies the interface processor, if <tt>Module:handle_event/3</tt> call is triggered by message arrival through an interface processor.
+The last processor contains either received from the interface processor message or double identifying expired timer.
+
+Based on the input parameters <tt>Module:handle_event/3</tt> either triggers events for the state machine and calls 
+<tt>fsm:run_event/3</tt> or handles the input in place if there is no need for state machine handlers calls.
+
+In the example below any received from an acoustic modem instant message is cast to interface processor <tt>triv_alt</tt>. Here, there is no need for the state machine update on the instant message reception.
+
+<source lang="erlang">
+handle_event(MM, #sm{env = #{got_sync := Got_sync}} = SM, Term) ->
+  case Term of
+...
+    {async, _PID, {recvim,_,_,_,_,_,_,_,_, Payl}} ->
+      fsm:cast(SM, triv_alh, {send, {binary, list_to_binary([Payl,"\n"])} });
+...
+  end.
+</source>
 
 === Event handlers ===
 <!--
-The first parameter <tt>SM</tt> contains internal <tt>fsm</tt> state and the second one <tt>MM</tt> identifies the interface processor. 
+The first parameter <tt>SM</tt> contains internal <tt>fsm</tt> state and
 
-The message handling can be seen as internal state modification, the updated state must be returned by <tt>Module:handle_event/3</tt>.
 
 transmission using fsm:cast/fsm:broadcast
 -->
