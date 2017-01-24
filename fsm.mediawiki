@@ -112,13 +112,46 @@ handle_event(MM, #sm{env = #{got_sync := Got_sync}} = SM, Term) ->
 </source>
 
 === Event handlers ===
-<!--
-The first parameter <tt>SM</tt> contains internal <tt>fsm</tt> state and
 
+When <tt>fsm:run_event/3</tt> is called, <tt>fsm</tt> searches for a transition, matched to the <tt>state</tt>, <tt>event</tt> and transition <tt>table</tt> of the internal state <tt>SM</tt>. If the transition is found, <tt>state</tt> is updated and corresponding event handler of the <tt>fsm</tt> behavior implementation is called.
+The internal state <tt>SM</tt> is passed as the first parameter of <tt>fsm:run_event/3</tt>.
 
-transmission using fsm:cast/fsm:broadcast
--->
-tbd
+For example, let's assume, the transition table is defined as in [[fsm#state-transition-table|the example above]], the current state is <tt>idle</tt> and event is <tt>send_data</tt>. On <tt>fsm:run_event/3</tt> call from the module 
+[https://github.com/okebkal/evins/blob/master/src/fsm_triv_alh.erl fsm_triv_alh.erl] state will be updated to <tt>transmit</tt> and <tt>fsm_triv_alh:handle_transmit/3</tt> will be called. Updated by the  <tt>fsm_triv_alh:handle_transmit/3</tt> internal state value will be returned by <tt>fsm:run_event/3</tt> call.
+
+In the example below you can see the implementation of <tt>fsm_triv_alh:handle_transmit/3</tt>:
+<source lang="erlang">
+handle_transmit(_MM, #sm{event = Event} = SM, Term) ->
+  Payl =
+    case Term of
+      {send_data, P}          -> P;
+      _ when Event == backoff -> env:get(SM, delayed_msg)
+    end,
+  [
+   env:put(__,got_sync,false),   
+   fsm:clear_timeout(__, backoff),
+   update_backoff(__, decrement),
+   fsm:send_at_command(__, {at,{pid,0},"*SENDIM",255,noack,Payl}),
+   fsm:set_event(__, data_sent)
+  ] (SM).
+</source>
+
+In the implementation above payload data is extracted from <tt>Term</tt> and after that sequence of calls is defined as a pipeline, where each returned value of the next call is provided as an input parameter of the next call in place of <tt>__</tt>. The pipeline is Erlang syntax extension defined in [https://github.com/stolen/pipeline].
+
+The implementation below is equivalent to the previous one using standard Erlang syntax. 
+<source lang="erlang">
+handle_transmit(_MM, #sm{event = Event} = SM, Term) ->
+  Payl =
+    case Term of
+      {send_data, P}          -> P;
+      _ when Event == backoff -> env:get(SM, delayed_msg)
+    end,
+  SM1 = env:put(SM,got_sync,false),   
+  SM2 = fsm:clear_timeout(SM1, backoff),
+  SM3 = update_backoff(SM2, decrement),
+  SM4 = fsm:send_at_command(SM3, {at,{pid,0},"*SENDIM",255,noack,Payl}),
+  fsm:set_event(SM4, data_sent).
+</source>
 
 == DATA TYPES ==
 <source lang="erlang">
