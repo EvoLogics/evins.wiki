@@ -3,7 +3,21 @@ __NOTOC__
 fsm
 
 == MODULE SUMMARY ==
-Generic fsm behaviour
+
+Each agent is explicitly defined in the form of [[#Transitions table|a finite state machine or a pushdown automata]] and is driven by events generated externally by [[#Interface Processors|interface processors] or internally by [[#Event handlers|event handles]] or [[#Timers|timers]]. Each agent is fault-isolated. Incorrect agent implementation should not affect the behavior of an agent which doesn't have any errors. 
+
+=== Transitions table ===
+
+=== Interface Processors ===
+
+Agents are connected to each other and to external processes via interface processors, converting raw data coming from external interfaces to well-defined messages and messages received from the corresponding agents back to raw data. Each agent specify particular interface processors required to be connected to it. 
+
+Interface processors implement role_worker behavior, described in [[role_worker]].
+
+=== Timers ===
+
+=== Event handlers ===
+
 
 == DESCRIPTION ==
 
