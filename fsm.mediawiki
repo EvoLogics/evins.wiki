@@ -6,6 +6,8 @@ __NOTOC__
 
 Each agent is explicitly defined in the form of [[fsm#state-transition-table|a finite state machine or a pushdown automation]] and is driven by events generated externally by [[fsm#interface-processors|interface processors]] or internally by [[fsm#event-handlers|event handles]] or [[fsm#timers|timers]]. Each agent is fault-isolated. Incorrect agent implementation should not affect the behavior of an agent which doesn't have any errors. 
 
+== DESCRIPTION ==
+
 === State transition table ===
 
 State transition table defines [https://en.wikipedia.org/wiki/Finite-state_machine finite state machine] or [https://en.wikipedia.org/wiki/Pushdown_automaton pushdown automation] in the form of list of transitions <tt>trans()</tt>, returned by [[fsm#moduletrans---result|<tt>Module:trans/0</tt>]]. Each transition <tt>state_trans()</tt> is a tuple of a state and a list of transitions to another state. The transitions <tt>trans_arrow()</tt> are double tuple or quadruple. If you have only double tuples as <tt>trans_arrow()</tt> in a transition table, this table defines finite state machine, otherwise it is a pushdown automation.
@@ -58,16 +60,38 @@ Agents are connected to each other and to external processes via interface proce
 
 Interface processors implement [[role_worker|<tt>role_worker</tt>]] behavior.
 
+When new messages arrive from an interface processor, <tt>Module:handle_event/3</tt> is called, the message is passed as a third parameter <tt>Term</tt>. The <tt>Term</tt> reception may trigger event in the <tt>Module:handle_event/3</tt> and cause the <tt>fsm:run_event/3</tt> call.
+
+In the example below, if double tuple is received from any interface processor and the first tuple element is an atom <tt>send_data</tt>, event <tt>send_data</tt> is triggered by modifying <tt>event</tt> field of the internal state <tt>SM</tt> and <tt>fsm:run_event/3</tt> is called to handle this event according to the state transition table.
+
+<source lang="erlang">
+handle_event(MM, #sm{env = #{got_sync := Got_sync}} = SM, Term) ->
+  case Term of
+...
+    {send_data, _} when Got_sync ->
+      fsm:run_event(MM, SM#sm{event=send_data}, Term);
+...
+  end.
+</source>
+
+Interface processors must be bound to the <tt>fsm</tt> implementation in the <tt>fsm_worker</tt> implementation module based on the configuration file.
+
 === Timers ===
 tbd
+
 === Event preprocessor ===
 
 The central callback for event processing is a <tt>Module:handle_event/3</tt> that preprocesses the incoming messages. Here these messages received from the interface processors or from timers are transformed into events of the particular state machine. For each state a corresponding handler must be created, called on each event occurrence.
 
 === Event handlers ===
-tbd
+<!--
+The first parameter <tt>SM</tt> contains internal <tt>fsm</tt> state and the second one <tt>MM</tt> identifies the interface processor. 
 
-== DESCRIPTION ==
+The message handling can be seen as internal state modification, the updated state must be returned by <tt>Module:handle_event/3</tt>.
+
+transmission using fsm:cast/fsm:broadcast
+-->
+tbd
 
 == DATA TYPES ==
 <source lang="erlang">
