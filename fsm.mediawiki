@@ -1,23 +1,71 @@
 __NOTOC__ 
 == MODULE ==
-fsm
+<tt>fsm</tt> behavior 
 
 == MODULE SUMMARY ==
 
-Each agent is explicitly defined in the form of [[fsm#transitions-table|a finite state machine or a pushdown automata]] and is driven by events generated externally by [[fsm#interface-processors|interface processors]] or internally by [[fsm#event-handlers|event handles]] or [[fsm#timers|timers]]. Each agent is fault-isolated. Incorrect agent implementation should not affect the behavior of an agent which doesn't have any errors. 
+Each agent is explicitly defined in the form of [[fsm#state-transition-table|a finite state machine or a pushdown automation]] and is driven by events generated externally by [[fsm#interface-processors|interface processors]] or internally by [[fsm#event-handlers|event handles]] or [[fsm#timers|timers]]. Each agent is fault-isolated. Incorrect agent implementation should not affect the behavior of an agent which doesn't have any errors. 
 
-=== Transitions table ===
+=== State transition table ===
+
+State transition table defines [https://en.wikipedia.org/wiki/Finite-state_machine finite state machine] or [https://en.wikipedia.org/wiki/Pushdown_automaton pushdown automation] in the form of list of transitions <tt>trans()</tt>, returned by [[fsm#moduletrans---result|<tt>Module:trans/0</tt>]]. Each transition <tt>state_trans()</tt> is a tuple of a state and a list of transitions to another state. The transitions <tt>trans_arrow()</tt> are double tuple or quadruple. If you have only double tuples as <tt>trans_arrow()</tt> in a transition table, this table defines finite state machine, otherwise it is a pushdown automation.
+
+The requirement to define a state transition table explicitly and the support of pushdown automation option are key differences from the standard Erlang behaviors <tt>gen_fsm</tt> and <tt>gen_statem</tt>.
+
+Below is an example of a state transition table, defined as macro <tt>?TRANS</tt> returned by callback <tt>trans()</tt> in <tt>fsm</tt> behavior implementation [https://github.com/okebkal/evins/blob/master/src/fsm_triv_alh.erl src/fsm_triv_alh.erl]:
+<source lang="erlang">
+-define(TRANS, [
+                {idle,
+                 [{internal, idle},
+                  {answer_timeout, idle},
+                  {send_data, transmit},
+                  {backoff, transmit},
+                  {sendend, idle},
+                  {recvend, idle},
+                  {sendstart, sense},
+                  {recvstart, sense}
+                 ]},
+                {transmit,
+                 [{data_sent, idle}
+                 ]},
+                {sense,
+                 [{answer_timeout, sense},
+                  {backoff, sense},
+                  {send_data, sense},
+                  {sendstart, sense},
+                  {recvstart, sense},
+                  {sendend, idle},
+                  {recvend, idle}
+                 ]},
+                {alarm,[]}
+               ]).
+trans() -> ?TRANS.
+</source>
+
+The defined above finite state machine has states <tt>idle</tt>, <tt>transmit</tt>, <tt>sense</tt> and <tt>alarm</tt> and events <tt>internal</tt>, <tt>answer_timeout</tt>, <tt>send_data</tt>, <tt>backoff</tt>, <tt>sendend</tt>, <tt>recvend</tt>, <tt>sendstart</tt>, <tt>recvstart</tt>, <tt>data_sent</tt>. Per default transition occurs to the state <tt>alarm</tt>, if a reaction on some specific event is not defined in the state transition table in any given state.
+
+States and events in the state transition tables can be any atom. The <tt>fsm</tt> behavior implementation must export event handlers for each event. Handle function name is build as <tt>handle_</tt> plus the state name.
+For the defined above transition tables the following handlers are implemented and exported in the [https://github.com/okebkal/evins/blob/master/src/fsm_triv_alh.erl src/fsm_triv_alh.erl]:
+<source lang="erlang">
+-export([handle_idle/3, handle_alarm/3, handle_sense/3, handle_transmit/3]).
+</source>
+
+The handler are not called explicitly in the <tt>fsm</tt> implementation. The corresponding to the current state and event handler call occurs from <tt>fsm:run_event()/3</tt>. The <tt>fsm:run_event()/3</tt> must be used in the <tt>Module:handle_event/3</tt> callback implementation, when incoming messages are [[fsm#event-preprocessor|preprocessed]] and converted to the event.
 
 === Interface Processors ===
 
 Agents are connected to each other and to external processes via interface processors, converting raw data coming from external interfaces to well-defined messages and messages received from the corresponding agents back to raw data. Each agent specify particular interface processors required to be connected to it. 
 
-Interface processors implement role_worker behavior, described in [[role_worker]].
+Interface processors implement [[role_worker|<tt>role_worker</tt>]] behavior.
 
 === Timers ===
+tbd
+=== Event preprocessor ===
+
+The central callback for event processing is a <tt>Module:handle_event/3</tt> that preprocesses the incoming messages. Here these messages received from the interface processors or from timers are transformed into events of the particular state machine. For each state a corresponding handler must be created, called on each event occurrence.
 
 === Event handlers ===
-
+tbd
 
 == DESCRIPTION ==
 
@@ -141,7 +189,7 @@ Types
 
 == CALLBACK FUNCTIONS ==
 The following functions must be exported from a fsm callback module.
-== EXPORTS ==
+
 ===== Module:start_link(SM) -> Result =====
 Types
 <source lang="erlang">
@@ -156,7 +204,7 @@ Types
   Result = sm()
 </source>
 
-===== Module:stop(SM) -> ok ====
+===== Module:stop(SM) -> ok =====
 Types
 <source lang="erlang">
   SM = sm()
@@ -171,19 +219,19 @@ Types
   Result = sm()
 </source>
 
-===== trans() -> Result =====
+===== Module:trans() -> Result =====
 Types
 <source lang="erlang">
   Result = trans()
 </source>
 
-===== final() -> Result =====
+===== Module:final() -> Result =====
 Types
 <source lang="erlang">
   Result = [atom()]
 </source>
 
-===== init_event() -> Result =====
+===== Module:init_event() -> Result =====
 Types
 <source lang="erlang">
   Result = atom()
