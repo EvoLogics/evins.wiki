@@ -4,7 +4,7 @@ fsm
 
 == MODULE SUMMARY ==
 
-Each agent is explicitly defined in the form of [[fsm#transitions-table|a finite state machine or a pushdown automata]] and is driven by events generated externally by [[fsm#interface-processors|interface processors]] or internally by [[fsm#event-handlers|event handles]] or [[evens#timers|timers]]. Each agent is fault-isolated. Incorrect agent implementation should not affect the behavior of an agent which doesn't have any errors. 
+Each agent is explicitly defined in the form of [[fsm#transitions-table|a finite state machine or a pushdown automata]] and is driven by events generated externally by [[fsm#interface-processors|interface processors]] or internally by [[fsm#event-handlers|event handles]] or [[fsm#timers|timers]]. Each agent is fault-isolated. Incorrect agent implementation should not affect the behavior of an agent which doesn't have any errors. 
 
 === Transitions table ===
 
