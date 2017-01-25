@@ -4,17 +4,17 @@ __NOTOC__
 
 == MODULE SUMMARY ==
 
-Each agent is explicitly defined in the form of [[fsm#state-transition-table|a finite state machine or a pushdown automation]] and is driven by events generated externally by [[fsm#interface-processors|interface processors]] or internally by [[fsm#event-handlers|event handles]] or [[fsm#timers|timers]]. Each agent is fault-isolated. Incorrect agent implementation should not affect the behavior of an agent which doesn't have any errors. 
+Each agent is explicitly defined in the form of [[fsm#state-transition-table|a finite state machine or a pushdown automation]] and is driven by events, generated externally by [[fsm#interface-processors|interface processors]] or internally by [[fsm#event-handlers|event handles]] or [[fsm#timers|timers]]. Each agent is fault-isolated. Incorrect agent implementation should not affect the behavior of an error-free agent. 
 
 == DESCRIPTION ==
 
 === State transition table ===
 
-State transition table defines [https://en.wikipedia.org/wiki/Finite-state_machine finite state machine] or [https://en.wikipedia.org/wiki/Pushdown_automaton pushdown automation] in the form of list of transitions <tt>trans()</tt>, returned by [[fsm#moduletrans---result|<tt>Module:trans/0</tt>]]. Each transition <tt>state_trans()</tt> is a tuple of a state and a list of transitions to another state. The transitions <tt>trans_arrow()</tt> are double tuple or quadruple. If you have only double tuples as <tt>trans_arrow()</tt> in a transition table, this table defines finite state machine, otherwise it is a pushdown automation.
+A state transition table defines a [https://en.wikipedia.org/wiki/Finite-state_machine finite state machine] or [https://en.wikipedia.org/wiki/Pushdown_automaton pushdown automation] as a list of transitions <tt>trans()</tt>, returned by [[fsm#moduletrans---result|<tt>Module:trans/0</tt>]]. Each transition <tt>state_trans()</tt> is a tuple of a state and a list of transitions to another state. The transitions tuples <tt>trans_arrow()</tt> are doubles or quadruples. If you have only double tuples as <tt>trans_arrow()</tt> in a transition table, this table defines a finite state machine, otherwise it is a pushdown automation.
 
-The requirement to define a state transition table explicitly and the support of pushdown automation option are key differences from the standard Erlang behaviors <tt>gen_fsm</tt> and <tt>gen_statem</tt>.
+The requirement to explicitly define a state transition table and support of the pushdown automation option are the key differences from standard Erlang behaviors <tt>gen_fsm</tt> and <tt>gen_statem</tt>.
 
-Below is an example of a state transition table, defined as macro <tt>?TRANS</tt> returned by callback <tt>trans()</tt> in <tt>fsm</tt> behavior implementation [https://github.com/okebkal/evins/blob/master/src/fsm_triv_alh.erl src/fsm_triv_alh.erl]:
+Below is an example of a state transition table, defined as the <tt>?TRANS</tt> macro, returned by a <tt>trans()</tt> callback in the <tt>fsm</tt> behavior implementation [https://github.com/okebkal/evins/blob/master/src/fsm_triv_alh.erl src/fsm_triv_alh.erl]:
 <source lang="erlang">
 -define(TRANS, [
                 {idle,
@@ -44,25 +44,25 @@ Below is an example of a state transition table, defined as macro <tt>?TRANS</tt
 trans() -> ?TRANS.
 </source>
 
-The defined above finite state machine has states <tt>idle</tt>, <tt>transmit</tt>, <tt>sense</tt> and <tt>alarm</tt> and events <tt>internal</tt>, <tt>answer_timeout</tt>, <tt>send_data</tt>, <tt>backoff</tt>, <tt>sendend</tt>, <tt>recvend</tt>, <tt>sendstart</tt>, <tt>recvstart</tt>, <tt>data_sent</tt>. Per default transition occurs to the state <tt>alarm</tt>, if a reaction on some specific event is not defined in the state transition table in any given state.
+The finite state machine, defined above, has states <tt>idle</tt>, <tt>transmit</tt>, <tt>sense</tt> and <tt>alarm</tt> and events <tt>internal</tt>, <tt>answer_timeout</tt>, <tt>send_data</tt>, <tt>backoff</tt>, <tt>sendend</tt>, <tt>recvend</tt>, <tt>sendstart</tt>, <tt>recvstart</tt>, <tt>data_sent</tt>. By default, a transition to the <tt>alarm</tt> state occurs, if a reaction to a particular event is not defined in the state transition table in any given state.
 
-States and events in the state transition tables can be any atom. The <tt>fsm</tt> behavior implementation must export event handlers for each event. Handle function name is build as <tt>handle_</tt> plus the state name.
-For the defined above transition tables the following handlers are implemented and exported in the [https://github.com/okebkal/evins/blob/master/src/fsm_triv_alh.erl src/fsm_triv_alh.erl]:
+States and events in state transition tables can be any atom. The <tt>fsm</tt> behavior implementation must export event handlers for each event. The handle function name is built as <tt>handle_</tt> plus the state name.
+For transition tables, defined above, the following handlers are implemented and exported in the [https://github.com/okebkal/evins/blob/master/src/fsm_triv_alh.erl src/fsm_triv_alh.erl]:
 <source lang="erlang">
 -export([handle_idle/3, handle_alarm/3, handle_sense/3, handle_transmit/3]).
 </source>
 
-The handler are not called explicitly in the <tt>fsm</tt> implementation. The corresponding to the current state and event handler call occurs from <tt>fsm:run_event()/3</tt>. The <tt>fsm:run_event()/3</tt> must be used in the <tt>Module:handle_event/3</tt> callback implementation, when incoming messages are [[fsm#event-preprocessor|preprocessed]] and converted to the event.
+The handlers are not explicitly called in the <tt>fsm</tt> implementation. The handler call that corresponds to the current state and event occurs from <tt>fsm:run_event()/3</tt>. The <tt>fsm:run_event()/3</tt> must be used in the <tt>Module:handle_event/3</tt> callback implementation, when incoming messages are [[fsm#event-preprocessor|preprocessed]] and converted to an event.
 
 === Interface Processors ===
 
-Agents are connected to each other and to external processes via interface processors, converting raw data coming from external interfaces to well-defined messages and messages received from the corresponding agents back to raw data. Each agent specify particular interface processors required to be connected to it. 
+Agents are connected to each other and to external processes via interface processors. These convert incoming raw data from external interfaces to well-defined messages, and outgoing messages from corresponding agents - back to raw data. Each agent specifies particular interface processors, required to be connected to it. 
 
-Interface processors implement [[role_worker|<tt>role_worker</tt>]] behavior.
+Interface processors implement the [[role_worker|<tt>role_worker</tt>]] behavior.
 
-When new messages arrive from an interface processor, <tt>Module:handle_event/3</tt> is called, the message is passed as a third parameter <tt>Term</tt>. The <tt>Term</tt> reception may trigger event in the <tt>Module:handle_event/3</tt> and cause the <tt>fsm:run_event/3</tt> call.
+When new messages arrive from an interface processor, the <tt>Module:handle_event/3</tt> is called, the message is passed as a third parameter <tt>Term</tt>. The <tt>Term</tt> reception may trigger an event in the <tt>Module:handle_event/3</tt> and cause a <tt>fsm:run_event/3</tt> call.
 
-In the example below, if double tuple is received from any interface processor and the first tuple element is an atom <tt>send_data</tt>, event <tt>send_data</tt> is triggered by modifying <tt>event</tt> field of the internal state <tt>SM</tt> and <tt>fsm:run_event/3</tt> is called to handle this event according to the state transition table.
+In the example below, if double tuple is received from any interface processor and the first tuple element is the <tt>send_data</tt> atom, a <tt>send_data</tt> event is triggered by modification of the <tt>event</tt> field of the internal state <tt>SM</tt>, and <tt>fsm:run_event/3</tt> is called to handle this event according to the state transition table.
 
 <source lang="erlang">
 handle_event(MM, #sm{env = #{got_sync := Got_sync}} = SM, Term) ->
@@ -78,9 +78,10 @@ Interface processors must be bound to the <tt>fsm</tt> implementation in the <tt
 
 === Timers ===
 
-Timer can be started using <tt>fsm:set_timeout/3</tt> call withing <tt>fsm</tt> implementation. This call modifies internal state <tt>SM</tt>, modified state is returned by <tt>fsm:set_timeout/3</tt>. When timer expires, <tt>Module:handle_event/3</tt> is called with <tt>Term</tt> parameter defined as double <tt>{timeout, Name}</tt>.
+A timer can be started with a <tt>fsm:set_timeout/3</tt> call within the <tt>fsm</tt> implementation. This call modifies the <tt>SM</tt> internal state, new state is returned by <tt>fsm:set_timeout/3</tt>.
+When the timer expires, <tt>Module:handle_event/3</tt> is called with the <tt>Term</tt> parameter defined as a <tt>{timeout, Name}</tt> double.
 
-In the example below any expired timer triggers event having the name of the expired timer:
+In the example below, any expired timer triggers an event with a name that matches the expired timer's:
 <source lang="erlang">
 handle_event(MM, #sm{env = #{got_sync := Got_sync}} = SM, Term) ->
   case Term of
@@ -91,15 +92,15 @@ handle_event(MM, #sm{env = #{got_sync := Got_sync}} = SM, Term) ->
 
 === Event preprocessor ===
 
-The central callback for event processing is a <tt>Module:handle_event/3</tt> that preprocesses the incoming messages. Here these messages received from the interface processors or from timers are transformed into events of the particular state machine. 
+The central callback for event processing is <tt>Module:handle_event/3</tt> that pre-processes incoming messages. Here messages, received from interface processors or timers, are transformed into events of the particular state machine. 
 
-The message handling can be seen as internal state modification, the updated state must be returned by <tt>Module:handle_event/3</tt>. Internal state is passed as the first parameter <tt>SM</tt> and its updated value must be returned by <tt>Module:handle_event/3</tt>. The second input parameters <tt>MM</tt> identifies the interface processor, if <tt>Module:handle_event/3</tt> call is triggered by message arrival through an interface processor.
-The last processor contains either received from the interface processor message or double identifying expired timer.
+Message handling can be viewed as internal state modification, the updated state must be returned by <tt>Module:handle_event/3</tt>. Internal state is passed as the first parameter <tt>SM</tt> and its updated value must be returned by <tt>Module:handle_event/3</tt>. The second input parameter <tt>MM</tt> identifies the interface processor, if the <tt>Module:handle_event/3</tt> call was triggered by a message that arrived over the interface processor.
+The last parameter contains either the message, received from the interface processor, or a double that identifies the expired timer.
 
-Based on the input parameters <tt>Module:handle_event/3</tt> either triggers events for the state machine and calls 
-<tt>fsm:run_event/3</tt> or handles the input in place if there is no need for state machine handlers calls.
+Based on the input parameters, <tt>Module:handle_event/3</tt> either triggers events for the state machine and calls 
+<tt>fsm:run_event/3</tt>, or handles the input by itself if there is no need for calling the state machine's handlers.
 
-In the example below any received from an acoustic modem instant message is cast to interface processor <tt>triv_alt</tt>. Here, there is no need for the state machine update on the instant message reception.
+In the example below, any instant message, received from an acoustic modem, is cast to the <tt>triv_alt</tt> interface processor. Here, there is no need for updating the state machine with the reception of an instant message.
 
 <source lang="erlang">
 handle_event(MM, #sm{env = #{got_sync := Got_sync}} = SM, Term) ->
@@ -113,13 +114,14 @@ handle_event(MM, #sm{env = #{got_sync := Got_sync}} = SM, Term) ->
 
 === Event handlers ===
 
-When <tt>fsm:run_event/3</tt> is called, <tt>fsm</tt> searches for a transition, matched to the <tt>state</tt>, <tt>event</tt> and transition <tt>table</tt> of the internal state <tt>SM</tt>. If the transition is found, <tt>state</tt> is updated and corresponding event handler of the <tt>fsm</tt> behavior implementation is called.
-The internal state <tt>SM</tt> is passed as the first parameter of <tt>fsm:run_event/3</tt>.
+When <tt>fsm:run_event/3</tt> is called, <tt>fsm</tt> searches for a transition that matches the <tt>state</tt>, <tt>event</tt> and transition <tt>table</tt> of the internal state <tt>SM</tt>.
+If the transition is found, <tt>state</tt> is updated, and the corresponding event handler of the <tt>fsm</tt> behavior implementation is called.
+The internal state <tt>SM</tt> is passed as the first parameter of the <tt>fsm:run_event/3</tt>.
 
-For example, let's assume, the transition table is defined as in [[fsm#state-transition-table|the example above]], the current state is <tt>idle</tt> and event is <tt>send_data</tt>. On <tt>fsm:run_event/3</tt> call from the module 
-[https://github.com/okebkal/evins/blob/master/src/fsm_triv_alh.erl fsm_triv_alh.erl] state will be updated to <tt>transmit</tt> and <tt>fsm_triv_alh:handle_transmit/3</tt> will be called. Updated by the  <tt>fsm_triv_alh:handle_transmit/3</tt> internal state value will be returned by <tt>fsm:run_event/3</tt> call.
+For example, let us assume, that the transition table is defined as in [[fsm#state-transition-table|the example above]], the current state is <tt>idle</tt> and the event is <tt>send_data</tt>. Upon the <tt>fsm:run_event/3</tt> call from the 
+[https://github.com/okebkal/evins/blob/master/src/fsm_triv_alh.erl fsm_triv_alh.erl] module, the state will be updated to <tt>transmit</tt> and <tt>fsm_triv_alh:handle_transmit/3</tt> will be called. The internal state value, updated by the <tt>fsm_triv_alh:handle_transmit/3</tt>, will be returned by the <tt>fsm:run_event/3</tt> call.
 
-In the example below you can see the implementation of <tt>fsm_triv_alh:handle_transmit/3</tt>:
+See the implementation of <tt>fsm_triv_alh:handle_transmit/3</tt> in the example below:
 <source lang="erlang">
 handle_transmit(_MM, #sm{event = Event} = SM, Term) ->
   Payl =
@@ -136,9 +138,14 @@ handle_transmit(_MM, #sm{event = Event} = SM, Term) ->
   ] (SM).
 </source>
 
-In the implementation above payload data is extracted from <tt>Term</tt> and after that sequence of calls is defined as a pipeline, where each returned value of the next call is provided as an input parameter of the next call in place of <tt>__</tt>. The pipeline is Erlang syntax extension defined in [https://github.com/stolen/pipeline].
+In the implementation above, payload data is extracted from <tt>Term</tt>
+and the subsequent sequence of calls is formed as a pipeline.
+In the pipeline, each value, returned by a call, becomes the <tt>__</tt> input parameter of the next call.
 
-The implementation below is equivalent to the previous one using standard Erlang syntax. 
+The pipeline is an extension of Erlang syntax, defined in [https://github.com/stolen/pipeline].
+
+The implementation below uses standard Erlang syntax and is equivalent to the previous one.
+
 <source lang="erlang">
 handle_transmit(_MM, #sm{event = Event} = SM, Term) ->
   Payl =
