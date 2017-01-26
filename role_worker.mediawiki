@@ -1,12 +1,73 @@
 __NOTOC__ 
 == MODULE ==
-role_worker
+<tt>role_worker</tt> behavior
 
 == MODULE SUMMARY ==
-Generic role_worker behaviour
+
+The <tt>role_worker</tt> behavior takes care of communication via interfaces supported in the framework. For a behavior implementation it is required to define callbacks, responsible for parsing a raw data into user defined data structures (<tt>Module:to_term/3</tt>) and for generation of raw data from a user defined data structure (<tt>Module:from_term/2</tt>), initialization callback <tt>Module:start/3</tt>, configuration callback <tt>Module:ctrl/2</tt> and <tt>Module:stop/1</tt> called when the process is terminated. One <tt>fsm_mod_supervisor</tt> can supervise several interface processors according to the agent configuration. Useful examples of the interfaces processors are <tt>role_at</tt> (EvoLogics modem interface processor) and <tt>role_nmea</tt> (NMEA interface procerssor). 
 
 == DESCRIPTION ==
 
+=== Interface types ===
+
+[[fsm|Agents]] can interact with other agents and with external applications using interface processors of different types, as shown on the figure below:
+
+[[images/comms.png]]
+
+* TCP socket: <tt>tcp</tt>. This is the most common interface type, used by the interface processors, that can be used both for agent-to-agent and agent-to-external application interaction
+* Erlang port: <tt>port</tt>. Ports provide the basic mechanism for communication with the external world, providing a byte-oriented interface to an external program. This interface type can be used for the interaction of the agents with external applications only
+* Erlang message queue: <tt>erlang</tt>. The interface can be used for direct message exchange between agents without data parsing by interface processors
+* Web interface: <tt>cowboy</tt>. This interface type converts user actions in a web browser to messages delivered via interface processors to agents and generates necessary responses to the user requests. Server side is implemented using [https://github.com/ninenines/cowboy cowboy HTTP server]. Cowboy is a small, fast and modular HTTP server written in Erlang
+
+=== Configuration ===
+
+Interface processor configuration is defined by one of the following tuples
+<source lang="erlang">
+{role, Name, iface, Interface}
+or
+{role, Name, param, Param, iface, Interface}
+</source>
+where
+* <tt>Name</tt> is an atom, unequally identifying the interface processor
+* <tt>Param</tt> is an optional parameter passed as <tt>params</tt> of <tt>mm</tt> record to <tt>Module:start/3</tt>
+* <tt>Interface</tt> defines specific for the supported types interface parameters
+
+==== TCP socket ====
+
+Interface parameters of a TCP socket interface processor is defined by described below tuple
+<source lang="erlang">
+{socket, Address, Port, Type}
+</source>
+where 
+* <tt>Address</tt> is an IPv4 address string
+* <tt>Port</tt> a socket port number
+* <tt>Side</tt> is an atom <tt>client</tt> or <tt>server</tt>
+
+Configuration example
+<source lang="erlang">
+{role, nmea, iface, {socket, "10.1.0.12", 12000, server}}
+</source>
+
+==== Erlang port ====
+Interface parameters of an Erlang port interface processor is defined by described below tuple
+<source lang="erlang">
+{port, Port, PortSettings}
+</source>
+where 
+* <tt>Port</tt> a double tuple describing an external program to run
+* <tt>PortSettings</tt> port settings, directly passed as the second argument to <tt>erlang:open_port/2</tt> call
+
+If the first item of <tt>Port</tt> is one of the following atoms - <tt>spawn</tt>, <tt>spawn_driver</tt>, <tt>spawn_executable</tt>, <tt>fd</tt>, this tuple is passed as the first argument to <tt>erlang:open_port/2</tt>, otherwise it assumed to have the following format <tt>{Application,Executable}</tt> and tries to run an <tt>Executable</tt> for the <tt>Application</tt> private directory.
+
+Configuration example
+<source lang="erlang">
+{role,ext_example,iface,{port,{ext_example,ext_example},[]}}
+</source>
+
+==== Web interface ====
+tbd
+==== Erlang message queue ====
+tbd
 == DATA TYPES ==
 <source lang="erlang">
 mm() = 
