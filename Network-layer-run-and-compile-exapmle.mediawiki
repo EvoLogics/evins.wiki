@@ -172,7 +172,7 @@ NL,discovery,period,10
 
 == Data transmission ==
 === Get a list of routing protocols ===
-The Network layer multiplexer have 3 different routing protocols configured. To get the list of configured routing protocols run command:
+The Network layer multiplexer has 3 different routing protocols configured. To get the list of configured routing protocols run command:
 
 <source lang="bash">
 > nc localhost 10001
