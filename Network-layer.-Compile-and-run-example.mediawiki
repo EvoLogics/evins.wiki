@@ -36,7 +36,7 @@ AT?ZSL
 2 tcp://0.0.0.0:9202:lr|net -p 2 -l "\n"
 </source>
 
-If these ports are not opened, please read S2C Reference Manual (Interface configuration: the Interface String, p.17)
+More details about port configuration you can find in S2C Reference Manual (Interface configuration: the Interface String, p.17)
 
 Create configuration file ''/usr/local/etc/fsm.conf'':
 <source lang="bash">
