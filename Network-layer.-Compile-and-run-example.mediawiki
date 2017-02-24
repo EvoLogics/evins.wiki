@@ -9,8 +9,6 @@ make
 
 In the example below is assumed, that you have two 2 EvoLogics modems with IP addresses 192.168.0.178 and 192.168.0.179. Each of the modems has 3 opened ports 9200, 9201 and 9202 (one port for one network protocol). 
 
-=== Check modem configuration ===
-
 Configured network protocols:
 
 - 9200 - flooding routing protocol (sncfloodr)
@@ -19,6 +17,7 @@ Configured network protocols:
 
 - 9202 - information carrying routing protocol (icrpr)
 
+=== Check modem configuration ===
 
 Before start configuring EviNS, please check the modems have opened ports 9200, 9201 and 9202. To do that connect to the modems, see example below:
 
