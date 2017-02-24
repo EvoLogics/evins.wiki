@@ -9,6 +9,8 @@ make
 
 In the example below is assumed, that you have two 2 EvoLogics modems with IP addresses 192.168.0.178 and 192.168.0.179. Each of the modems has 3 opened ports 9200, 9201 and 9202 (one port for one network protocol). 
 
+=== Check modem configuration ===
+
 Configured network protocols:
 
 - 9200 - flooding routing protocol (sncfloodr)
@@ -37,6 +39,8 @@ AT?ZSL
 </source>
 
 More details about port configuration you can find in S2C Reference Manual (Interface configuration: the Interface String, p.17)
+
+=== EviNS configuration ===
 
 Create configuration file ''/usr/local/etc/fsm.conf'':
 <source lang="bash">
