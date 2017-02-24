@@ -7,7 +7,7 @@ make
 
 == Configuration file ==
 
-In the example below is assumed, that you have two 2 EvoLogics modems with IP addresses 192.168.0.178 and 192.168.0.179. Each of the modem has 3 opened ports 9200, 9201 and 9202 (one port for one network protocol). 
+In the example below is assumed, that you have two 2 EvoLogics modems with IP addresses 192.168.0.178 and 192.168.0.179. Each of the modems has 3 opened ports 9200, 9201 and 9202 (one port for one network protocol). 
 
 Configured network protocols:
 
@@ -16,6 +16,27 @@ Configured network protocols:
 - 9201 - static routing protocol (staticr)
 
 - 9202 - information carrying routing protocol (icrpr)
+
+
+Before start configuring EviNS, please check the modems have opened ports 9200, 9201 and 9202. To do that connect to the modems, see example below:
+
+<source lang="bash">
+> nc 192.168.0.178 9200
+AT?ZSL
+0 tcp://0.0.0.0:9200:lr|net -l "\n" -c 1 -x 1
+1 tcp://0.0.0.0:9201:lr|net -p 1 -l "\n"
+2 tcp://0.0.0.0:9202:lr|net -p 2 -l "\n"
+
+</source>
+<source lang="bash">
+> nc 192.168.0.179 9200
+AT?ZSL
+0 tcp://0.0.0.0:9200:lr|net -l "\n" -c 1 -x 1
+1 tcp://0.0.0.0:9201:lr|net -p 1 -l "\n"
+2 tcp://0.0.0.0:9202:lr|net -p 2 -l "\n"
+</source>
+
+If these ports are not opened, please read S2C Reference Manual (Interface configuration: the Interface String, p.17)
 
 Create configuration file ''/usr/local/etc/fsm.conf'':
 <source lang="bash">
