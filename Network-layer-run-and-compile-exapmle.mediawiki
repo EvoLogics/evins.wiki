@@ -89,7 +89,7 @@ Create configuration file ''/usr/local/etc/fsm.conf'':
 
 </source>
 
-Modules mux_nl1 and mux_nl2 open ports 10001 and 10002, which are configures as network layer multiplexer. So the user has one port with network layer interface to work with all 3 configured routing protocols(sncfloodr, staticr, icrpr).
+Modules mux_nl1 and mux_nl2 open ports 10001 and 10002. This ports are configured as network layer multiplexer. So the user has one port with network layer interface to work with all 3 configured routing protocols(sncfloodr, staticr, icrpr).
 
 == Run ==
 
@@ -107,4 +107,12 @@ and
 </source>
 
 
-=== Run discovery ===
+=== Run discovery procedure ===
+
+
+<source lang="bash">
+> nc localhost 10001
+NL,discovery,10,30
+NL,ok
+NL,routing,3->3,2->2,4->4
+</source>
