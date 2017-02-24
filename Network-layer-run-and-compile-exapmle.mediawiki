@@ -195,13 +195,13 @@ NL,set,protocol,staticr
 NL,ok
 </source>
 
-Try to transmit data, but static protocol has to routing information to destination node 2
+Try to transmit data, but static protocol has no routing information for destination node 2
 <source>
 NL,send,4,2,data
 NL,error,norouting
 </source>
 
-Run discovery procedure to update routing table for static routing
+Run discovery procedure to update the routing table for static routing
 <source>
 NL,discovery,10,30
 NL,ok
