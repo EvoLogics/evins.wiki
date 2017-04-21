@@ -1,4 +1,41 @@
-== Installation ==
+== Installation developer tools ==
+
+=== Debian ===
+1. Adding repository entry
+
+To add Erlang Solutions repository (including our public key for apt-secure) to your system, call the following commands:
+
+<source lang="sh">
+wget https://packages.erlang-solutions.com/erlang-solutions_1.0_all.deb
+sudo dpkg -i erlang-solutions_1.0_all.deb
+</source>
+
+Alternatively: adding the repository entry manually
+
+Add one of the following lines to your /etc/apt/sources.list (according to your distribution):
+
+<source>
+deb https://packages.erlang-solutions.com/debian jessie contrib
+</source>
+
+Next, add the Erlang Solutions public key for apt-secure using following commands:
+
+<source lang="sh">
+wget https://packages.erlang-solutions.com/debian/erlang_solutions.asc
+sudo apt-key add erlang_solutions.asc
+</source>
+
+2. Installing Erlang
+
+<source lang="sh">
+sudo apt-get update
+sudo apt-get install esl-erlang
+</source>
+
+Install additional software for building and deploy:
+<source lang="sh">
+sudo apt-get install rebar ash curl
+</source>
 
 === Ubuntu 16.04 Xenial ===
 
@@ -8,17 +45,18 @@ Download [https://www.erlang-solutions.com/resources/download.html pre-built bin
 <source lang="sh">
 sudo dpkg -i esl-erlang_18.3-1\~ubuntu\~xenial_amd64.deb
 </source>
-in case of unmet dependencies run
+In case of unmet dependencies run
 <source lang="sh">
 sudo apt-get install -f
 sudo dpkg -i esl-erlang_18.3-1\~ubuntu\~xenial_amd64.deb
 </source>
 
-install package manager rebar and shell ash:
+Install additional software for building and deploy:
 <source lang="sh">
 sudo apt-get install rebar ash curl
 </source>
 
+== Build ==
 clone EviNS source code from Github and compile the framework:
 <source lang="sh">
 git clone https://github.com/okebkal/evins.git 
@@ -32,7 +70,7 @@ run evins:
 ...
 Erlang/OTP 18 [erts-7.3] [source-d2a6d81] [64-bit] [async-threads:10] [hipe] [kernel-poll:false]
 
-=ERROR REPORT==== 23-Aug-2016::17:06:24 ===
+ =ERROR REPORT==== 23-Aug-2016::17:06:24 ===
     {file,fsm_watch,95}
     "Read/access error"
     "/usr/local/etc/fsm.conf"
