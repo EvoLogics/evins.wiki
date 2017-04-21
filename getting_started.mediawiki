@@ -16,7 +16,7 @@ sudo dpkg -i esl-erlang_18.3-1\~ubuntu\~xenial_amd64.deb
 
 install package manager rebar and shell ash:
 <source lang="sh">
-sudo apt-get install rebar ash
+sudo apt-get install rebar ash curl
 </source>
 
 clone EviNS source code from Github and compile the framework:
