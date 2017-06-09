@@ -548,9 +548,154 @@ NL,routing,3->3,2->2
 
 == Statistics commands ==
 === Get statistics of all neighbours ===
+Get statistics of all neighbours from start of program till the current time.
+{| class="wikitable"
+|-
+! Format
+| NL,get,statistics,neighbours
+|-
+! Answer
+| NL,statistics,neighbours,\nRole:relay/source neighbours:Neighbours count:Count total:Total\n...\n\n
+<br /> NL,statistics,neighbours,empty
+<br /> NL,statistics,neighbours,error
+|-
+!
+|-
+! Tuple for command
+| {nl,get,statistics,neighbours}
+|-
+! Tuple for answer
+| {nl,statistics,neighbours,NeighboursStats}
+<br /> {nl,statistics,neighbours,empty}
+<br /> {nl,statistics,neighbours,error}
+| NeighboursStats: list of tuples {Role,Neighbours,Count,Total}
+<br /> Role: atom
+<br /> Neighbours: integer
+<br /> Count: interger
+<br /> Total: integer
+|}
+
+Example:
+<source lang="bash">
+ # During the whole time, source node got statistics about neighbours with addresses 3 and 2
+ # The neighbour with address 3 was found 8 times of 10 possible
+NL,get,statistics,neighbours
+NL,statistics,neighbours,
+ source neighbour:3 count:8 total:10
+ source neighbour:2 count:4 total:10
+</source>
+
 === Get statistics of all paths ===
+From start of program till the current time. Applicable for routing protocols of path finding type.
+| class="wikitable"
+|-
+! Format
+| NL,get,statistics, paths
+|-
+! Answer
+| NL,statistics,paths,\nRole:relay/source path:Path duration:Duration count:Count total:Total\n...\n\n
+<br/> NL,statistics,paths,empty
+<br/> NL,statistics,paths,error
+|-
+!
+|-
+! Tuple for command
+| {nl,get,statistics,paths}
+|-
+! Tuple for answer
+| {nl,statistics,paths,Paths}
+<br /> {nl,statistics,paths,error}
+<br /> {nl,statistics,paths,empty}
+| Paths: list of tuples {Role,Path,Duration,Count,Total}
+<br /> Role: atom
+<br /> Path: list of integers
+<br /> Duration: integer
+<br /> Count: integer
+<br /> Total: integer
+|}
+
+Example:
+<source lang="bash">
+ # Current routing protocol does not have information about the paths
+NL,get,statistics,paths
+NL,statistics,error
+ # Source node with address 1 could build paths 1,2,3 and 1,2,4,3 with durations of 10 and 12 s
+ # Total tries 2. 1 time path – 1,2,3. 1 time path – 1,2,4,3
+NL,statistics,paths,
+ Source Path:1,2,3 Duration:10 Count:1 Total:2
+ Source Path:1,2,4,3 Duration:12 Count:1 Total:2
+</source>
+
 === Get statistics of all messages were sent ===
+From start of program till the current time. Applicable only for routing protocols with ack.
+{| class="wikitable"
+|-
+! Format
+| NL,get,statistics,data
+|-
+! Answer
+| NL,statistics,data,\nRole:relay/source Hash len:Len duration:Duration state:delivered/failed total:Total dst:Dst hops:Hops\n...\n\n
+<br /> NL,statistics,data,empty
+<br /> NL,statistics,data,error
+|-
+!
+|-
+! Tuple for command
+| {NL,get,statistics,data}
+|-
+! Tuple for answer
+| {NL,statistics,data,DataList}
+<br /> {NL,statistics,data,empty}
+<br /> {NL,statistics,data,error}
+| Role: atom
+<br /> Hash: integer
+<br /> Len: integer
+<br /> Duration:float
+<br /> State:atom
+<br /> Totat: integer
+<br /> Dst: integer
+<br /> Hops: integer
+|}
+
+Example:
+<source lang="bash">
+ # Error, applicable only for routing protocols with ack
+NL,get,statistics,data
+NL,statistics,error
+
+ # No data in statistics
+NL,get,statistics,data
+NL,statistics,empty
+
+NL,get,statistics,data
+NL,statistics,data,
+ Source Data: 0xabde Len:4 Duration:5.6 State:Delivered Total:1 Dst:4 Hops:1
+ Source Data: 0x1bdf Len:4 Duration:11.4 State:Delivered Total:1 Dst:4 Hops:2
+ Source Data: 0xabdf Len:4 Duration:9.9 State:Delivered Total:1 Dst:4 Hops:2
+
+</source>
 === Clear statistics data ===
+Remove data statitics 
+{| class="wikitable"
+|-
+! Format
+| NL,clear,statistics,data
+|-
+! Answer
+| NL,statistics,data,empty
+|-
+!
+|-
+! Tuple for command
+| {nl, clear, statistics, data}
+|-
+! Tuple for answer
+| {nl, statistics, data, empty}
+|}
+
+Example:
+<source lang="bash">
+</source>
 
 == State machine commands ==
 === Get current state of protocol ===
