@@ -164,14 +164,83 @@ NL,send,ok
 </source>
 
 == Receiving data ==
+{| class="wikitable"
+|-
+! Format
+| NL,recv,Datalen,Src,Dst,Data
+|-
+!
+|-
+! Tuples for asynchronous answers:
+| {nl, recv, Src, Dst, Data}
+| Src: interger <br /> Dst: integer <br /> Data: binary
+|}
+
 === Receive data ===
+Example:
+<source lang="bash">
+ # Local address 2 received data (length 4 bytes) from remote address 1
+NL,recv,4,1,2,test
+</source>
 
 == Local address commands ==
 === Set local address ===
+{| class="wikitable"
+|-
+! Format
+| NL,set,address,Addr
+|-
+! Answer
+| NL,address,Addr <br /> NL,address,error
+|-
+!
+|-
+! Tuples for command:
+| {nl, set, Addr}
+| Addr:integer
+|-
+! Tuples for answers:
+| {nl, address, Addr} <br /> {nl, address, error}
+|}
+
+Example:
+<source lang="bash">
+ # Set local address to address 1
+NL,set,address,1
+NL, address,1
+ # Set local address to address b. Address can be only integer
+NL,set,address,b
+NL, address,error
+</source>
+
 === Get local address ===
+{| class="wikitable"
+|-
+! Format
+| NL,get,address
+|-
+! Answer
+| NL,address,Addr
+|-
+!
+|-
+! Tuples for command:
+| {nl, get, Addr}
+|-
+! Tuples for answers:
+| {nl, address, Addr} <br /> Addr: integer
+|}
+
+Example:
+<source lang="bash">
+ # Get local address, local address is 1
+NL,get,address
+NL,address,1
+</source>
 
 == Protocol commands ==
 === Get list of all supported routing protocols ===
+
 === Get current routing protocol ===
 === Get more information about specific routing protocol ===
 === Set current routing protocol ===
