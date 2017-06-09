@@ -1,0 +1,208 @@
+== Help ==
+{| class="wikitable"
+|-
+! Format
+| ?
+|-
+! Answer
+| human readable text
+|-
+!
+|-
+! Tuple for command
+| {nl, get, help}
+|-
+! Tuple for answer
+| {nl, help, Bin}
+|}
+
+Example:
+<source lang="bash">
+?
+#=========================================== HELP ===========================================
+?                                              	- List of all commands
+#===================================== Send and receive ======================================
+NL,send,[<Datalen>],<Dst>,<Data>                - Send data, <Datalen> - optional
+NL,recv,<Datalen>,<Src>,<Dst>,<Data>            - Recv data
+#===================================== Immediate response =====================================
+NL,ok                                           - Message was accepted and will be transmitted
+NL,error                                       	- Message was not accepted and will be dropped
+NL,error,norouting                      	- Message was not accepted and will be dropped, no routing specified, only for static routing
+NL,busy                                       	- NL is busy, message will be dropped
+...
+</source>
+
+== Version ==
+{| class="wikitable"
+|-
+! Format
+| NL,get,version
+|-
+! Answer
+| NL,version,Major,Minor,Name
+|-
+!
+|-
+! Tuple for command
+| {nl, get, version}
+|-
+! Tuple for answer
+| {nl, version, Major, Minor, Description}
+|}
+
+Example:
+<source lang="bash">
+NL,get,version
+NL,version,0,1,mux:emb
+</source>
+
+== Sending data ==
+Send data to a remote address
+{| class="wikitable"
+|-
+! Format
+| NL,send[,Type],[Datalen],Dst,Data
+| Type: optional parameter, used for polling application, sensitive/tolerant/broadcast/alarm 
+<br /> Datalen: optional
+|-
+! Answer
+| NL,send,ok
+<br /> NL,send,error
+<br /> NL,send,busy
+|-
+! Asynchronous Answer
+| NL,delivered,Src,Dst
+<br /> NL,failed,Src,Dst
+|-
+!
+|-
+! Tuple for command
+| {nl, send, Dst, Data}, <br /> {nl, send, Type, Dst, Data}
+| Dst: interger <br /> Data: binary <br /> Type: atom
+|-
+! Tuple for answer
+| {nl, send, ok}
+<br /> {nl, send, error}
+<br /> {nl, send, busy}
+|-
+! Tuple for asynchronous answer
+| {nl, failed, Src, Dst}
+<br /> {nl, delivered, Src, Dst}
+|}
+
+=== Send data ===
+Example:
+<source lang="bash">
+ # Send data with data length 4 bytes to remote address 2
+NL,send,4,2,test
+NL,send,ok
+
+ # Send data to remote address 2
+NL,send,,2,test
+NL,send,ok
+
+ # Error, command was not accepted and will be dropped, wrong data length
+NL,send,2,2,test
+NL,send,error
+
+ # Channel is busy, message was not accepted and will be dropped
+NL,send,4,2,test
+NL,send,busy
+</source>
+
+Asynchronous answer is end-to-end and are supported only for routing protocols with ack.
+<source lang="bash">
+ # Send data with data length 4 bytes to remote address 2.
+ # Data was successfully delivered to remote address 2
+NL,send,4,2,test
+NL,send,ok
+NL,delivered,1,2
+
+ # Send data with data length 4 bytes to remote address 2.
+ # Data failed to deliver to remote address 2
+NL,send,4,2,test
+NL,send,ok
+NL,failed,1,2
+</source>
+
+=== Send data for polling application ===
+We have 4 types of messages: sensitive, tolerant, broadcast and alarm. The description below.
+{| class="wikitable"
+|-
+! Tolerant
+| Tolerant messages are queued and are never dropped. It will be sent if the remote address will be requested according the polling loop.
+|-
+! Sensitive
+| Sensitive messages are queued in a limited amount. If there are more than 3 of them, the oldest one weill be dropped. It will be sent if the remote address will be requested according the polling loop.
+|-
+! Broadcast
+| Broadcast message is not queued. This message type has priority over tolerant/sensitive messages. It will be sent first, another data will sent later.
+|-
+! Alarm
+| Alarm message will be be broadcasted through the whole network immediately. Everything will be ignored. The polling loop will be stopped.
+|}
+
+
+Example:
+<source lang="bash">
+ # Send tolerant data with data length 4 bytes to remote address 2.
+ # This message will be queued and will be sent if it will be requested in the polling loop
+NL,send,tolerant,4,2,test
+NL,send,ok
+ # Send sensitive data with data length 4 bytes to remote address 2.
+ # This message will be queued and dropped if the limit of queue is more than 3.
+NL,send,sensitive,4,2,test
+NL,send,ok
+ # Send broadcast message with data length 4 bytes to remote address 2. This message will not be queued.
+ # Ignoring all other messages, it will be sent as soon as possible according to the polling loop
+NL,send,broadcast,4,2,test
+NL,send,ok
+ # Send alarm message. Everything will be ignored. The polling will will be stopped.
+ # The alarm messages will be broadcasted through the whole network
+NL,send,alarm,4,2,test
+NL,send,ok
+</source>
+
+== Receiving data ==
+=== Receive data ===
+
+== Local address commands ==
+=== Set local address ===
+=== Get local address ===
+
+== Protocol commands ==
+=== Get list of all supported routing protocols ===
+=== Get current routing protocol ===
+=== Get more information about specific routing protocol ===
+=== Set current routing protocol ===
+
+== Routing commands ==
+=== Set current routing ===
+=== Get current routing ===
+
+== Neighbour commands ==
+=== Get current neighbours ===
+=== Set current neighbours ===
+=== Remove a neighbour from the current neighbour list ===
+
+== Statistics commands ==
+=== Get statistics of all neighbours ===
+=== Get statistics of all paths ===
+=== Get statistics of all messages were sent ===
+=== Clear statistics data ===
+
+== State machine commands ==
+=== Get current state of protocol ===
+=== Get state transitions backlog ===
+=== Reset state ===
+
+== Polling commands / Star topology ==
+=== Start discovery ===
+=== Stop discovery ===
+=== Get discovery parameters ===
+=== Set polling sequence ===
+=== Start polling ===
+=== Stop polling ===
+=== Flush buffer ===
+
+== Error handling ==
