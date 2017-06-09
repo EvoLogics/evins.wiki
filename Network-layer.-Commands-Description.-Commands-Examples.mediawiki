@@ -796,8 +796,96 @@ NL,state,idle
 
 == Polling commands / Star topology ==
 === Start discovery ===
+During discovery time, channel is busy
+
+{| class="wikitable"
+|-
+! Format
+|  NL,start,discovery,DiscoveryPeriod,DiscoveryTotalTime
+<br /> Discovery total time – during this time, a node will try to discover neighbours
+<br /> Discovery total time (s) / <Discovery period(s) times.
+|-
+! Answer
+| NL,discovery,ok
+|-
+! Asynchronous answer
+| NL,routing,A1->A2,A3->A4,..,default->DefaultAddr
+|-
+!
+|-
+! Tuple for command
+| {nl,start,discovery,Period,Total}
+| Period: integer
+<br /> Total:interger
+|-
+! Tuple for answer
+| {nl,discovery,ok}
+| {nl,routing,RoutingList}
+<br /> RoutingList: list of key-value pairs
+<br /> key - integer or atom
+<br /> value / default value - integer
+|}
+
+Example:
+<source lang="bash">
+ # Run discovery. After 30 s of discovery time (30/10 – 3 times sending broadcast),
+ # we will get asynchronous message. It means the end of discovery procedure
+NL,start,discovery,10,30
+NL,discovery,ok
+NL,routing,3->3,2->2,4->4
+</source>
+
 === Stop discovery ===
+{| class="wikitable"
+|-
+! Format
+| NL,stop,discovery
+|-
+! Answer
+| NL,discovery,ok
+|-
+!
+|-
+! Tuple for command
+| {nl,discovery,stop}
+|-
+! Tuple for answer
+| {nl,discovery,ok}
+|}
+
+Example:
+<source lang="bash">
+ # Stop discovery procedure
+NL,discovery,stop
+NL,discovery,ok
+</source>
+
 === Get discovery parameters ===
+{| class="wikitable"
+|-
+! Format
+| NL,get,discovery
+|-
+! Answer
+| NL,discovery,Period,Time
+|-
+!
+|-
+! Tuple for command
+| {nl,get,discovery}
+|-
+! Tuple for answer
+| {nl,discovery,Period,Time}
+| Time: integer
+|}
+
+Example:
+<source lang="bash">
+ # Total discovery time is 30 seconds, discovery period - 10
+NL,get,discovery
+NL,discovery,10,30
+</source>
+
 === Set polling sequence ===
 === Start polling ===
 === Stop polling ===
