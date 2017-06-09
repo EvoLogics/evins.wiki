@@ -946,6 +946,7 @@ NL,polling,error
  # Set polling sequence
 NL,set,polling,2,3,4
 NL,polling,2,3,4
+
 NL,start,polling,nb
 NL,polling,ok
 </source>
@@ -1002,3 +1003,8 @@ NL,buffer,ok
 </source>
 
 == Error handling ==
+In case of command parse error {NL,error} can be generated. 
+Answer: NL,error
+
+Tuple for answer:
+{nl,error}
