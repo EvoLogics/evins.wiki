@@ -62,7 +62,7 @@ Send data to a remote address
 |-
 ! Format
 | NL,send[,Type],[Datalen],Dst,Data
-| Type: optional parameter, used for polling application, sensitive/tolerant/broadcast/alarm 
+| Type: optional parameter, used for polling application, sensitive / tolerant / broadcast / alarm 
 <br /> Datalen: optional
 |-
 ! Answer
