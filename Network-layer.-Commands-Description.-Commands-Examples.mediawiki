@@ -240,19 +240,311 @@ NL,address,1
 
 == Protocol commands ==
 === Get list of all supported routing protocols ===
+{| class="wikitable"
+|-
+! Format
+| NL,get,protocols
+|-
+! Answer
+| NL,protocols,Protocol1,Protocol2,..,ProtocolN
+|-
+!
+|-
+! Tuple for command
+| {nl,get,protocols}
+|-
+! Tuple for answer
+| {nl,protocols,ProtocolList}
+| ProtocolList:list of atoms
+|}
+
+Example:
+<source lang="bash">
+NL,get,protocols
+NL,protocols,staticr,staticrack,sncfloodr,sncfloodrack,sncfloodpfr,sncfloodpfrack
+</source>
 
 === Get current routing protocol ===
+{| class="wikitable"
+|-
+! Format
+| NL,get,protocol
+|-
+! Answer
+| NL,protocol,Protocol
+|-
+!
+|-
+! Tuple for command
+| {nl,get,protocol}
+|-
+! Tuple for answer
+| {nl,protocol,Protocol}
+| Protocol:atom
+|}
+
+Example:
+<source lang="bash">
+ # Current protocol is static routing protocol
+NL,get,protocol
+NL,protocol,staticr
+</source>
+
 === Get more information about specific routing protocol ===
+{| class="wikitable"
+|-
+! Format
+| NL,get,protocolinfo,Protocol
+|-
+! Answer
+| NL,protocolinfo,Protocol,\nProperty1 : Value1\n...Property : ValueN\n\n
+|-
+!
+|-
+! Tuple for command
+| {nl,get,protocolinfo,Protocol}
+| Protocol atom
+|-
+! Tuple for answer
+| {nl,protocolinfo,Protocol,PropertyList}
+| Protocol: atom 
+<br /> ProtpertyList: list of {Key,Value}
+<br /> Key: list, Value: list
+|}
+
+Example:
+<source lang="bash">
+NL,get,protocolinfo,staticr
+NL,protocolinfo,
+Name		: staticr
+Type		: Static Routing
+Broadcast	: available
+Ack		: false
+Type		: Only relay
+</source>
+
 === Set current routing protocol ===
+{| class="wikitable"
+|-
+! Format
+| NL,set,protocol,Protocol
+|-
+! Answer
+|  NL,protocol,Protocol 
+<br/> NL,protocol,error
+|-
+!
+|-
+! Tuple for command
+| {nl,set,protocol,Protocol}
+| Protocol: atom
+|-
+! Tuple for answer
+| {nl,protocol,Protocol}
+<br /> {nl,protocol,error}
+|}
+
+Example:
+<source lang="bash">
+ # Set current protocol to flooding routing with ack
+NL,set,protocol,sncfloodrack
+NL,protocol,ok
+ # Current protocol is flooding routing with ack
+NL,get,protocol
+NL,protocol,sncfloodrack
+ # Set current protocol to test routing. Error, such routing does not exist
+NL,set,protocol,i
+NL,protocol,error
+</source>
 
 == Routing commands ==
 === Set current routing ===
+Set current routing. Applicable only with static routing protocol.
+
+{| class="wikitable"
+|-
+! Format
+| NL,set,routing,A1→A2,A3→A4,..,default→DefaultAddr
+|-
+! Answer
+| NL,routing,A1→A2,A3→A4,..,default→DefaultAddr
+<br /> NL,routing,error
+|-
+!
+|-
+! Tuple for command
+| {nl,set,routing,RoutingList}
+| RoutingList: list of key-value pairs, key is integer or atom default, value is integer
+|-
+! Tuple for answer
+| {nl,routing,RoutingList}
+<br/> {nl,routing,error}
+|}
+
+Example:
+<source lang="bash">
+ # Every message for remote address 2 will be send 2, messages for address 3 to address 2
+NL,set,routing,2→2,2→3
+NL,routing,ok
+ # Every message will be send to address 4
+NL,set,routing,default→4
+NL,routing,ok
+ # Every message for remote address 2 will be send 2, messages for address 3 to address 2.
+ # Remaining part to remote  address 4
+NL,set,routing,2→2,2→3,default→4
+NL,routing,ok
+ # Routing can not be sent. Applicable only with static routing protocol.
+NL,set,routing,2→2,2→3,default→4
+NL,routing,error
+</source>
+
 === Get current routing ===
+{| class="wikitable"
+|-
+! Format
+| NL,get,routing
+|-
+! Answer
+| NL,routing,A1->A2,A3->A4,..,default->DefaultAddr
+|-
+!
+|-
+! Tuple for command
+| {nl,get,routing}
+|-
+! Tuple for answer
+| {nl,routing,RoutingList}
+| RoutingList: list of key-value pairs, key is integer or atom default, value is integer
+|}
+
+Example:
+<source lang="bash">
+ # Get current routing.
+ # Every message for remote address 2 will be send 2, messages for address 3 to address 2.
+ # Remaining part to remote  address 4
+NL,get,address
+NL,routing,2→2,2→3,default→4
+</source>
 
 == Neighbour commands ==
 === Get current neighbours ===
+Get current neighbours. The list of neighbours is updated after each received message
+
+{| class="wikitable"
+|-
+! Format
+| NL,get,neighbours
+|-
+! Answer
+| NL,neighbours,A1:R1:I1:T1,A2:R2:I2:T2,A3:R3:I3:T3...
+<br /> NL,neighbours,A1,A2,...AN
+<br /> NL,neighbours,empty
+|-
+!
+|-
+! Tuple for command
+| {nl,get,neighbours}
+|-
+! Tuple for answer
+| {nl,neighbours,Neighbours}
+<br /> {nl,neighbours,empty}
+| Neightbours: list of {Addr,Rssi,Inegrity,Age}
+<br /> Addr: interger
+<br /> Rssi: interger
+<br /> Inegrity: interger
+<br /> Age: interger
+|}
+
+Example:
+<source lang="bash">
+ # Get current neighbours. No neighbours were found
+NL,get,neighbours
+NL,neighbours,empty
+ # Get current neighbour. There is information about neighbours with addresses 4,3,2
+ # and its channel characteristics
+NL,get,neighbours
+NL,neighbours,4:-95.0:120.0:14650,3:-95.0:120.0:16455,2:-95.0:120.0:17428
+</source>
+
 === Set current neighbours ===
+{| class="wikitable"
+|-
+! Format
+| NL,set,neighbours,A1,A2,A2...
+|-
+! Answer
+| NL,set,neighbours,A1:R1:I1:T1,A2:R2:I2:T2,A3:R3:I3:T3…
+<br /> NL,set,neighbours,A1,A2,...,AN
+<br /> NL,neighbours,error
+|-
+!
+|-
+! Tuple for command
+| {nl,set,neighbours,AddressList}
+<br /> {nl,set,neighbours,Neighbours}
+| AddresList: list of integers
+<br />  Neightbours: ist of {Addr,Rssi,Inegrity,Age}
+<br /> Addr: interger
+<br /> Rssi: interger
+<br /> Integrity: integer
+<br /> Age: interger
+|-
+! Tuple for answer
+| {nl,neighbours,AddressList}
+<br /> {nl,neighbours,Neighbours}
+<br /> {nl,neighbours,error}
+|}
+
+Example:
+<source lang="bash">
+ # Add neighbours with addresses 2,3, and 4
+NL,set,neighbours,2,3,4
+NL,neighbours,2,3,4
+ # Get current neighbours without channel characteristics. There is no information about these parameters
+NL,get,neighbours
+NL,get,neighbours,2,3,4
+
+NL,set,neighbours,4:-95.0:120.0:14650,3:-95.0:120.0:16455,2:-95.0:120.0:1742
+NL,neighbours,4:-95.0:120.0:14650,3:-95.0:120.0:16455,2:-95.0:120.0:1742
+</source>
+
 === Remove a neighbour from the current neighbour list ===
+Remove a neighbour from the current neighbour list. This updates also the routing table
+{| class="wikitable"
+|-
+! Format
+| NL,delete,neighbour,Addr
+|-
+! Answer
+| NL,neighbour,ok
+|-
+!
+|-
+! Tuple for command
+| {nl,delete,neighbour}
+|-
+! Tuple for answer
+| {nl,neighbour,ok}
+|}
+
+Example:
+<source lang="bash">
+ # Get current neighbour
+NL,get,neighbours
+NL,neighbours,4:-95.0:120.0:14650,3:-95.0:120.0:16455,2:-95.0:120.0:17428
+ # Get current routing
+NL,get,routing
+NL,routing,4->4,3->3,2->2
+ # Remove  a neighbour with address 4 from the  neighbour list
+NL,delete,neighbour,4
+NL,neighbour,ok
+ # Get current neighbours. No address 4 in the  neihbour list
+NL,get,neighbours
+NL,neighbours,3:-95.0:120.0:16455,2:-95.0:120.0:17428
+ # Get current routing. No address 4 in the routing table
+NL,get,routing
+NL,routing,3->3,2->2
+</source>
 
 == Statistics commands ==
 === Get statistics of all neighbours ===
