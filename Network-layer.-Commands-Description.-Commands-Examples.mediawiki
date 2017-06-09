@@ -587,7 +587,7 @@ NL,statistics,neighbours,
 
 === Get statistics of all paths ===
 From start of program till the current time. Applicable for routing protocols of path finding type.
-| class="wikitable"
+{| class="wikitable"
 |-
 ! Format
 | NL,get,statistics, paths
@@ -695,12 +695,104 @@ Remove data statitics
 
 Example:
 <source lang="bash">
+NL,clear,statistics,data
+NL,statistics,data,empty
 </source>
 
 == State machine commands ==
 === Get current state of protocol ===
+{| class="wikitable"
+|-
+! Format
+| NL,get,state
+|-
+! Answer
+| NL,state,State(Event)
+|-
+!
+|-
+! Tuple for command
+| {nl,get,state}
+|-
+! Tuple for answer
+| {nl,state,{State,Event}}
+| State: string, Event: string
+|}
+
+Example:
+<source lang="bash">
+ # Current state of finite state machine is wack. Changed to this state running event eps
+NL,get,state
+NL,state,wack(eps)
+</source>
+
 === Get state transitions backlog ===
+{| class="wikitable"
+|-
+! Format
+| NL,get,states
+|-
+! Answer
+|NL,states,\nState1(Event1)\n...StateN(EventN)\n\n
+|-
+!
+|-
+! Tuple for command
+| {nl,get,states}
+|-
+! Tuple for answer
+| {nl,states,Transitions}
+| Transitions list of {State,Event}
+<br /> State: string
+<br /> Event: string
+|}
+
+Example:
+<source lang="bash">
+NL,get,states
+NL,states,
+idle(init)
+swv(send_wv)
+wack(wait_ack)
+wack(rcv_wv)
+idle(dst_rcv_ack)
+rwv(rcv_wv)
+idle(dst_reached)
+rwv(rcv_wv)
+idle(dst_reached)
+</source>
+
 === Reset state ===
+Reset state. State will be idle
+
+{| class="wikitable"
+|-
+! Format
+| NL,reset,state
+|-
+! Answer
+| NL,state,ok
+|-
+!
+|-
+! Tuple for command
+| {nl, reset, state}
+|-
+! Tuple for answer
+| {nl, state, ok}
+|}
+
+Example:
+<source lang="bash">
+NL,get,state
+NL,state,wack
+
+NL,reset,state
+NL,state,ok
+
+NL,get,state
+NL,state,idle
+</source>
 
 == Polling commands / Star topology ==
 === Start discovery ===
