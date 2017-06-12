@@ -85,7 +85,7 @@ Create configuration file ''/usr/local/etc/fsm.conf'':
 
 </source>
 
-Modules mux_nl1 and mux_nl2 open ports 10001 and 10002. This ports are configured as network layer multiplexer. So the user has one port with network layer interface to work with all 3 configured routing protocols(sncfloodr, staticr, icrpr).
+Modules mux_nl1 and mux_nl2 open ports 10001 and 10002. This ports are configured as network layer multiplexer. So the user has one port with network layer interface to work with all 2 configured routing protocols(sncfloodr and polling protocols). sncfloodr is flooding based and can be used for discovery procedure. 
 
 ==  Run EviNS ==
 
@@ -105,9 +105,7 @@ and
 
 == Discovery procedure ==
 
-The discovery procedure is used to find the neighbours in the network. Using the neighbour information the routing table for static routing protocol will be updated and can be used for data transmission.
-
-Using static routing protocol for data transmission it is possible to send data with length < 64 bytes (Instant message of DMAC) and data with length > 64 bytes (Burst data transmission of DMAC). 
+The discovery procedure is used to find the neighbours in the network. Using the neighbour information the routing table for static (polling) routing protocol will be updated and can be used for data transmission.
 
 Using other protocols it is possible to transmit only short messages (< 64 bytes).
 
@@ -125,8 +123,8 @@ In the example below we run the discovery procedure for 30 seconds. After 30 s o
 
 <source lang="bash">
 > nc localhost 10001
-NL,discovery,10,30
-NL,ok
+NL,start,discovery,10,30
+NL,discovery,ok
 NL,routing,3->3,2->2,4->4
 </source>
 
@@ -136,9 +134,9 @@ The discovery procedure can be stopped. F.e. if you started NL,discovery for ver
 
 <source lang="bash">
 > nc localhost 10001
-NL,discovery,100,100
-NL,ok
-NL,discovery,stop
+NL,start,discovery,100,100
+NL,discovery,ok
+NL,stop,discovery
 NL,ok
 </source>
 
@@ -148,28 +146,20 @@ After you have run the NL,discovery command you can get the parameters you have 
 <source lang="bash">
 > nc localhost 10001
 </source>
-To get the total discovery time
+To get the total discovery period and total discovery time
 <source>
-NL,get,discovery,time
-NL,ok
-NL,discovery,time,30
-</source>
-
-To get discovery period
-
-<source>
-NL,get,discovery,period
-NL,discovery,period,10
+NL,get,discovery
+NL,discovery,10,30
 </source>
 
 == Data transmission ==
 === Get a list of routing protocols ===
-The Network layer multiplexer has 3 different routing protocols configured. To get the list of configured routing protocols run command:
+The Network layer multiplexer has 2 routing protocols configured. To get the list of configured routing protocols run command:
 
 <source lang="bash">
 > nc localhost 10001
-NL,get,protocols,configured
-NL,confprotocols,icrpr,staticr,sncfloodr
+NL,get,protocols
+NL,confprotocols,polling,sncfloodr
 </source>
 
 === Select between routing protocols ===
@@ -183,8 +173,8 @@ Try to transmit data, but there is no routing protocol specified
 NL,send,4,2,data
 NL,error,noprotocol
 
-NL,set,protocol,staticr
-NL,ok
+NL,set,protocol,polling
+NL,protocol,polling
 </source>
 
 Try to transmit data, but static protocol has no routing information for destination node 2
@@ -195,25 +185,16 @@ NL,error,norouting
 
 Run discovery procedure to update the routing table for static routing
 <source>
-NL,discovery,10,30
-NL,ok
-NL,discovery,2->2
-</source>
-
-Now, it is possible to send data to remote address 2
-<source>
-NL,send,4,2,data
-NL,ok
-NL,delivered,1,2
+NL,start,discovery,10,30
+NL,discovery,ok
+NL,routing,2->2
 </source>
 
 === Send data ===
-
 <source lang="bash">
 > nc localhost 10001
 NL,send,70,2,0123456789012345678901234567890123456789012345678901234567890123456789
 NL,ok
-NL,delivered,1,2
 </source>
 and
 <source lang="bash">
