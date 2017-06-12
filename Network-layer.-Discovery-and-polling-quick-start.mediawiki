@@ -81,7 +81,7 @@ During the polling loop we can decide if we need to get data buffered on the rem
 
 == 4. Send data ==
 === Message types ===
-We have 4 types of messages: sensitive, tolerant, broadcast and alarm. The description below.
+There are 4 types of messages: sensitive, tolerant, broadcast and alarm. The description below.
 {| class="wikitable"
 |-
 ! Tolerant
@@ -98,6 +98,84 @@ We have 4 types of messages: sensitive, tolerant, broadcast and alarm. The descr
 |}
 
 === Send different message types ===
+Format:
+<source lang="bash">
+NL,send,[alarm|broadcast|tolerant|sensitive],Len,Dst,Data
+</source>
 
+In the example below is assumed, that you have two 4 EvoLogics modems. Modem 1 starts the polling loop and polls through the modems with addresses 2,3,4.
 
+Example:
+
+==== Step 1 ==== 
+Modem 1:
+<source lang="bash">
+ # start discovery and wait till the async message NL,routing..
+NL,start,discovery,5,10
+NL,discovery,ok
+NL,routing,2->2,3->3,4->4
+ # set protocol polling
+NL,set,protocol,polling
+NL,protocol,polling
+ # start polling loop wit burst data request
+NL,start,polling,b
+NL,polling,ok
+</source>
+
+Modem 2, 3, 4:
+<source lang="bash">
+ # set protocol polling
+NL,set,protocol,polling
+NL,protocol,polling
+</source>
+
+==== Step 2 ==== 
+Modem 2:
+<source lang="bash">
+ #send tolerant messages to the modem 1
+NL,send,tolerant,28,1,I am the modem 2. Tolerant 1
+NL,send,ok
+NL,send,tolerant,28,1,I am the modem 2. Tolerant 2
+NL,send,ok
+NL,send,tolerant,28,1,I am the modem 2. Tolerant 3
+NL,send,ok
+</source>
+
+Modem 3:
+<source lang="bash">
+ # send 4 sensitive messages to the modem 1. The max amount
+ # of sensitive messages is 3. The first one (oldest) will be dropped
+NL,send,sensitive,29,1,I am the modem 3. Sensitive 1
+NL,send,ok
+NL,send,sensitive,29,1,I am the modem 3. Sensitive 2
+NL,send,ok
+NL,send,sensitive,29,1,I am the modem 3. Sensitive 3
+NL,send,ok
+NL,send,sensitive,29,1,I am the modem 3. Sensitive 4
+NL,send,ok
+</source>
+
+Modem 4:
+<source lang="bash">
+ #send broadcast messages to the modem 1. Only the newest one will be transmitted.
+NL,send,broadcast,29,1,I am the modem 4. Broadcast 1
+NL,send,ok
+NL,send,broadcast,29,1,I am the modem 4. Broadcast 2
+NL,send,ok
+</source>
+
+=====> Modem 1 receives messages from the modems 2,3 and 4 successively due to the polling sequence
+Modem 1:
+<source lang="bash">
+ # receiving all tolerant messages form modem 2
+NL,recv,28,1,2,I am the modem 2. Tolerant 1
+NL,recv,28,1,2,I am the modem 2. Tolerant 2
+NL,recv,28,1,2,I am the modem 2. Tolerant 3
+ # receiving 3 newest sensitive messages form modem 3
+NL,recv,29,1,3,I am the modem 3. Sensitive 2
+NL,recv,29,1,3,I am the modem 3. Sensitive 3
+NL,recv,29,1,3,I am the modem 3. Sensitive 4
+ # receiving the last broadcast message form modem 4
+NL,recv,29,1,4,I am the modem 4. Broadcast 2
+</source>
 == 5. Get position ==
