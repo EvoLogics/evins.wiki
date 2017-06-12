@@ -66,6 +66,7 @@ Create configuration file ''/usr/local/etc/fsm.conf'':
 
 {module, poll1,  [{role,alh,iface,{socket,"192.168.0.178",9201,client}},
               {role,nl,iface,{socket,"127.0.0.1",1112,server}},
+              {role,nmea,iface,{socket,"127.0.0.1",9601,server}},
               {mfa,mod_polling,run,[{nl_protocol,polling}]}]}.
 
 
@@ -81,6 +82,7 @@ Create configuration file ''/usr/local/etc/fsm.conf'':
 
 {module, poll2,  [{role,alh,iface,{socket,"192.168.0.179",9201,client}},
               {role,nl,iface,{socket,"127.0.0.1",2112,server}},
+              {role,nmea,iface,{socket,"127.0.0.1",9602,server}},
               {mfa,mod_polling,run,[{nl_protocol,polling}]}]}.
 
 </source>
