@@ -137,7 +137,7 @@ The discovery procedure can be stopped. F.e. if you started NL,discovery for ver
 NL,start,discovery,100,100
 NL,discovery,ok
 NL,stop,discovery
-NL,ok
+NL,discovery,ok
 </source>
 
 === Get discovery parameters ===
