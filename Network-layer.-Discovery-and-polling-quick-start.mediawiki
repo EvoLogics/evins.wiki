@@ -213,12 +213,12 @@ NL,recv,34,1,4,I am the modem 1. Broadcast 3 to 4
 
 Sometimes you will receive same messages multiple time. Because the message could not be successfully delivered and the modem 1 will try to send it again on the next loop.
 
-==== Step 4 : Sending alarm messages ==== 
+==== Step 4 : Sending alarm message ==== 
 Alarm message will be broadcasted through the whole network.The polling loop will be stopped if alarm messages was received.
 
 Modem 4:
 <source lang="bash">
-NL,send,alarm,3,1,SOS
+NL,send,alarm,,1,SOS
 </source>
 
 Modem 1, 2, 3:
