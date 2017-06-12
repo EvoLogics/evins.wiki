@@ -228,6 +228,6 @@ NL,recv,3,4,255,SOS
 </source>
 
 == 5. Get position ==
-In Evins configuration file desribed in [[Network layer. Compile and run example]] there is an extra socket where you can get position information (nmea interface).
+Using Evins configuration file desribed in [[Network layer. Compile and run example]], there is an extra socket where you can get position information (nmea interface).
 
 EviNS positioning module runs in the background. During the polling loop and data exchange were are getting positions of each modem in the network. 
