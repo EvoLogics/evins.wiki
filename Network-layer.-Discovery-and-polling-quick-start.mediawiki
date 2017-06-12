@@ -85,13 +85,13 @@ There are 4 types of messages: sensitive, tolerant, broadcast and alarm. The des
 {| class="wikitable"
 |-
 ! Tolerant
-| Tolerant messages are queued and are never dropped. It will be sent if the remote address will be requested according the polling loop.
+| Tolerant messages are queued and are never dropped. It will be sent if the remote address will be requested according the polling loop. The message will be removed from the queue if it was successfully delivered.
 |-
 ! Sensitive
-| Sensitive messages are queued in a limited amount. If there are more than 3 of them, the oldest one weill be dropped. It will be sent if the remote address will be requested according the polling loop.
+| Sensitive messages are queued in a limited amount. If there are more than 3 of them, the oldest one weill be dropped. It will be sent if the remote address will be requested according the polling loop. The message will be removed from the queue if it was successfully delivered.
 |-
 ! Broadcast
-| Broadcast message is not queued. This message type has priority over tolerant/sensitive messages. It will be sent first, another data will sent later.
+| Broadcast message is not queued. This message type has priority over tolerant/sensitive messages. It will be sent first, another data will sent later. The message will be removed if it was successfully delivered.
 |-
 ! Alarm
 | Alarm message will be be broadcasted through the whole network immediately. Everything will be ignored. The polling loop will be stopped.
@@ -103,11 +103,13 @@ Format:
 NL,send,[alarm|broadcast|tolerant|sensitive],Len,Dst,Data
 </source>
 
-In the example below is assumed, that you have two 4 EvoLogics modems. Modem 1 starts the polling loop and polls through the modems with addresses 2,3,4.
+In the example below is assumed, that you have two 4 EvoLogics modems:
+; Modem 1 is on the surface, starts the polling loop and polls through the modems with addresses 2,3,4.
+; Modem 2,3,4 are on the bottom, collecting data to send to the surface.
 
 Example:
 
-==== Step 1 ==== 
+==== Step 1: Preparations to start polling loop and send data ==== 
 Modem 1:
 <source lang="bash">
  # start discovery and wait till the async message NL,routing..
@@ -129,7 +131,8 @@ NL,set,protocol,polling
 NL,protocol,polling
 </source>
 
-==== Step 2 ==== 
+==== Step 2 : Sending /Receiving data ==== 
+Sending tolerant / sensitive / broadcast messages from Modem 2, 3, 4
 Modem 2:
 <source lang="bash">
  #send tolerant messages to the modem 1
