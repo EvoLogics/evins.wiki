@@ -114,7 +114,7 @@ Using other protocols it is possible to transmit only short messages (< 64 bytes
 To run the discovery procedure you have to connect to the port 10001 and run NL,discovery command with its parameters. 
 
 <source lang="bash">
-Format:  NL,discovery,<Discovery period>,<Discovery total time>
+Format:  NL,start,discovery,<Discovery period>,<Discovery total time>
 </source>
 
 During discovery total time, the modem will try to discover neighbours <Discovery total time (s)> / <Discovery period(s)> times.
