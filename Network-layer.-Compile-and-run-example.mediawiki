@@ -44,16 +44,14 @@ More details about port configuration you can find in S2C Reference Manual (Inte
 Create configuration file ''/usr/local/etc/fsm.conf'':
 <source lang="bash">
 {module, mux_nl1, [{role,nl_mux,iface,{socket,"0.0.0.0",10001,server}},
-                {role,nl_mux,iface,{socket,"127.0.0.1",1111,client}},
-                {role,nl_mux,iface,{socket,"127.0.0.1",1112,client}},
-                {role,nl_mux,iface,{socket,"127.0.0.1",1113,client}},
+                {role,nl,iface,{socket,"127.0.0.1",1111,client}},
+                {role,nl,iface,{socket,"127.0.0.1",1112,client}},
                {mfa,mod_mux_nl,run,[ ]}]}.
 
 
 {module, mux_nl2, [{role,nl_mux,iface,{socket,"0.0.0.0",10002,server}},
-                {role,nl_mux,iface,{socket,"127.0.0.1",2001,client}},
-                {role,nl_mux,iface,{socket,"127.0.0.1",2002,client}},
-                {role,nl_mux,iface,{socket,"127.0.0.1",2003,client}},
+                {role,nl,iface,{socket,"127.0.0.1",2111,client}},
+                {role,nl,iface,{socket,"127.0.0.1",2112,client}}
                {mfa,mod_mux_nl,run,[ ]}]}.
 
 
@@ -62,29 +60,13 @@ Create configuration file ''/usr/local/etc/fsm.conf'':
                {mfa,mod_mac,run,[{mac_protocol,csma_alh}]}]}.
 
 {module, nl1,  [{role,alh,iface,{socket,"127.0.0.1",1101,client}},
-              {role,nl,iface,{socket,"127.0.0.1",1111,server}},
+              {role,nl_impl,iface,{socket,"127.0.0.1",1111,server}},
               {mfa,mod_nl,run,[{nl_protocol,sncfloodr}, {local_addr,1}]}]}.
 
 
-
-
-{module, burst_alh1, [{role,at,iface,{socket,"192.168.0.178",9201,client}},
-               {role,alh,iface,{socket,"127.0.0.1",1102,server}},
-               {mfa,mod_mac,run,[{mac_protocol,mac_burst}]}]}.
-
-{module, burst_nl1,  [{role,alh,iface,{socket,"127.0.0.1",1102,client}},
+{module, poll1,  [{role,alh,iface,{socket,"192.168.0.178",9201,client}},
               {role,nl,iface,{socket,"127.0.0.1",1112,server}},
-              {mfa,mod_nl,run,[{nl_protocol,staticr}, {local_addr,1}]}]}.
-
-
-
-{module, alh_icrp_1, [{role,at,iface,{socket,"192.168.0.178",9202,client}},
-               {role,alh,iface,{socket,"127.0.0.1",1103,server}},
-               {mfa,mod_mac,run,[{mac_protocol,csma_alh}]}]}.
-
-{module, nl_icrp_1,  [{role,alh,iface,{socket,"127.0.0.1",1103,client}},
-              {role,nl,iface,{socket,"127.0.0.1",1113,server}},
-              {mfa,mod_nl,run,[{nl_protocol,icrpr}, {local_addr,1}]}]}.
+              {mfa,mod_polling,run,[{nl_protocol,polling}]}]}.
 
 
 {module, alh2, [{role,at,iface,{socket,"192.168.0.179",9200,client}},
@@ -92,28 +74,14 @@ Create configuration file ''/usr/local/etc/fsm.conf'':
                {mfa,mod_mac,run,[{mac_protocol,csma_alh}]}]}.
 
 {module, nl2,  [{role,alh,iface,{socket,"127.0.0.1",2101,client}},
-              {role,nl,iface,{socket,"127.0.0.1",2001,server}},
+              {role,nl,iface,{socket,"127.0.0.1",2111,server}},
               {mfa,mod_nl,run,[{nl_protocol,sncfloodr}, {local_addr,2}]}]}.
 
 
 
-{module, burst_alh2, [{role,at,iface,{socket,"192.168.0.179",9201,client}},
-               {role,alh,iface,{socket,"127.0.0.1",2102,server}},
-               {mfa,mod_mac,run,[{mac_protocol,mac_burst}]}]}.
-
-{module, burst_nl2,  [{role,alh,iface,{socket,"127.0.0.1",2102,client}},
-              {role,nl,iface,{socket,"127.0.0.1",2002,server}},
-              {mfa,mod_nl,run,[{nl_protocol,staticr}, {local_addr,2}]}]}.
-
-
-
-{module, alh_icrp_2, [{role,at,iface,{socket,"192.168.0.179",9202,client}},
-               {role,alh,iface,{socket,"127.0.0.1",2103,server}},
-               {mfa,mod_mac,run,[{mac_protocol,csma_alh}]}]}.
-
-{module, nl_icrp_2,  [{role,alh,iface,{socket,"127.0.0.1",2103,client}},
-              {role,nl,iface,{socket,"127.0.0.1",2003,server}},
-              {mfa,mod_nl,run,[{nl_protocol,icrpr}, {local_addr,2}]}]}.
+{module, poll2,  [{role,alh,iface,{socket,"192.168.0.179",9201,client}},
+              {role,nl,iface,{socket,"127.0.0.1",2112,server}},
+              {mfa,mod_polling,run,[{nl_protocol,polling}]}]}.
 
 </source>
 
