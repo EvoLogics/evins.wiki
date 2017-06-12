@@ -1,0 +1,103 @@
+[[Network layer. Compile and run example]] page describes how to compile and run EviNS on you local machine. You can find there EviNS configuration for polling and discovery procedure with some simple examples. Please go to this page for more details.
+
+Current page describes in more details how to start polling and send data. To start polling you have to do some simple steps:
+#Start discovery
+#Set protocol to send data
+#Start polling
+#Send data
+#Get position
+
+== 1. Discovery ==
+The discovery procedure is used to find the neighbours in the network. Using the neighbour information the routing table for static (polling) routing protocol will be updated and can be used for data transmission.
+
+To update the routing table you can start once more the discovery procedure.
+
+=== Start discovery ===
+The NL format to start discovery (see also [https://github.com/okebkal/evins/wiki/Network-layer.-Commands-Description.-Commands-Examples#Polling_commands__Star_topology Polling commands / Star topology]):
+<source lang="bash">
+NL,start,discovery,<Discovery period>,<Discovery total time>
+</source>
+
+During discovery total time, the modem will try to discover neighbours <Discovery total time (s)> / <Discovery period(s)> times.
+
+In the example below we run the discovery procedure for 30 seconds. After 30 s of discovery time (30/10 – 3 times sending broadcast), you will get NL,routing asynchronous message. It means the end of discovery. During discovery time, the channel is busy and you cannot transmit messages.
+
+<source lang="bash">
+NL,start,discovery,10,30
+NL,discovery,ok
+NL,routing,3->3,2->2,4->4
+</source>
+
+== 2. Set protocol to send data ==
+If you got the routing asynchronous message after the discovery procedure, the routing table will be updated for polling. 
+
+So, you discovery procedure uses flooding routing protocols, to start polling, you have to set polling protocol first.
+<source lang="bash">
+NL,get,protocols
+NL,protocols,polling,sncfloodr
+
+NL,set,protocol,polling
+NL,protocol,polling
+</source>
+
+After you, you can check if routing table was updated.
+
+<source lang="bash">
+NL,get,routing
+NL,routing,3->3,2->2,4->4
+</source>
+
+== 3. Polling ==
+Due to the underwater conditions and channel busyness it is sometimes not possible to deliver a big amount of data. In order to control such amount, we decided to integrate a message queue, which can be transmitted due to polling request. 
+
+=== Set polling sequence (optional) ===
+After the discovery procedure, it is optional to set manually the polling sequence. The discovery procedure sets it automatically using the updated routing table. The polling sequnec is the list of addresse known by the routing table. During the polling loop these addresses will be requested to send data.
+
+Set polling sequence:
+<source lang="bash">
+ # Check routing table
+NL,get,routing
+NL,routing,3->3,2->2,4->4
+ # Set polling sequence 2,3,4
+NL,set,polling,seq,2,3,4
+NL,polling,2,3,4
+</source>
+
+=== Start polling loop ===
+<source lang="bash">
+NL,start,polling,[n|nb]
+</source>
+
+During the polling loop we can decide if we need to get data buffered on the remote address. Use b | nb flags to control this.
+
+{| class="wikitable"
+|-
+! b
+| to get busrt data from the remote address 
+|-
+! nb
+| to ignore burst data, to send only pbm to update the position
+|}
+
+== 4. Send data ==
+=== Message types ===
+We have 4 types of messages: sensitive, tolerant, broadcast and alarm. The description below.
+{| class="wikitable"
+|-
+! Tolerant
+| Tolerant messages are queued and are never dropped. It will be sent if the remote address will be requested according the polling loop.
+|-
+! Sensitive
+| Sensitive messages are queued in a limited amount. If there are more than 3 of them, the oldest one weill be dropped. It will be sent if the remote address will be requested according the polling loop.
+|-
+! Broadcast
+| Broadcast message is not queued. This message type has priority over tolerant/sensitive messages. It will be sent first, another data will sent later.
+|-
+! Alarm
+| Alarm message will be be broadcasted through the whole network immediately. Everything will be ignored. The polling loop will be stopped.
+|}
+
+=== Send different message types ===
+
+
+== 5. Get position ==
