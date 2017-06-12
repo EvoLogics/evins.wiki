@@ -51,7 +51,7 @@ NL,routing,3->3,2->2,4->4
 Due to the underwater conditions and channel busyness it is sometimes not possible to deliver a big amount of data. In order to control such amount, we decided to integrate a message queue, which can be transmitted due to polling request. 
 
 === Set polling sequence (optional) ===
-After the discovery procedure, it is optional to set manually the polling sequence. The discovery procedure sets it automatically using the updated routing table. The polling sequnec is the list of addresse known by the routing table. During the polling loop these addresses will be requested to send data.
+After the discovery procedure, it you can manually set the polling sequence. It is optional. The discovery procedure sets it automatically using the updated routing table. The polling sequnec is the list of addresse known by the routing table. During the polling loop these addresses will be requested to send data.
 
 Set polling sequence:
 <source lang="bash">
