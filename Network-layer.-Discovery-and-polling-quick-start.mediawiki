@@ -104,8 +104,8 @@ NL,send,[alarm|broadcast|tolerant|sensitive],Len,Dst,Data
 </source>
 
 In the example below is assumed, that you have two 4 EvoLogics modems:
-; Modem 1 is on the surface, starts the polling loop and polls through the modems with addresses 2,3,4.
-; Modem 2,3,4 are on the bottom, collecting data to send to the surface.
+# Modem 1 is on the surface, starts the polling loop and polls through the modems with addresses 2,3,4.
+# Modem 2,3,4 are on the bottom, collecting data to send to the surface.
 
 Example:
 
@@ -131,7 +131,7 @@ NL,set,protocol,polling
 NL,protocol,polling
 </source>
 
-==== Step 2 : Sending /Receiving data ==== 
+==== Step 2 : Sending /Receiving tolerant, sensitive, broadcast data from bottom ==== 
 Sending tolerant / sensitive / broadcast messages from Modem 2, 3, 4
 Modem 2:
 <source lang="bash">
@@ -181,4 +181,52 @@ NL,recv,29,1,3,I am the modem 3. Sensitive 4
  # receiving the last broadcast message form modem 4
 NL,recv,29,1,4,I am the modem 4. Broadcast 2
 </source>
+
+==== Step 3 : Sending /Receiving tolerant, sensitive, broadcast data from surface ==== 
+Modem 1:
+<source lang="bash">
+ # send tolerant messages to the modem 2
+NL,send,tolerant,31,2,I am the modem 1. Tolerant to 2
+NL,send,ok
+ # send sensitive messages to the modem 3
+NL,send,tolerant,32,3,I am the modem 1. Sensitive to 3
+NL,send,ok
+ #send broadcast messages to the modem 4
+NL,send,broadcast,34,4,I am the modem 1. Broadcast 3 to 4
+NL,send,ok
+</source>
+
+Modem 2:
+<source lang="bash">
+NL,recv,31,1,2,I am the modem 1. Tolerant to 2
+</source>
+
+Modem 3:
+<source lang="bash">
+NL,recv,32,1,3,I am the modem 1. Sensitive to 3
+</source>
+
+Modem 4:
+<source lang="bash">
+NL,recv,34,1,4,I am the modem 1. Broadcast 3 to 4
+</source>
+
+Sometimes you will receive same messages multiple time. Because the message could not be successfully delivered and the modem 1 will try to send it again on the next loop.
+
+==== Step 4 : Sending alarm messages ==== 
+Alarm message will be broadcasted through the whole network.The polling loop will be stopped if alarm messages was received.
+
+Modem 4:
+<source lang="bash">
+NL,send,alarm,3,1,SOS
+</source>
+
+Modem 1, 2, 3:
+<source lang="bash">
+NL,recv,3,4,255,SOS
+</source>
+
 == 5. Get position ==
+In Evins configuration file desribed in [[Network layer. Compile and run example]] there is an extra socket where you can get position information (nmea interface).
+
+EviNS positioning module runs in the background. During the polling loop and data exchange were are getting positions of each modem in the network. 
