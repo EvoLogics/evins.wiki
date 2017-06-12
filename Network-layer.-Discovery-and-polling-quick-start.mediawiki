@@ -168,6 +168,7 @@ NL,send,ok
 </source>
 
 =====> Modem 1 receives messages from the modems 2,3 and 4 successively due to the polling sequence
+
 Modem 1:
 <source lang="bash">
  # receiving all tolerant messages form modem 2
