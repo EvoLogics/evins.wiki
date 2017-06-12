@@ -922,7 +922,7 @@ Flag [nb | b] is used to control remotely, if we need to get remote burst data o
 |-
 ! Format
 | NL,start,polling,[b|nb]
-| b - to get busrt data from the remote address
+| b  - to get busrt data from the remote address
 <br /> nb - to ignore burst data, to send only pbm to update the position
 |-
 ! Answer
