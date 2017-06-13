@@ -138,11 +138,11 @@ Sending tolerant / sensitive / broadcast messages from Modem 2, 3, 4
 Modem 2:
 <source lang="bash">
  #send tolerant messages to modem 1
-NL,send,tolerant,28,1,I am modem 2. Tolerant 1
+NL,send,tolerant,24,1,I am modem 2. Tolerant 1
 NL,send,0
-NL,send,tolerant,28,1,I am modem 2. Tolerant 2
+NL,send,tolerant,24,1,I am modem 2. Tolerant 2
 NL,send,0
-NL,send,tolerant,28,1,I am modem 2. Tolerant 3
+NL,send,tolerant,24,1,I am modem 2. Tolerant 3
 NL,send,0
 </source>
 
@@ -150,22 +150,22 @@ Modem 3:
 <source lang="bash">
  # send 4 sensitive messages to modem 1. The max amount of
  # sensitive messages is 3. The first one (oldest) will be dropped
-NL,send,sensitive,29,1,I am modem 3. Sensitive 1
+NL,send,sensitive,25,1,I am modem 3. Sensitive 1
 NL,send,0
-NL,send,sensitive,29,1,I am modem 3. Sensitive 2
+NL,send,sensitive,25,1,I am modem 3. Sensitive 2
 NL,send,0
-NL,send,sensitive,29,1,I am modem 3. Sensitive 3
+NL,send,sensitive,25,1,I am modem 3. Sensitive 3
 NL,send,0
-NL,send,sensitive,29,1,I am modem 3. Sensitive 4
+NL,send,sensitive,25,1,I am modem 3. Sensitive 4
 NL,send,0
 </source>
 
 Modem 4:
 <source lang="bash">
  #send broadcast messages to modem 1. Only the newest one will be transmitted.
-NL,send,broadcast,29,1,I am modem 4. Broadcast 1
+NL,send,broadcast,25,1,I am modem 4. Broadcast 1
 NL,send,0
-NL,send,broadcast,29,1,I am modem 4. Broadcast 2
+NL,send,broadcast,25,1,I am modem 4. Broadcast 2
 NL,send,0
 </source>
 
@@ -174,44 +174,44 @@ NL,send,0
 Modem 1:
 <source lang="bash">
  # receiving all tolerant messages form modem 2
-NL,recv,28,1,2,I am modem 2. Tolerant 1
-NL,recv,28,1,2,I am modem 2. Tolerant 2
-NL,recv,28,1,2,I am modem 2. Tolerant 3
+NL,recv,24,1,2,I am modem 2. Tolerant 1
+NL,recv,24,1,2,I am modem 2. Tolerant 2
+NL,recv,24,1,2,I am modem 2. Tolerant 3
  # receiving 3 newest sensitive messages form modem 3
-NL,recv,29,1,3,I am modem 3. Sensitive 2
-NL,recv,29,1,3,I am modem 3. Sensitive 3
-NL,recv,29,1,3,I am modem 3. Sensitive 4
+NL,recv,25,1,3,I am modem 3. Sensitive 2
+NL,recv,25,1,3,I am modem 3. Sensitive 3
+NL,recv,25,1,3,I am modem 3. Sensitive 4
  # receiving the last broadcast message form modem 4
-NL,recv,29,1,4,I am modem 4. Broadcast 2
+NL,recv,25,1,4,I am modem 4. Broadcast 2
 </source>
 
 ==== Step 3 : Sending /Receiving tolerant, sensitive, broadcast data from the surface ==== 
 Modem 1:
 <source lang="bash">
  # send tolerant messages to modem 2
-NL,send,tolerant,31,2,I am modem 1. Tolerant to 2
+NL,send,tolerant,27,2,I am modem 1. Tolerant to 2
 NL,send,0
  # send sensitive messages to modem 3
-NL,send,tolerant,32,3,I am modem 1. Sensitive to 3
+NL,send,tolerant,28,3,I am modem 1. Sensitive to 3
 NL,send,0
  #send broadcast messages to modem 4
-NL,send,broadcast,34,4,I am modem 1. Broadcast 3 to 4
+NL,send,broadcast,30,4,I am modem 1. Broadcast 3 to 4
 NL,send,0
 </source>
 
 Modem 2:
 <source lang="bash">
-NL,recv,31,1,2,I am modem 1. Tolerant to 2
+NL,recv,27,1,2,I am modem 1. Tolerant to 2
 </source>
 
 Modem 3:
 <source lang="bash">
-NL,recv,32,1,3,I am modem 1. Sensitive to 3
+NL,recv,28,1,3,I am modem 1. Sensitive to 3
 </source>
 
 Modem 4:
 <source lang="bash">
-NL,recv,34,1,4,I am modem 1. Broadcast 3 to 4
+NL,recv,30,1,4,I am modem 1. Broadcast 3 to 4
 </source>
 
 Sometimes you will receive the same message multiple times because the message could not be successfully delivered and modem 1 will try to send it again on the next loop.
