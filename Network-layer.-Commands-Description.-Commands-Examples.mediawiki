@@ -66,13 +66,15 @@ Send data to a remote address
 <br /> Datalen: optional
 |-
 ! Answer
-| NL,send,ok
+| NL,send,PC
 <br /> NL,send,error
 <br /> NL,send,busy
+| PC is currently 0, it is reserved for future use
 |-
 ! Asynchronous Answer
-| NL,delivered,Src,Dst
-<br /> NL,failed,Src,Dst
+| NL,delivered,PC,Src,Dst
+<br /> NL,failed,PC,Src,Dst
+| PC is currently 0, it is reserved for future use
 |-
 !
 |-
@@ -81,13 +83,13 @@ Send data to a remote address
 | Dst: interger <br /> Data: binary <br /> Type: atom
 |-
 ! Tuple for answer
-| {nl, send, ok}
+| {nl, send, PC}
 <br /> {nl, send, error}
 <br /> {nl, send, busy}
 |-
 ! Tuple for asynchronous answer
-| {nl, failed, Src, Dst}
-<br /> {nl, delivered, Src, Dst}
+| {nl, PC, failed, Src, Dst}
+<br /> {nl, delivered, PC, Src, Dst}
 |}
 
 === Send data ===
@@ -95,11 +97,11 @@ Example:
 <source lang="bash">
  # Send data with data length 4 bytes to remote address 2
 NL,send,4,2,test
-NL,send,ok
+NL,send,0
 
  # Send data to remote address 2
 NL,send,,2,test
-NL,send,ok
+NL,send,0
 
  # Error, command was not accepted and will be dropped, wrong data length
 NL,send,2,2,test
@@ -115,14 +117,14 @@ Asynchronous answer is end-to-end and are supported only for routing protocols w
  # Send data with data length 4 bytes to remote address 2.
  # Data was successfully delivered to remote address 2
 NL,send,4,2,test
-NL,send,ok
-NL,delivered,1,2
+NL,send,0
+NL,delivered,0,1,2
 
  # Send data with data length 4 bytes to remote address 2.
  # Data failed to deliver to remote address 2
 NL,send,4,2,test
-NL,send,ok
-NL,failed,1,2
+NL,send,0
+NL,failed,0,1,2
 </source>
 
 === Send data for polling application ===
@@ -148,19 +150,19 @@ Example:
  # Send tolerant data with data length 4 bytes to remote address 2.
  # This message will be queued and will be sent if it will be requested in the polling loop
 NL,send,tolerant,4,2,test
-NL,send,ok
+NL,send,0
  # Send sensitive data with data length 4 bytes to remote address 2.
  # This message will be queued and dropped if the limit of queue is more than 3.
 NL,send,sensitive,4,2,test
-NL,send,ok
+NL,send,0
  # Send broadcast message with data length 4 bytes to remote address 2. This message will not be queued.
  # Ignoring all other messages, it will be sent as soon as possible according to the polling loop
 NL,send,broadcast,4,2,test
-NL,send,ok
+NL,send,0
  # Send alarm message. Everything will be ignored. The polling will will be stopped.
  # The alarm messages will be broadcasted through the whole network
 NL,send,alarm,4,2,test
-NL,send,ok
+NL,send,0
 </source>
 
 == Receiving data ==
