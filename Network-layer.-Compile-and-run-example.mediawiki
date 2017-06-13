@@ -196,7 +196,7 @@ NL,routing,2->2
 <source lang="bash">
 > nc localhost 10001
 NL,send,70,2,0123456789012345678901234567890123456789012345678901234567890123456789
-NL,send,ok
+NL,send,0
 </source>
 and
 <source lang="bash">
