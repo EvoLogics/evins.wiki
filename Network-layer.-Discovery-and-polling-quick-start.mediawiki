@@ -1,6 +1,6 @@
-[[Network layer. Compile and run example]] page describes how to compile and run EviNS on you local machine. You can find there EviNS configuration for polling and discovery procedure with some simple examples. Please go to this page for more details.
+The [[Network layer. Compile and run example]] page describes how to compile and run EviNS on you local machine. There you can find the EviNS configuration for polling and the discovery procedure with some simple examples. Please go to this page for more details.
 
-Current page describes in more details how to start polling and send data. To start polling you have to do some simple steps:
+The current page describes in more detail how to start polling and send data. To start polling you have to take some simple steps:
 #Start discovery
 #Set protocol to send data
 #Start polling
@@ -8,9 +8,9 @@ Current page describes in more details how to start polling and send data. To st
 #Get position
 
 == 1. Discovery ==
-The discovery procedure is used to find the neighbours in the network. Using the neighbour information the routing table for static (polling) routing protocol will be updated and can be used for data transmission.
+The discovery procedure is used to find the neighbours in the network. Using the neighbour information the routing table for the static (polling) routing protocol will be updated and can be used for data transmission.
 
-To update the routing table you can start once more the discovery procedure.
+To update the routing table, start the discovery procedure once more.
 
 === Start discovery ===
 The NL format to start discovery (see also [https://github.com/okebkal/evins/wiki/Network-layer.-Commands-Description.-Commands-Examples#Polling_commands__Star_topology Polling commands / Star topology]):
@@ -18,9 +18,9 @@ The NL format to start discovery (see also [https://github.com/okebkal/evins/wik
 NL,start,discovery,<Discovery period>,<Discovery total time>
 </source>
 
-During discovery total time, the modem will try to discover neighbours <Discovery total time (s)> / <Discovery period(s)> times.
+During the discovery total time, the modem will try to discover neighbours <Discovery total time (s)> / <Discovery period (s)> times.
 
-In the example below we run the discovery procedure for 30 seconds. After 30 s of discovery time (30/10 – 3 times sending broadcast), you will get NL,routing asynchronous message. It means the end of discovery. During discovery time, the channel is busy and you cannot transmit messages.
+In the example below we run the discovery procedure for 30 seconds. After 30 s of discovery time (30/10 – 3 times sending a broadcast), you will get an NL,routing asynchronous message which means the discovery procedure is completed. During the discovery time, the channel is busy and you cannot transmit messages.
 
 <source lang="bash">
 NL,start,discovery,10,30
@@ -31,7 +31,7 @@ NL,routing,3->3,2->2,4->4
 == 2. Set protocol to send data ==
 If you got the routing asynchronous message after the discovery procedure, the routing table will be updated for polling. 
 
-So, you discovery procedure uses flooding routing protocols, to start polling, you have to set polling protocol first.
+Since the discovery procedure uses flooding routing protocols, to start polling you have to set the polling protocol first.
 <source lang="bash">
 NL,get,protocols
 NL,protocols,polling,sncfloodr
@@ -40,7 +40,7 @@ NL,set,protocol,polling
 NL,protocol,polling
 </source>
 
-After it, you can check if routing table was updated.
+After that, you can check if the routing table was updated.
 
 <source lang="bash">
 NL,get,routing
@@ -48,10 +48,12 @@ NL,routing,3->3,2->2,4->4
 </source>
 
 == 3. Polling ==
-Due to the underwater conditions and channel busyness it is sometimes not possible to deliver a big amount of data. In order to control such amount, we decided to integrate a message queue, which can be transmitted due to polling request. 
+Due to the underwater conditions and channel busyness it is sometimes not possible to deliver a big amount of data. In order to control such amount, we decided to integrate a message queue, which can be transmitted due to a polling request. 
 
 === Set polling sequence (optional) ===
-After the discovery procedure, it you can manually set the polling sequence. It is optional. The discovery procedure sets it automatically using the updated routing table. The polling sequnec is the list of addresse known by the routing table. During the polling loop these addresses will be requested to send data.
+The discovery procedure automatically sets the polling sequence (a list of addresses known by the routing table) using the updated routing table. During the polling loop these addresses will be requested to send data.
+
+If necessary, you can manually change the polling sequence (for instance to make sure certain modems are addressed first).
 
 Set polling sequence:
 <source lang="bash">
@@ -68,12 +70,12 @@ NL,polling,2,3,4
 NL,start,polling,[n|nb]
 </source>
 
-During the polling loop we can decide if we need to get data buffered on the remote address. Use b | nb flags to control this.
+As you see, the start polling command has the optional flags b and nb. These flags decide if we need to get data buffered on the remote address.
 
 {| class="wikitable"
 |-
 ! b
-| to get busrt data from the remote address 
+| to get burst data from the remote address 
 |-
 ! nb
 | to ignore burst data, to send only pbm to update the position
@@ -81,20 +83,20 @@ During the polling loop we can decide if we need to get data buffered on the rem
 
 == 4. Send data ==
 === Message types ===
-There are 4 types of messages: sensitive, tolerant, broadcast and alarm. The description below.
+There are 4 types of messages: sensitive, tolerant, broadcast and alarm (see the description below).
 {| class="wikitable"
 |-
 ! Tolerant
-| Tolerant messages are queued and are never dropped. It will be sent if the remote address will be requested according the polling loop. The message will be removed from the queue if it was successfully delivered.
+| Tolerant messages are queued and are never dropped. A tolerant message will be sent if its remote address is requested during the polling loop. The message will be removed from the queue if it was successfully delivered.
 |-
 ! Sensitive
-| Sensitive messages are queued in a limited amount. If there are more than 3 of them, the oldest one weill be dropped. It will be sent if the remote address will be requested according the polling loop. The message will be removed from the queue if it was successfully delivered.
+| Sensitive messages are queued in limited numbers. If there are more than 3 of them, the oldest one will be dropped. A sensitive message will be sent if its remote address is requested during the polling loop. The message will be removed from the queue if it was successfully delivered.
 |-
 ! Broadcast
-| Broadcast message is not queued. This message type has priority over tolerant/sensitive messages. It will be sent first, another data will sent later. The message will be removed if it was successfully delivered.
+| Broadcast messages are not queued. This message type has priority over tolerant/sensitive messages and will be sent first, other data will sent later. The message will be removed if it was successfully delivered.
 |-
 ! Alarm
-| Alarm message will be be broadcasted through the whole network immediately. Everything will be ignored. The polling loop will be stopped.
+| An alarm message will be broadcasted through the whole network immediately while everything else will be ignored. The polling loop will be stopped.
 |}
 
 === Send different message types ===
@@ -103,7 +105,7 @@ Format:
 NL,send,[alarm|broadcast|tolerant|sensitive],Len,Dst,Data
 </source>
 
-In the example below is assumed, that you have two 4 EvoLogics modems:
+In the example below it is assumed that you have two 4 EvoLogics modems:
 # Modem 1 is on the surface, starts the polling loop and polls through the modems with addresses 2,3,4.
 # Modem 2,3,4 are on the bottom, collecting data to send to the surface.
 
@@ -119,7 +121,7 @@ NL,routing,2->2,3->3,4->4
  # set protocol polling
 NL,set,protocol,polling
 NL,protocol,polling
- # start polling loop wit burst data request
+ # start polling loop with a burst data request
 NL,start,polling,b
 NL,polling,ok
 </source>
@@ -131,39 +133,39 @@ NL,set,protocol,polling
 NL,protocol,polling
 </source>
 
-==== Step 2 : Sending /Receiving tolerant, sensitive, broadcast data from bottom ==== 
+==== Step 2 : Sending /Receiving tolerant, sensitive, broadcast data from the bottom ==== 
 Sending tolerant / sensitive / broadcast messages from Modem 2, 3, 4
 Modem 2:
 <source lang="bash">
- #send tolerant messages to the modem 1
-NL,send,tolerant,28,1,I am the modem 2. Tolerant 1
+ #send tolerant messages to modem 1
+NL,send,tolerant,28,1,I am modem 2. Tolerant 1
 NL,send,0
-NL,send,tolerant,28,1,I am the modem 2. Tolerant 2
+NL,send,tolerant,28,1,I am modem 2. Tolerant 2
 NL,send,0
-NL,send,tolerant,28,1,I am the modem 2. Tolerant 3
+NL,send,tolerant,28,1,I am modem 2. Tolerant 3
 NL,send,0
 </source>
 
 Modem 3:
 <source lang="bash">
- # send 4 sensitive messages to the modem 1. The max amount
- # of sensitive messages is 3. The first one (oldest) will be dropped
-NL,send,sensitive,29,1,I am the modem 3. Sensitive 1
+ # send 4 sensitive messages to modem 1. The max amount of
+ # sensitive messages is 3. The first one (oldest) will be dropped
+NL,send,sensitive,29,1,I am modem 3. Sensitive 1
 NL,send,0
-NL,send,sensitive,29,1,I am the modem 3. Sensitive 2
+NL,send,sensitive,29,1,I am modem 3. Sensitive 2
 NL,send,0
-NL,send,sensitive,29,1,I am the modem 3. Sensitive 3
+NL,send,sensitive,29,1,I am modem 3. Sensitive 3
 NL,send,0
-NL,send,sensitive,29,1,I am the modem 3. Sensitive 4
+NL,send,sensitive,29,1,I am modem 3. Sensitive 4
 NL,send,0
 </source>
 
 Modem 4:
 <source lang="bash">
- #send broadcast messages to the modem 1. Only the newest one will be transmitted.
-NL,send,broadcast,29,1,I am the modem 4. Broadcast 1
+ #send broadcast messages to modem 1. Only the newest one will be transmitted.
+NL,send,broadcast,29,1,I am modem 4. Broadcast 1
 NL,send,0
-NL,send,broadcast,29,1,I am the modem 4. Broadcast 2
+NL,send,broadcast,29,1,I am modem 4. Broadcast 2
 NL,send,0
 </source>
 
@@ -172,50 +174,50 @@ NL,send,0
 Modem 1:
 <source lang="bash">
  # receiving all tolerant messages form modem 2
-NL,recv,28,1,2,I am the modem 2. Tolerant 1
-NL,recv,28,1,2,I am the modem 2. Tolerant 2
-NL,recv,28,1,2,I am the modem 2. Tolerant 3
+NL,recv,28,1,2,I am modem 2. Tolerant 1
+NL,recv,28,1,2,I am modem 2. Tolerant 2
+NL,recv,28,1,2,I am modem 2. Tolerant 3
  # receiving 3 newest sensitive messages form modem 3
-NL,recv,29,1,3,I am the modem 3. Sensitive 2
-NL,recv,29,1,3,I am the modem 3. Sensitive 3
-NL,recv,29,1,3,I am the modem 3. Sensitive 4
+NL,recv,29,1,3,I am modem 3. Sensitive 2
+NL,recv,29,1,3,I am modem 3. Sensitive 3
+NL,recv,29,1,3,I am modem 3. Sensitive 4
  # receiving the last broadcast message form modem 4
-NL,recv,29,1,4,I am the modem 4. Broadcast 2
+NL,recv,29,1,4,I am modem 4. Broadcast 2
 </source>
 
-==== Step 3 : Sending /Receiving tolerant, sensitive, broadcast data from surface ==== 
+==== Step 3 : Sending /Receiving tolerant, sensitive, broadcast data from the surface ==== 
 Modem 1:
 <source lang="bash">
- # send tolerant messages to the modem 2
-NL,send,tolerant,31,2,I am the modem 1. Tolerant to 2
+ # send tolerant messages to modem 2
+NL,send,tolerant,31,2,I am modem 1. Tolerant to 2
 NL,send,0
- # send sensitive messages to the modem 3
-NL,send,tolerant,32,3,I am the modem 1. Sensitive to 3
+ # send sensitive messages to modem 3
+NL,send,tolerant,32,3,I am modem 1. Sensitive to 3
 NL,send,0
- #send broadcast messages to the modem 4
-NL,send,broadcast,34,4,I am the modem 1. Broadcast 3 to 4
+ #send broadcast messages to modem 4
+NL,send,broadcast,34,4,I am modem 1. Broadcast 3 to 4
 NL,send,0
 </source>
 
 Modem 2:
 <source lang="bash">
-NL,recv,31,1,2,I am the modem 1. Tolerant to 2
+NL,recv,31,1,2,I am modem 1. Tolerant to 2
 </source>
 
 Modem 3:
 <source lang="bash">
-NL,recv,32,1,3,I am the modem 1. Sensitive to 3
+NL,recv,32,1,3,I am modem 1. Sensitive to 3
 </source>
 
 Modem 4:
 <source lang="bash">
-NL,recv,34,1,4,I am the modem 1. Broadcast 3 to 4
+NL,recv,34,1,4,I am modem 1. Broadcast 3 to 4
 </source>
 
-Sometimes you will receive same messages multiple time. Because the message could not be successfully delivered and the modem 1 will try to send it again on the next loop.
+Sometimes you will receive the same message multiple times because the message could not be successfully delivered and modem 1 will try to send it again on the next loop.
 
 ==== Step 4 : Sending alarm message ==== 
-Alarm message will be broadcasted through the whole network.The polling loop will be stopped if alarm messages was received.
+An alarm message will be broadcasted through the whole network.The polling loop will be stopped if an alarm message was received.
 
 Modem 4:
 <source lang="bash">
@@ -228,6 +230,6 @@ NL,recv,3,4,255,SOS
 </source>
 
 == 5. Get position ==
-Using Evins configuration file desribed in [[Network layer. Compile and run example]], there is an extra socket where you can get position information (nmea interface).
+Using the Evins configuration file described in [[Network layer. Compile and run example]], there is an extra socket where you can get position information (the nmea interface).
 
-EviNS positioning module runs in the background. During the polling loop and data exchange were are getting positions of each modem in the network. 
+The EviNS positioning module runs in the background. During the polling loop and data exchange we are getting positions of each modem in the network.
