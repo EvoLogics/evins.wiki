@@ -88,7 +88,7 @@ Send data to a remote address
 <br /> {nl, send, busy}
 |-
 ! Tuple for asynchronous answer
-| {nl, PC, failed, Src, Dst}
+| {nl, failed, PC, Src, Dst}
 <br /> {nl, delivered, PC, Src, Dst}
 |}
 
