@@ -40,7 +40,7 @@ NL,set,protocol,polling
 NL,protocol,polling
 </source>
 
-After you, you can check if routing table was updated.
+After it, you can check if routing table was updated.
 
 <source lang="bash">
 NL,get,routing
