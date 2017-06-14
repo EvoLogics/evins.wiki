@@ -105,7 +105,7 @@ Format:
 NL,send,[alarm|broadcast|tolerant|sensitive],Len,Dst,Data
 </source>
 
-In the example below it is assumed that you have two 4 EvoLogics modems:
+In the example below it is assumed that you have 4 EvoLogics modems:
 # Modem 1 is on the surface, starts the polling loop and polls through the modems with addresses 2,3,4.
 # Modem 2,3,4 are on the bottom, collecting data to send to the surface.
 
@@ -135,6 +135,7 @@ NL,protocol,polling
 
 ==== Step 2 : Sending /Receiving tolerant, sensitive, broadcast data from the bottom ==== 
 Sending tolerant / sensitive / broadcast messages from Modem 2, 3, 4
+
 Modem 2:
 <source lang="bash">
  #send tolerant messages to modem 1
