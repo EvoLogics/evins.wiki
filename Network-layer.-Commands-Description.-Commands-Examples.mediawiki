@@ -22,7 +22,7 @@ Example:
 #=========================================== HELP ===========================================
 ?                                              	- List of all commands
 #===================================== Send and receive ======================================
-NL,send,[Type],[<Datalen>],<Dst>,<Data>         - Send data, <Type> and <Datalen> - optional
+NL,send,[<Type>],[<Datalen>],<Dst>,<Data>       - Send data, <Type> and <Datalen> - optional
 NL,recv,<Datalen>,<Src>,<Dst>,<Data>            - Recv data
 #===================================== Immediate response =====================================
 NL,send,0                                       - Message was accepted and will be transmitted
@@ -450,11 +450,11 @@ Get current neighbours. The list of neighbours is updated after each received me
 ! Tuple for answer
 | {nl,neighbours,Neighbours}
 <br /> {nl,neighbours,empty}
-| Neightbours: list of {Addr,Rssi,Inegrity,Age}
-<br /> Addr: interger
-<br /> Rssi: interger
-<br /> Inegrity: interger
-<br /> Age: interger
+| Neighbours: list of {Addr,Rssi,Integrity,Age}
+<br /> Addr: integer
+<br /> Rssi: integer
+<br /> Integrity: integer
+<br /> Age: integer
 |}
 
 Example:
@@ -485,11 +485,11 @@ NL,neighbours,4:-95.0:120.0:14650,3:-95.0:120.0:16455,2:-95.0:120.0:17428
 | {nl,set,neighbours,AddressList}
 <br /> {nl,set,neighbours,Neighbours}
 | AddresList: list of integers
-<br />  Neightbours: ist of {Addr,Rssi,Inegrity,Age}
-<br /> Addr: interger
-<br /> Rssi: interger
+<br />  Neighbours: list of {Addr,Rssi,Integrity,Age}
+<br /> Addr: integer
+<br /> Rssi: integer
 <br /> Integrity: integer
-<br /> Age: interger
+<br /> Age: integer
 |-
 ! Tuple for answer
 | {nl,neighbours,AddressList}
@@ -595,7 +595,7 @@ From start of program till the current time. Applicable for routing protocols of
 | NL,get,statistics, paths
 |-
 ! Answer
-| NL,statistics,paths,<br />Role:relay/source<br/ > path:Path duration:Duration count:Count total:Total<br />
+| NL,statistics,paths,<br />Role:relay/source<br /> path:Path<br /> duration:Duration<br /> count:Count<br /> total:Total<br />
 <br/> NL,statistics,paths,empty
 <br/> NL,statistics,paths,error
 |-
@@ -670,7 +670,7 @@ NL,get,statistics,data
 NL,statistics,data,empty
 
 NL,get,statistics,data
-NL,statistics,data,
+NL,statistics,data,empty
  Source Data: 0xabde Len:4 Duration:5.6 State:Delivered Total:1 Dst:4 Hops:1
  Source Data: 0x1bdf Len:4 Duration:11.4 State:Delivered Total:1 Dst:4 Hops:2
  Source Data: 0xabdf Len:4 Duration:9.9 State:Delivered Total:1 Dst:4 Hops:2
