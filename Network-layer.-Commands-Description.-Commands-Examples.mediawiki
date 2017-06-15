@@ -22,10 +22,10 @@ Example:
 #=========================================== HELP ===========================================
 ?                                              	- List of all commands
 #===================================== Send and receive ======================================
-NL,send,[<Datalen>],<Dst>,<Data>                - Send data, <Datalen> - optional
+NL,send,[Type],[<Datalen>],<Dst>,<Data>         - Send data, <Type> and <Datalen> - optional
 NL,recv,<Datalen>,<Src>,<Dst>,<Data>            - Recv data
 #===================================== Immediate response =====================================
-NL,ok                                           - Message was accepted and will be transmitted
+NL,send,0                                       - Message was accepted and will be transmitted
 NL,error                                       	- Message was not accepted and will be dropped
 NL,error,norouting                      	- Message was not accepted and will be dropped, no routing specified, only for static routing
 NL,busy                                       	- NL is busy, message will be dropped
@@ -79,8 +79,8 @@ Send data to a remote address
 !
 |-
 ! Tuple for command
-| {nl, send, Dst, Data}, <br /> {nl, send, Type, Dst, Data}
-| Dst: interger <br /> Data: binary <br /> Type: atom
+| {nl, send, Dst, Data}, <br /> {nl, send, Type, Dst, Data}, <br /> {nl, send, Datalen, Dst, Data}, <br /> {nl, send, Type, Datalen, Dst, Data}
+| Dst: integer <br /> Data: binary <br /> Type: atom
 |-
 ! Tuple for answer
 | {nl, send, PC}
@@ -96,52 +96,52 @@ Send data to a remote address
 Example:
 <source lang="bash">
  # Send data with data length 4 bytes to remote address 2
-NL,send,4,2,test
+NL,send,sensitive,4,2,test
 NL,send,0
 
  # Send data to remote address 2
-NL,send,,2,test
+NL,send,sensitive,,2,test
 NL,send,0
 
  # Error, command was not accepted and will be dropped, wrong data length
-NL,send,2,2,test
+NL,send,sensitive,2,2,test
 NL,send,error
 
  # Channel is busy, message was not accepted and will be dropped
-NL,send,4,2,test
+NL,send,sensitive,4,2,test
 NL,send,busy
 </source>
 
-Asynchronous answer is end-to-end and are supported only for routing protocols with ack.
+Asynchronous answer is end-to-end and is only supported for routing protocols with acknowledge.
 <source lang="bash">
  # Send data with data length 4 bytes to remote address 2.
  # Data was successfully delivered to remote address 2
-NL,send,4,2,test
+NL,send,sensitive,4,2,test
 NL,send,0
 NL,delivered,0,1,2
 
  # Send data with data length 4 bytes to remote address 2.
  # Data failed to deliver to remote address 2
-NL,send,4,2,test
+NL,send,sensitive,4,2,test
 NL,send,0
 NL,failed,0,1,2
 </source>
 
 === Send data for polling application ===
-We have 4 types of messages: sensitive, tolerant, broadcast and alarm. The description below.
+We have 4 types of messages: sensitive, tolerant, broadcast and alarm (see the description below)
 {| class="wikitable"
 |-
 ! Tolerant
-| Tolerant messages are queued and are never dropped. It will be sent if the remote address will be requested according the polling loop.
+| Tolerant messages are queued and are never dropped. A tolerant message will be sent if its remote address is requested during the polling loop. The message will be removed from the queue if it was successfully delivered.
 |-
 ! Sensitive
-| Sensitive messages are queued in a limited amount. If there are more than 3 of them, the oldest one weill be dropped. It will be sent if the remote address will be requested according the polling loop.
+| Sensitive messages are queued in limited numbers. If there are more than 3 of them, the oldest one will be dropped. A sensitive message will be sent if its remote address is requested during the polling loop. The message will be removed from the queue if it was successfully delivered.
 |-
 ! Broadcast
-| Broadcast message is not queued. This message type has priority over tolerant/sensitive messages. It will be sent first, another data will sent later.
+| Broadcast messages are not queued. This message type has priority over tolerant/sensitive messages and will be sent first, other data will sent later. The message will be removed from the queue if it was successfully delivered.
 |-
 ! Alarm
-| Alarm message will be be broadcasted through the whole network immediately. Everything will be ignored. The polling loop will be stopped.
+| An alarm message will be broadcasted through the whole network immediately while everything else will be ignored. The polling loop will be stopped.
 |}
 
 
@@ -156,11 +156,11 @@ NL,send,0
 NL,send,sensitive,4,2,test
 NL,send,0
  # Send broadcast message with data length 4 bytes to remote address 2. This message will not be queued.
- # Ignoring all other messages, it will be sent as soon as possible according to the polling loop
+ # Ignoring all other messages, it will be sent as soon as possible according to the polling loop.
 NL,send,broadcast,4,2,test
 NL,send,0
- # Send alarm message. Everything will be ignored. The polling will will be stopped.
- # The alarm messages will be broadcasted through the whole network
+ # Send alarm message. Everything will be ignored. The polling will be stopped.
+ # The alarm messages will be broadcasted through the whole network.
 NL,send,alarm,4,2,test
 NL,send,0
 </source>
@@ -174,8 +174,8 @@ NL,send,0
 !
 |-
 ! Tuples for asynchronous answers:
-| {nl, recv, Src, Dst, Data}
-| Src: interger <br /> Dst: integer <br /> Data: binary
+| {nl, recv, Datalen, Src, Dst, Data}
+| Datalen: integer <br /> Src: integer <br /> Dst: integer <br /> Data: binary
 |}
 
 === Receive data ===
@@ -292,7 +292,7 @@ NL,get,protocol
 NL,protocol,staticr
 </source>
 
-=== Get more information about specific routing protocol ===
+=== Get more information about a specific routing protocol ===
 {| class="wikitable"
 |-
 ! Format
@@ -422,8 +422,8 @@ NL,routing,error
 Example:
 <source lang="bash">
  # Get current routing.
- # Every message for remote address 2 will be send 2, messages for address 3 to address 2.
- # Remaining part to remote  address 4
+ # Every message for addresses 2 and 3 will be send to remote address 2.
+ # The remaining messages are sent to remote address 4.
 NL,get,address
 NL,routing,2→2,2→3,default→4
 </source>
@@ -573,7 +573,7 @@ Get statistics of all neighbours from start of program till the current time.
 | NeighboursStats: list of tuples {Role,Neighbours,Count,Total}
 <br /> Role: atom
 <br /> Neighbours: integer
-<br /> Count: interger
+<br /> Count: integer
 <br /> Total: integer
 |}
 
@@ -588,14 +588,14 @@ NL,statistics,neighbours,
 </source>
 
 === Get statistics of all paths ===
-From start of program till the current time. Applicable for routing protocols of path finding type.
+From start of program till the current time. Applicable for routing protocols of the path finding type.
 {| class="wikitable"
 |-
 ! Format
 | NL,get,statistics, paths
 |-
 ! Answer
-| NL,statistics,paths,\nRole:relay/source path:Path duration:Duration count:Count total:Total\n...\n\n
+| NL,statistics,paths,<br />Role:relay/source<br/ > path:Path duration:Duration count:Count total:Total<br />
 <br/> NL,statistics,paths,empty
 <br/> NL,statistics,paths,error
 |-
@@ -620,7 +620,7 @@ Example:
 <source lang="bash">
  # Current routing protocol does not have information about the paths
 NL,get,statistics,paths
-NL,statistics,error
+NL,statistics,paths,error
  # Source node with address 1 could build paths 1,2,3 and 1,2,4,3 with durations of 10 and 12 s
  # Total tries 2. 1 time path – 1,2,3. 1 time path – 1,2,4,3
 NL,statistics,paths,
@@ -628,7 +628,7 @@ NL,statistics,paths,
  Source Path:1,2,4,3 Duration:12 Count:1 Total:2
 </source>
 
-=== Get statistics of all messages were sent ===
+=== Get statistics of all messages that were sent ===
 From start of program till the current time. Applicable only for routing protocols with ack.
 {| class="wikitable"
 |-
@@ -636,7 +636,7 @@ From start of program till the current time. Applicable only for routing protoco
 | NL,get,statistics,data
 |-
 ! Answer
-| NL,statistics,data,\nRole:relay/source Hash len:Len duration:Duration state:delivered/failed total:Total dst:Dst hops:Hops\n...\n\n
+| NL,statistics,data,<br />Role:relay/source Hash len:Len duration:Duration state:delivered/failed total:Total dst:Dst hops:Hops<br />
 <br /> NL,statistics,data,empty
 <br /> NL,statistics,data,error
 |-
@@ -663,11 +663,11 @@ Example:
 <source lang="bash">
  # Error, applicable only for routing protocols with ack
 NL,get,statistics,data
-NL,statistics,error
+NL,statistics,data,error
 
  # No data in statistics
 NL,get,statistics,data
-NL,statistics,empty
+NL,statistics,data,empty
 
 NL,get,statistics,data
 NL,statistics,data,
@@ -735,7 +735,7 @@ NL,state,wack(eps)
 | NL,get,states
 |-
 ! Answer
-|NL,states,\nState1(Event1)\n...StateN(EventN)\n\n
+|NL,states,<br />State1(Event1)<br />...StateN(EventN)<br /><br />
 |-
 !
 |-
@@ -818,7 +818,7 @@ DiscoveryTotalTime / DiscoveryPeriod times. During discovery time, the channel i
 ! Tuple for command
 | {nl,start,discovery,Period,Total}
 | Period: integer
-<br /> Total:interger
+<br /> Total:integer
 |-
 ! Tuple for answer
 | {nl,discovery,ok}
@@ -849,7 +849,7 @@ NL,routing,3->3,2->2,4->4
 !
 |-
 ! Tuple for command
-| {nl,discovery,stop}
+| {nl,stop,discovery}
 |-
 ! Tuple for answer
 | {nl,discovery,ok}
@@ -858,7 +858,7 @@ NL,routing,3->3,2->2,4->4
 Example:
 <source lang="bash">
  # Stop discovery procedure
-NL,discovery,stop
+NL,stop,discovery
 NL,discovery,ok
 </source>
 
@@ -918,13 +918,13 @@ NL,polling,2,3,4
 
 === Start polling ===
 Start polling loop 
-Flag [nb | b] is used to control remotely, if we need to get remote burst data or not. If not the polling loop will get only short PBM messages.
+Flag [nb | b] is used to control remotely if we need to get remote burst data or not. If not, the polling loop will get only short PBM messages.
 
 {| class="wikitable"
 |-
 ! Format
 | NL,start,polling,[b|nb]
-| b  - to get busrt data from the remote address
+| b  - to get burst data from the remote address
 <br /> nb - to ignore burst data, to send only pbm to update the position
 |-
 ! Answer
@@ -1008,7 +1008,12 @@ NL,buffer,ok
 
 == Error handling ==
 In case of command parse error {NL,error} can be generated. 
-Answer: NL,error
 
-Tuple for answer:
-{nl,error}
+{| class="wikitable"
+|-
+! Answer
+| NL,error
+|-
+! Tuple for answer
+| {nl,error}
+|}
