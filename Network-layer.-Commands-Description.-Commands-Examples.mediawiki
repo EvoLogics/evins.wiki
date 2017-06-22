@@ -1006,6 +1006,41 @@ NL,flush,buffer
 NL,buffer,ok
 </source>
 
+=== Get buffer ===
+Get the list of not delivered tolerant and sensitive data. Applicable only with polling protocol.
+
+{| class="wikitable"
+|-
+! Format
+| NL,get,buffer
+|-
+! Answer
+| NL,buffer,[data:Data state:not_delivered dst:Dst type:DataType]
+<br /> NL,buffer,empty
+| Data: Binary
+<br /> State:not_delivered
+<br /> Dst: integer
+<br /> DataType : atom - tolerant or sensitive
+|-
+!
+|-
+! Tuple for command
+| {nl,get,buffer}
+|-
+! Tuple for answer
+| {nl,buffer,NL}
+<br/> {nl,buffer,empty}
+|}
+
+Example:
+<source lang="bash">
+NL,get,buffer
+NL,buffer,
+data:<<"<<\"->3,4,10,1498138573\">>">> state:not_delivered dst:3 type:tolerant
+data:<<"<<\"->2,5,10,1498138583\">>">> state:not_delivered dst:2 type:sensitive
+
+</source>
+
 == Error handling ==
 In case of command parse error {NL,error} can be generated. 
 
