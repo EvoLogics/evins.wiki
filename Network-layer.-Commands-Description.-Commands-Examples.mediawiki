@@ -1015,7 +1015,7 @@ Get the list of not delivered tolerant and sensitive data. Applicable only with 
 | NL,get,buffer
 |-
 ! Answer
-| NL,buffer,[data:Data state:not_delivered dst:Dst type:DataType]
+| NL,buffer,data:Data state:not_delivered dst:Dst type:DataType
 <br /> NL,buffer,empty
 | Data: Binary
 <br /> State:not_delivered
