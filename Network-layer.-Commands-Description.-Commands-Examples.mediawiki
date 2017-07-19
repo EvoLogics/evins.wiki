@@ -916,6 +916,40 @@ NL,set,polling,2,3,4
 NL,polling,2,3,4
 </source>
 
+=== Get polling sequence ===
+
+Get polling sequence as a list of addresses
+
+{| class="wikitable"
+|-
+! Format
+| NL,get,polling
+|-
+! Answer
+| NL,polling,empty<br />
+NL,polling,Addr1,...,AddrN
+|-
+!
+|-
+! Tuple for command
+| {nl,get,polling}
+|-
+! Tuple for answer
+| {nl,polling,Seq}
+| Seq: list of integers
+|}
+
+Example:
+<source lang="bash">
+ # set/get polling sequence
+NL,get,polling
+NL,polling,empty
+NL,set,polling,2,3,4
+NL,polling,2,3,4
+NL,get,polling
+NL,polling,2,3,4
+</source>
+
 === Start polling ===
 Start polling loop 
 Flag [nb | b] is used to control remotely if we need to get remote burst data or not. If not, the polling loop will get only short PBM messages.
