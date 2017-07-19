@@ -894,10 +894,12 @@ Set polling sequence, the sequence is a list of addresses
 {| class="wikitable"
 |-
 ! Format
-| NL,set,polling,Addr1,...,AddrN
+| NL,set,polling,Addr1,...,AddrN<br />
+NL,set,polling,empty
 |-
 ! Answer
-| NL,polling,Addr1,...,AddrN
+| NL,polling,Addr1,...,AddrN<br />
+NL,polling,empty
 |-
 !
 |-
@@ -914,6 +916,8 @@ Example:
  # Set polling sequence 2,3,4
 NL,set,polling,2,3,4
 NL,polling,2,3,4
+NL,set,polling,empty
+NL,polling,empty
 </source>
 
 === Get polling sequence ===
