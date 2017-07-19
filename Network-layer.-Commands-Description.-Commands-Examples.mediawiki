@@ -912,7 +912,7 @@ Set polling sequence, the sequence is a list of addresses
 Example:
 <source lang="bash">
  # Set polling sequence 2,3,4
-NL,set,polling,seq,2,3,4
+NL,set,polling,2,3,4
 NL,polling,2,3,4
 </source>
 
