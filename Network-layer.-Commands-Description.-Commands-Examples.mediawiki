@@ -1,3 +1,7 @@
+== General section ==
+
+Each NL command must be answered with its synchronous answer. The possible synchronous answered are described in the raw "Answer" in the command specifications below. If no synchronous answer is received during 1 second, this must be treated as an error. 
+
 == Help ==
 {| class="wikitable"
 |-
