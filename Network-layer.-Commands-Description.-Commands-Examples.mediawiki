@@ -553,8 +553,29 @@ NL,routing,3->3,2->2
 </source>
 
 == Time commands ==
-Get monotonic time
+Get monotonic time (Time in milliseconds from the start)
+{| class="wikitable"
+|-
+! Format
+| NL,get,time,monotonic
+|-
+! Answer
+| NL,time,monotonic,Time
+|-
+!
+|-
+! Tuple for command
+| {nl, get, time, monotonic}
+|-
+! Tuple for answer
+| {nl, time, monotonic, Time}
+|}
 
+Example:
+<source lang="bash">
+NL,get,time,monotonic
+NL,time,monotonic,1540456
+</source>
 
 == Statistics commands ==
 === Get statistics of all neighbours ===
