@@ -552,6 +552,10 @@ NL,get,routing
 NL,routing,3->3,2->2
 </source>
 
+== Time commands ==
+Get monotonic time
+
+
 == Statistics commands ==
 === Get statistics of all neighbours ===
 Get statistics of all neighbours from start of program till the current time.
