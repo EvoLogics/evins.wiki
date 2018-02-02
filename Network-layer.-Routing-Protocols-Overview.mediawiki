@@ -10,6 +10,8 @@ There are two types of proposed routing protocols:
 Relay – deliver a message from source to destination node, rebroadcasting it through the whole network
 Path find and relay –  contains two steps: firstly finding path from source to destination node and than relay message through the network following this path.  For the maintenance of the path, the nodes involve a routing table and this path has a time threshold to be expired. 
 
+ACK int the name means, that these protocols can be used as protocols with end-to-end acknowledgment.  
+
 === Relay === 
 Uncontrolled Flooding is the fatal law of flooding. All nodes have neighbours and route packets indefinitely. More than two neighbours create a broadcast storm.
 
