@@ -50,5 +50,7 @@ A source node sends a request to find path. The intermediate nodes rebroadcast t
 ==== LOARP ==== 
 A Low Overhead Routing Protocol for Underwater Acoustic Sensor Networks
 
-
 LOARP has on-demand nature and consist of two protocol operations: Route Discovery and Route Maintenance. Route discovery process is based on  SNCF protocol. The Route Maintenance procedure is based on monitoring the packets coming from the Transport Layer and packets that are forwarded up to the Transport Layer. So that it performs routing maintenance in an intelligent way without incurring extra overhead. 
+
+=== Polling === 
+Polling routing protocol is mostly used in star topology networks. There is one master node which make neighborhood discovery first. Afterwards every discovered node in the network, one after another in a loop, are requested, if it has data to be delivered to master node or other node in the network. If such data exist, the currently requested node starts to deliver data to the master node.
