@@ -39,7 +39,21 @@ AT?ZSL
 
 More details about port configuration you can find in S2C Reference Manual (Interface configuration: the Interface String, p.17)
 
-=== EviNS configuration ===
+=== EviNS configuration flooding ===
+Create configuration file ''/usr/local/etc/fsm.conf'':
+<source lang="bash">
+{module, alh1, [{role,at,iface,{socket,"192.168.0.178",9200,client}},
+               {role,at_impl,iface,{socket,"127.0.0.1",1101,server}},
+               {mfa,mod_mac,run,[{mac_protocol,csma_alh}]}]}.
+
+{module, nl1,  [{role,at,iface,{socket,"127.0.0.1",1101,client}},
+              {role,nl_impl,iface,{socket,"0.0.0.0",1111,server}},
+              {mfa,mod_nl,run,[{nl_protocol,sncfloodr}, {local_addr,1}]}]}.
+</source>
+
+Mac layer is connected to the modem, port 9200 and is configured with csma_aloha protocol. On top of mac layer is running routing protocol flooding with configured address 1.
+
+=== EviNS configuration polling ===
 
 Create configuration file ''/usr/local/etc/fsm.conf'':
 <source lang="bash">
