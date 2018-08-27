@@ -663,13 +663,15 @@ NL,statistics,paths,
 </source>
 
 === Get statistics of all messages that were sent ===
-From start of program till the current time. Applicable only for routing protocols with ack.
+From start of program till the current time
 {| class="wikitable"
 |-
 ! Format
 | NL,get,statistics,data
 |-
-! Answer
+! Answer protocols without ack
+| NL,statistics,data,<br />role:elay/source/destination Hash send_time:Time recv_time:Time src:Src dst:Dst last_ttl:TTL<br />
+! Answer protocols with ack
 | NL,statistics,data,<br />Role:relay/source Hash len:Len duration:Duration state:delivered/failed total:Total dst:Dst hops:Hops<br />
 <br /> NL,statistics,data,empty
 <br /> NL,statistics,data,error
