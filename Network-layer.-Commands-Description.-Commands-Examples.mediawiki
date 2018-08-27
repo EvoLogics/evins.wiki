@@ -100,19 +100,19 @@ Send data to a remote address
 Example:
 <source lang="bash">
  # Send data with data length 4 bytes to remote address 2
-NL,send,sensitive,4,2,test
+NL,send,4,2,test
 NL,send,0
 
  # Send data to remote address 2
-NL,send,sensitive,,2,test
+NL,send,,2,test
 NL,send,0
 
  # Error, command was not accepted and will be dropped, wrong data length
-NL,send,sensitive,2,2,test
+NL,send,2,2,test
 NL,send,error
 
  # Channel is busy, message was not accepted and will be dropped
-NL,send,sensitive,4,2,test
+NL,send,4,2,test
 NL,send,busy
 </source>
 
@@ -120,13 +120,13 @@ Asynchronous answer is end-to-end and is only supported for routing protocols wi
 <source lang="bash">
  # Send data with data length 4 bytes to remote address 2.
  # Data was successfully delivered to remote address 2
-NL,send,sensitive,4,2,test
+NL,send,4,2,test
 NL,send,0
 NL,delivered,0,1,2
 
  # Send data with data length 4 bytes to remote address 2.
  # Data failed to deliver to remote address 2
-NL,send,sensitive,4,2,test
+NL,send,4,2,test
 NL,send,0
 NL,failed,0,1,2
 </source>
