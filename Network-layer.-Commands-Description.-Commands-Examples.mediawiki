@@ -217,10 +217,10 @@ Example:
 <source lang="bash">
  # Set local address to address 1
 NL,set,address,1
-NL, address,1
+NL,address,1
  # Set local address to address b. Address can be only integer
 NL,set,address,b
-NL, address,error
+NL,address,error
 </source>
 
 === Get local address ===
@@ -395,14 +395,14 @@ Example:
 <source lang="bash">
  # Every message for remote address 2 will be send 2, messages for address 3 to address 2
 NL,set,routing,2→2,2→3
-NL,routing,ok
+NL,routing,2→2,2→3
  # Every message will be send to address 4
 NL,set,routing,default→4
-NL,routing,ok
+NL,routing,default→4
  # Every message for remote address 2 will be send 2, messages for address 3 to address 2.
  # Remaining part to remote  address 4
 NL,set,routing,2→2,2→3,default→4
-NL,routing,ok
+NL,routing,2→2,2→3,default→4
  # Routing can not be sent. Applicable only with static routing protocol.
 NL,set,routing,2→2,2→3,default→4
 NL,routing,error
