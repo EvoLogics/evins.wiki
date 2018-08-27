@@ -432,7 +432,7 @@ Example:
  # Get current routing.
  # Every message for addresses 2 and 3 will be send to remote address 2.
  # The remaining messages are sent to remote address 4.
-NL,get,address
+NL,get,routing
 NL,routing,2→2,2→3,default→4
 </source>
 
