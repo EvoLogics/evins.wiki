@@ -705,6 +705,13 @@ NL,statistics,data,error
 NL,get,statistics,data
 NL,statistics,data,empty
 
+ # Data statistics for protocols without ack
+NL,statistics,data,
+ destination data:0xe111 send_time:33320 recv_time:32859 src:7 dst:1 last_ttl:7
+ relay data:0x7c49 send_time:449547 recv_time:445949 src:1 dst:6 last_ttl:4
+ destination data:0xb605 send_time:455090 recv_time:456978 src:1 dst:63
+
+# Data statistics for protocols with ack
 NL,get,statistics,data
 NL,statistics,data,empty
  Source Data: 0xabde Len:4 Duration:5.6 State:Delivered Total:1 Dst:4 Hops:1
