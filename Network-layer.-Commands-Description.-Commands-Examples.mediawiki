@@ -107,6 +107,10 @@ NL,send,0
 NL,send,,2,test
 NL,send,0
 
+ # Brodacst data through the whole network, only for flooding protocol (63 is the maximum address in the newtork)
+NL,send,,63,test
+NL,send,0
+
  # Error, command was not accepted and will be dropped, wrong data length
 NL,send,2,2,test
 NL,send,error
