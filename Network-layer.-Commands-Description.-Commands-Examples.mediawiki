@@ -923,8 +923,7 @@ data:0xa452 src:1 dst:7 len:6 id:8
 </source>
 
 === Flush buffer ===
-Clear all messages are saved in the queue.
-We have 4 types of messages: sensitive, tolerant, broadcast and alarm. Sensitive and tolerant messages are queued. After the command flush buffer, all queued messages will be removed. 
+Clear all messages are saved in the buffer.
 
 {| class="wikitable"
 |-
