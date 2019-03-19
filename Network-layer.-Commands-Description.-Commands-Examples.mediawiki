@@ -642,9 +642,13 @@ From start of program till the current time. Applicable for routing protocols of
 | {nl,statistics,paths,Paths}
 <br /> {nl,statistics,paths,error}
 <br /> {nl,statistics,paths,empty}
-| Paths: list of tuples {Path,Duration,Count,Total}, {Path,Count,Total}
+| Paths: list of tuples {Path,Duration,Count,Total}
 <br /> path: list of integers
 <br /> duration: integer
+<br /> count: integer
+<br /> total: integer
+| Paths: list of tuples {Path,Count,Total}
+<br /> path: list of integers
 <br /> count: integer
 <br /> total: integer
 |}
@@ -661,7 +665,7 @@ NL,statistics,paths,
  path:1,2,4,3 duration:12 count:1 total:2
 </source>
 
-=== Get statistics of all messages that were sent ===
+=== Get statistics of all messages were sent ===
 From start of program till the current time
 {| class="wikitable"
 |-
@@ -714,17 +718,42 @@ NL,statistics,data,empty
 
  # Data statistics for protocols without ack
 NL,statistics,data,
- destination data:0xe111 send_time:33320 recv_time:32859 src:7 dst:1 last_ttl:7
- relay data:0x7c49 send_time:449547 recv_time:445949 src:1 dst:6 last_ttl:4
- destination data:0xb605 send_time:455090 recv_time:456978 src:1 dst:63
+ destination data:0xe111 len:4 send_time:33320 recv_time:32859 src:7 dst:1 last_ttl:7
+ relay data:0x7c49 len:4 send_time:449547 recv_time:445949 src:1 dst:6 last_ttl:4
+ destination data:0xb605 len:4 send_time:455090 recv_time:456978 src:1 dst:63
 
 # Data statistics for protocols with ack
 NL,get,statistics,data
 NL,statistics,data,empty
- Source Data: 0xabde Len:4 Duration:5.6 State:Delivered Total:1 Dst:4 Hops:1
- Source Data: 0x1bdf Len:4 Duration:11.4 State:Delivered Total:1 Dst:4 Hops:2
- Source Data: 0xabdf Len:4 Duration:9.9 State:Delivered Total:1 Dst:4 Hops:2
+ source Data: 0xabde len:4 duration:5.6 state:delivered src:1 dst:4 hops:1
+ source Data: 0x1bdf len:4 duration:11.4 state:delivered src:1 dst:4 hops:2
+ source Data: 0xabdf len:4 duration:9.9 state:delivered src:1 dst:4 hops:2
 
+# Data statistics for burst protocol
+! Format
+| NL,get,statistics,tolerant
+|-
+| NL,statistics,data,<br />source hash len:Len duration:Duration state:sent/delivered/failed src:Src dst:Dst<br />
+<br /> NL,statistics,tolerant,empty
+<br /> NL,statistics,tolerant,error
+|-
+!
+|-
+! Tuple for command
+| {NL,get,statistics,tolerant}
+|-
+! Tuple for answer
+| {NL,statistics,tolerant,DataList}
+<br /> {NL,statistics,tolerant,empty}
+<br /> {NL,statistics,tolerant,error}
+| Role: atom
+<br /> data: integer
+<br /> len: integer
+<br /> duration:float
+<br /> state:atom
+<br /> src: integer
+<br /> dst: integer
+|}
 </source>
 === Clear statistics data ===
 Remove data statitics 
@@ -846,6 +875,39 @@ NL,get,state
 NL,state,idle
 </source>
 
+== Burst commands ==
+=== Get buffer commands ===
+Get the list of not delivered burst data. Applicable only with burst protocol.
+
+{| class="wikitable"
+|-
+! Format
+| NL,get,buffer
+|-
+! Answer
+| NL,buffer,data:Hash dst:Dst type:DataType
+<br /> NL,buffer,empty
+| Data: Hash
+<br /> Dst: integer
+<br /> DataType : atom - tolerant or sensitive
+! Answer
+| NL,buffer,data:Hash src:Src dst:Dst len:Len id:Id
+<br /> NL,buffer,empty
+| data: Hash
+<br /> src: integer
+<br /> dst: integer
+<br /> len: integer
+<br /> id: integer
+|-
+!
+|-
+! Tuple for command
+| {nl,get,buffer}
+|-
+! Tuple for answer
+| {nl,buffer,NL}
+<br/> {nl,buffer,empty}
+|}
 == Polling commands / Star topology ==
 === Start discovery ===
 Discovery time takes "DiscoveryTotalTime" time in seconds. 
