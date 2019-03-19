@@ -629,7 +629,8 @@ From start of program till the current time. Applicable for routing protocols of
 | NL,get,statistics, paths
 |-
 ! Answer
-| NL,statistics,paths,<br />Role:relay/source<br /> path:Path<br /> duration:Duration<br /> count:Count<br /> total:Total<br />
+| NL,statistics,paths, path:Path<br /> duration:Duration<br /> count:Count<br /> total:Total<br />
+<br/> NL,statistics,paths, path:Path<br /> count:Count<br /> total:Total<br />
 <br/> NL,statistics,paths,empty
 <br/> NL,statistics,paths,error
 |-
@@ -642,13 +643,9 @@ From start of program till the current time. Applicable for routing protocols of
 | {nl,statistics,paths,Paths}
 <br /> {nl,statistics,paths,error}
 <br /> {nl,statistics,paths,empty}
-| Paths: list of tuples {Path,Duration,Count,Total}
+| Paths: list of tuples
 <br /> path: list of integers
 <br /> duration: integer
-<br /> count: integer
-<br /> total: integer
-| Paths: list of tuples {Path,Count,Total}
-<br /> path: list of integers
 <br /> count: integer
 <br /> total: integer
 |}
@@ -675,7 +672,7 @@ From start of program till the current time
 ! Answer protocols without ack
 | NL,statistics,data,<br />role:relay/source/destination Hash send_time:Time recv_time:Time src:Src dst:Dst last_ttl:TTL<br />
 ! Answer protocols with ack
-| NL,statistics,data,<br />relay/source Hash len:Len duration:Duration state:delivered/failed total:Total dst:Dst hops:Hops<br />
+| NL,statistics,data,<br />relay/source Hash len:Len duration:Duration state:delivered/failed src:Src dst:Dst hops:Hops<br />
 <br /> NL,statistics,data,empty
 <br /> NL,statistics,data,error
 |-
@@ -692,18 +689,12 @@ From start of program till the current time
 <br /> data: integer
 <br /> len: integer
 <br /> duration:float
+<br /> send_time:integer
+<br /> recv_time:integer
 <br /> state:atom
 <br /> src: integer
 <br /> dst: integer
 <br /> hops: integer
-| Role: atom
-<br /> data: integer
-<br /> len: integer
-<br /> send_time:integer
-<br /> recv_time:integer
-<br /> src: integer
-<br /> dst: integer
-<br /> last_ttl: integer
 |}
 
 Example:
@@ -728,12 +719,18 @@ NL,statistics,data,empty
  source Data: 0xabde len:4 duration:5.6 state:delivered src:1 dst:4 hops:1
  source Data: 0x1bdf len:4 duration:11.4 state:delivered src:1 dst:4 hops:2
  source Data: 0xabdf len:4 duration:9.9 state:delivered src:1 dst:4 hops:2
-
+</source>
 # Data statistics for burst protocol
+{| class="wikitable"
+|-
 ! Format
 | NL,get,statistics,tolerant
 |-
-| NL,statistics,data,<br />source hash len:Len duration:Duration state:sent/delivered/failed src:Src dst:Dst<br />
+! Answer of burst protocol, data was not delivered yet
+| NL,statistics,data,<br />role:relay/source/destination Hash send_time:Time recv_time:Time src:Src dst:Dst last_ttl:TTL<br />
+! Answer of burst protocol with delivered or failed data
+| NL,statistics,tolerant,<br />source/destination hash len:Len duration:Duration state:sent/delivered/failed src:Src dst:Dst<br />
+
 <br /> NL,statistics,tolerant,empty
 <br /> NL,statistics,tolerant,error
 |-
@@ -749,12 +746,26 @@ NL,statistics,data,empty
 | Role: atom
 <br /> data: integer
 <br /> len: integer
+<br /> send_time:integer
+<br /> recv_time:integer
 <br /> duration:float
 <br /> state:atom
 <br /> src: integer
 <br /> dst: integer
 |}
+Example:
+<source lang="bash">
+NL,statistics,tolerant,
+ source id:1 data:0x5f8f len:5 duration:64.0 state:delivered src:1 dst:7
+ source id:2 data:0x5f8f len:5 duration:44.5 state:delivered src:1 dst:7
+ source id:3 data:0xa731 len:5 duration:44.4 state:delivered src:1 dst:7
+ source id:4 data:0x89ac len:5 duration:44.3 state:delivered src:1 dst:7
+ source id:5 data:0x1acb len:6 send_time:2459696 state:sent src:1 dst:7
+ source id:6 data:0xc982 len:6 duration:0 state:unknown src:1 dst:7
+ source id:7 data:0xe678 len:6 duration:0 state:unknown src:1 dst:7
+
 </source>
+
 === Clear statistics data ===
 Remove data statitics 
 {| class="wikitable"
