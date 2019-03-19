@@ -890,7 +890,6 @@ Get the list of not delivered burst data. Applicable only with burst protocol.
 | Data: Hash
 <br /> Dst: integer
 <br /> DataType : atom - tolerant or sensitive
-! Answer
 | NL,buffer,data:Hash src:Src dst:Dst len:Len id:Id
 <br /> NL,buffer,empty
 | data: Hash
