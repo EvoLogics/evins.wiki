@@ -604,10 +604,10 @@ Get statistics of all neighbours from start of program till the current time.
 <br /> {nl,statistics,neighbours,empty}
 <br /> {nl,statistics,neighbours,error}
 | NeighboursStats: list of tuples {Role,Neighbours,Count,Total}
-<br /> Neighbour: integer
-<br /> Last update: integer (s from start)
-<br /> Count: integer
-<br /> Total: integer
+<br /> neighbour: integer
+<br /> last update: integer (s from start)
+<br /> count: integer
+<br /> total: integer
 |}
 
 Example:
@@ -616,9 +616,9 @@ Example:
  # f.e. The neighbour with address 4 was found 5 times of 9 possible
 NL,get,statistics,neighbours
 NL,statistics,neighbours,
-  Neighbour:2 Last update:39538 Count:3 Total:9
-  Neighbour:4 Last update:41226 Count:5 Total:9
-  Neighbour:3 Last update:41822 Count:1 Total:9
+  neighbour:2 last update:39538 count:3 total:9
+  neighbour:4 last update:41226 count:5 total:9
+  neighbour:3 last update:41822 count:1 total:9
 </source>
 
 === Get statistics of all paths ===
@@ -642,12 +642,11 @@ From start of program till the current time. Applicable for routing protocols of
 | {nl,statistics,paths,Paths}
 <br /> {nl,statistics,paths,error}
 <br /> {nl,statistics,paths,empty}
-| Paths: list of tuples {Role,Path,Duration,Count,Total}
-<br /> Role: atom
-<br /> Path: list of integers
-<br /> Duration: integer
-<br /> Count: integer
-<br /> Total: integer
+| Paths: list of tuples {Path,Duration,Count,Total}, {Path,Count,Total}
+<br /> path: list of integers
+<br /> duration: integer
+<br /> count: integer
+<br /> total: integer
 |}
 
 Example:
@@ -658,8 +657,8 @@ NL,statistics,paths,error
  # Source node with address 1 could build paths 1,2,3 and 1,2,4,3 with durations of 10 and 12 s
  # Total tries 2. 1 time path – 1,2,3. 1 time path – 1,2,4,3
 NL,statistics,paths,
- Source Path:1,2,3 Duration:10 Count:1 Total:2
- Source Path:1,2,4,3 Duration:12 Count:1 Total:2
+ path:1,2,3 duration:10 count:1 total:2
+ path:1,2,4,3 duration:12 count:1 total:2
 </source>
 
 === Get statistics of all messages that were sent ===
@@ -686,13 +685,21 @@ From start of program till the current time
 <br /> {NL,statistics,data,empty}
 <br /> {NL,statistics,data,error}
 | Role: atom
-<br /> Hash: integer
-<br /> Len: integer
-<br /> Duration:float
-<br /> State:atom
-<br /> Totat: integer
-<br /> Dst: integer
-<br /> Hops: integer
+<br /> data: integer
+<br /> len: integer
+<br /> duration:float
+<br /> state:atom
+<br /> src: integer
+<br /> dst: integer
+<br /> hops: integer
+| Role: atom
+<br /> data: integer
+<br /> len: integer
+<br /> send_time:integer
+<br /> recv_time:integer
+<br /> src: integer
+<br /> dst: integer
+<br /> last_ttl: integer
 |}
 
 Example:
