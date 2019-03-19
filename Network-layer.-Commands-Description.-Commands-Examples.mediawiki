@@ -888,26 +888,20 @@ NL,state,idle
 
 == Burst commands ==
 === Get buffer commands ===
-Get the list of not delivered burst data. Applicable only with burst protocol.
-
+Get the list of not delivered burst data. Applicable only with burst protocol. 
 {| class="wikitable"
 |-
 ! Format
 | NL,get,buffer
 |-
 ! Answer
-| NL,buffer,data:Hash dst:Dst type:DataType
+| NL,buffer,data:Data src:Src dst:Dst len:Len id:Id
 <br /> NL,buffer,empty
 | Data: Hash
+<br /> Src: integer
 <br /> Dst: integer
-<br /> DataType : atom - tolerant or sensitive
-| NL,buffer,data:Hash src:Src dst:Dst len:Len id:Id
-<br /> NL,buffer,empty
-| data: Hash
-<br /> src: integer
-<br /> dst: integer
-<br /> len: integer
-<br /> id: integer
+<br /> Len: integer
+<br /> Id: integer
 |-
 !
 |-
@@ -918,6 +912,118 @@ Get the list of not delivered burst data. Applicable only with burst protocol.
 | {nl,buffer,NL}
 <br/> {nl,buffer,empty}
 |}
+
+Example:
+<source lang="bash">
+NL,get,buffer
+NL,buffer,
+data:0x220e src:1 dst:7 len:6 id:10
+data:0x9f01 src:1 dst:7 len:6 id:9
+data:0xa452 src:1 dst:7 len:6 id:8
+</source>
+
+=== Flush buffer ===
+Clear all messages are saved in the queue.
+We have 4 types of messages: sensitive, tolerant, broadcast and alarm. Sensitive and tolerant messages are queued. After the command flush buffer, all queued messages will be removed. 
+
+{| class="wikitable"
+|-
+! Format
+| NL,flush,buffer
+|-
+! Answer
+| NL,buffer,ok
+|-
+!
+|-
+! Tuple for command
+| {nl,flush,buffer}
+|-
+! Tuple for answer
+| {nl,buffer,ok}
+|}
+
+Example:
+<source lang="bash">
+NL,flush,buffer
+NL,buffer,ok
+</source>
+
+=== Get bitrate ===
+Get bitrate of last burst data transmission
+{| class="wikitable"
+|-
+! Format
+| NL,get,bitrate
+|-
+! Answer
+| NL,bitrate,Bitrate
+|-
+!
+|-
+! Tuple for command
+| {nl, get, bitrate}
+|-
+! Tuple for answer
+| {nl, bitrate, Bitrate}
+|}
+
+Example:
+<source lang="bash">
+NL,get,bitrate
+NL,bitrate,38461
+</source>
+
+=== Get service ===
+Get last extended service message (info message) of last burst data transmission
+{| class="wikitable"
+|-
+! Format
+| NL,get,service
+|-
+! Answer
+| NL,service,status:Status service:Src,Dst,Type,Decoded,Transmitted,Rssi,Integrity
+|-
+!
+|-
+! Tuple for command
+| {nl, get, service}
+|-
+! Tuple for answer
+| {nl, service, Service}
+|}
+
+Example:
+<source lang="bash">
+NL,get,service
+NL,service,status:INITIATION LISTEN service:4,63,im,0,0,-91,120
+</source>
+
+=== Update routing ===
+Update routing to destination address
+{| class="wikitable"
+|-
+! Format
+| NL,update,routing
+|-
+! Answer
+| NL,routing,ok
+|-
+!
+|-
+! Tuple for command
+| {nl, update, routing}
+|-
+! Tuple for answer
+| {nl, routing, ok}
+|}
+Example:
+<source lang="bash">
+NL,update,routing,7
+NL,routing,ok
+NL,routing,7->4,6->4,4->4,default->63
+</source>
+
 == Polling commands / Star topology ==
 === Start discovery ===
 Discovery time takes "DiscoveryTotalTime" time in seconds. 
@@ -1196,8 +1302,8 @@ Example:
 <source lang="bash">
 NL,get,buffer
 NL,buffer,
-data:<<"<<\"->3,4,10,1498138573\">>">> state:not_delivered dst:3 type:tolerant
-data:<<"<<\"->2,5,10,1498138583\">>">> state:not_delivered dst:2 type:sensitive
+source data:0x5f8f state:not_delivered dst:3 type:tolerant
+source data:0xa731 state:not_delivered dst:2 type:sensitive
 
 </source>
 
