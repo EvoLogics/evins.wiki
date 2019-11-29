@@ -39,8 +39,20 @@ AT?ZSL
 
 More details about port configuration you can find in S2C Reference Manual (Interface configuration: the Interface String, p.17)
 
+=== EviNS configuration static routing ===
+Create configuration file ''/usr/local/etc/fsm.conf'' or ''evins/etc/fsm.conf'':
+<source lang="bash">
+{module, alh1, [{role,at,iface,{socket,"192.168.0.178",9200,client}},
+               {role,at_impl,iface,{socket,"127.0.0.1",1101,server}},
+               {mfa,mod_mac,run,[{mac_protocol,csma_aloha}]}]}.
+
+{module, nl1,  [{role,at,iface,{socket,"127.0.0.1",1101,client}},
+              {role,nl_impl,iface,{socket,"0.0.0.0",1111,server}},
+              {mfa,mod_nl,run,[{nl_protocol,staticr}, {local_addr,1}, {routing,{2}}]}]}.
+</source>
+
 === EviNS configuration flooding ===
-Create configuration file ''/usr/local/etc/fsm.conf'':
+Create configuration file ''/usr/local/etc/fsm.conf'' or ''evins/etc/fsm.conf'':
 <source lang="bash">
 {module, alh1, [{role,at,iface,{socket,"192.168.0.178",9200,client}},
                {role,at_impl,iface,{socket,"127.0.0.1",1101,server}},
