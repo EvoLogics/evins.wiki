@@ -48,7 +48,7 @@ Create configuration file ''/usr/local/etc/fsm.conf'' or ''evins/etc/fsm.conf'':
 
 {module, nl1,  [{role,at,iface,{socket,"127.0.0.1",1101,client}},
               {role,nl_impl,iface,{socket,"0.0.0.0",1111,server}},
-              {mfa,mod_nl,run,[{nl_protocol,staticr}, {local_addr,1}, {routing,{2}}]}]}.
+              {mfa,mod_nl,run,[{nl_protocol,staticr}, {local_addr,1}, {routing,{2}},{neighbour_life, inf}]}]}.
 </source>
 
 === EviNS configuration flooding ===
