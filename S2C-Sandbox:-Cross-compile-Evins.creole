@@ -88,7 +88,7 @@ root@evo-sandbox:/tmp$ ./evins-install.sh evins-arm-angstrom-linux-uclibceabi.ta
 root@evo-sandbox:/tmp$ mv init.d-evins /etc/init.d/evins
 root@evo-sandbox:/tmp$ update-rc.d evins defaults
 }}}
-After this evins must
+After this evins will run as daemon at boot time
 
 = Running evins =
 
